@@ -1,0 +1,551 @@
+/* Broadcast-style event banner overlay (GPU-accelerated: transform & opacity only) */
+.scene > .ct-banner-layer,
+.ct-banner-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  contain: layout style size;
+}
+
+.ct-banner-layer.ct-pos-bottom {
+  align-items: flex-end;
+  padding-bottom: clamp(14px, 5%, 34px);
+}
+
+.ct-banner {
+  position: relative;
+  pointer-events: none;
+  font-family: "Barlow Condensed", "Impact", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 0.92;
+  will-change: transform, opacity;
+  transform-origin: center center;
+  text-align: center;
+}
+
+.ct-banner-clip {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(10px, 1.8vw, 18px) clamp(26px, 5vw, 56px);
+  border-radius: 6px;
+}
+
+.ct-banner-label {
+  position: relative;
+  z-index: 2;
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(34px, 6.2vw, 68px);
+  white-space: nowrap;
+  display: block;
+}
+
+.ct-banner-sub {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin-top: 4px;
+  font-family: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(11px, 1.4vw, 14px);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  opacity: 0.94;
+}
+
+.ct-banner-kicker {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin-bottom: 3px;
+  font-family: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  font-size: clamp(9px, 1.1vw, 11px);
+  letter-spacing: 0.22em;
+  opacity: 0.9;
+}
+
+/* =====================================================================
+ * SIX! — Bold gold/amber & deep navy skewed ribbon with glow pulse
+ *        and CSS sparkle burst
+ * ===================================================================== */
+.ct-banner--six {
+  animation: ct-six-in 1.8s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+}
+
+.ct-banner--six .ct-banner-clip {
+  background: linear-gradient(125deg, #071329 0%, #0f2547 52%, #091731 100%);
+  border: 2px solid #ffd54f;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.ct-banner--six::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9px;
+  border: 2px solid #ffe082;
+  box-shadow:
+    0 0 18px rgba(255, 213, 79, 0.78),
+    0 0 38px rgba(245, 158, 11, 0.45),
+    inset 0 0 14px rgba(255, 213, 79, 0.35);
+  opacity: 0.4;
+  will-change: opacity;
+  animation: ct-glow-pulse 0.6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.ct-banner--six::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: -6px;
+  height: 5px;
+  background: linear-gradient(90deg, transparent, #f59e0b 18%, #fde68a 50%, #f59e0b 82%, transparent);
+  pointer-events: none;
+}
+
+.ct-banner--six .ct-banner-kicker {
+  color: #fde68a;
+}
+
+.ct-banner--six .ct-banner-label {
+  background: linear-gradient(180deg, #fff8dc 0%, #ffd54f 48%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(7, 19, 41, 0.9));
+}
+
+.ct-banner--six .ct-banner-sub {
+  color: #fef3c7;
+}
+
+.ct-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ct-sparkle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: linear-gradient(135deg, #fffbeb 0%, #facc15 55%, #f59e0b 100%);
+  border-radius: 1px;
+  will-change: transform, opacity;
+  opacity: 0;
+  animation: ct-sparkle-burst 0.85s cubic-bezier(0.16, 0.84, 0.3, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes ct-six-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.72) skewX(-12deg);
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.08) skewX(-12deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) skewX(-12deg);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.02) skewX(-12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) scale(0.94) skewX(-12deg);
+  }
+}
+
+@keyframes ct-glow-pulse {
+  from {
+    opacity: 0.32;
+  }
+  to {
+    opacity: 0.98;
+  }
+}
+
+@keyframes ct-sparkle-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.2) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(calc(var(--tx) * 0.35), calc(var(--ty) * 0.35), 0) scale(1.15) rotate(calc(var(--rot) * 0.5));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(0.1) rotate(var(--rot));
+  }
+}
+
+/* =====================================================================
+ * FOUR! — Crisp electric blue/cyan & white angled banner with sheen sweep
+ * ===================================================================== */
+.ct-banner--four {
+  animation: ct-four-in 1.8s cubic-bezier(0.18, 0.9, 0.24, 1) forwards;
+}
+
+.ct-banner--four .ct-banner-clip {
+  background: linear-gradient(118deg, #07335e 0%, #0284c7 48%, #00c8ff 100%);
+  border: 2px solid #e0f7ff;
+  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.45);
+}
+
+.ct-banner--four .ct-banner-kicker {
+  color: #e0f2fe;
+}
+
+.ct-banner--four .ct-banner-label {
+  color: #ffffff;
+  text-shadow: 0 3px 0 rgba(7, 51, 94, 0.72);
+}
+
+.ct-banner--four .ct-banner-sub {
+  color: #e0f7ff;
+}
+
+.ct-banner-sheen {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-24deg);
+  will-change: transform, opacity;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  animation: ct-sheen-sweep 1.15s ease-out 0.14s forwards;
+}
+
+@keyframes ct-four-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-10deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(14px, 0, 0) skewX(-10deg);
+  }
+  21% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewX(-10deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(6px, 0, 0) skewX(-10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(125%, 0, 0) skewX(-10deg);
+  }
+}
+
+@keyframes ct-sheen-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-160%, 0, 0) skewX(-24deg);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(340%, 0, 0) skewX(-24deg);
+  }
+}
+
+/* =====================================================================
+ * WICKET! — High-contrast crimson red / dark charcoal slam-in + shake
+ * ===================================================================== */
+.ct-banner--wicket {
+  animation: ct-wicket-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ct-banner--wicket .ct-banner-clip {
+  background: linear-gradient(125deg, #111318 0%, #1d2028 45%, #881337 100%);
+  border: 2px solid #fb7185;
+  box-shadow: 0 14px 36px rgba(159, 18, 57, 0.55);
+}
+
+.ct-banner--wicket::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #e11d48, #ff4d6d, #e11d48);
+  pointer-events: none;
+}
+
+.ct-banner--wicket .ct-banner-kicker {
+  color: #fecdd3;
+}
+
+.ct-banner--wicket .ct-banner-label {
+  color: #fff1f2;
+  text-shadow:
+    0 3px 0 #9f1239,
+    0 0 16px rgba(244, 63, 94, 0.5);
+}
+
+.ct-banner--wicket .ct-banner-sub {
+  color: #fda4af;
+}
+
+@keyframes ct-wicket-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(1.62) skewX(-8deg);
+  }
+  8% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.96) skewX(-8deg);
+  }
+  12% {
+    transform: translate3d(-9px, 3px, 0) scale(1.02) skewX(-8deg);
+  }
+  16% {
+    transform: translate3d(8px, -3px, 0) scale(1) skewX(-8deg);
+  }
+  20% {
+    transform: translate3d(-5px, 2px, 0) scale(1) skewX(-8deg);
+  }
+  24% {
+    transform: translate3d(4px, -1px, 0) scale(1) skewX(-8deg);
+  }
+  28% {
+    transform: translate3d(0, 0, 0) scale(1) skewX(-8deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) skewX(-8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.9) skewX(-8deg);
+  }
+}
+
+/* =====================================================================
+ * WIDE! — Clean yellow / dark slate compact badge at bottom-center
+ * ===================================================================== */
+.ct-banner--wide {
+  animation: ct-wide-in 1.2s cubic-bezier(0.22, 0.9, 0.28, 1) forwards;
+}
+
+.ct-banner--wide .ct-banner-clip {
+  padding: clamp(7px, 1vw, 10px) clamp(18px, 2.8vw, 28px);
+  background: linear-gradient(120deg, #0f172a 0%, #1e293b 100%);
+  border: 2px solid #facc15;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.ct-banner--wide .ct-banner-kicker {
+  display: none;
+}
+
+.ct-banner--wide .ct-banner-label {
+  font-size: clamp(20px, 2.6vw, 28px);
+  color: #facc15;
+}
+
+.ct-banner--wide .ct-banner-sub {
+  margin-top: 0;
+  font-size: clamp(10px, 1.1vw, 12px);
+  color: #e2e8f0;
+  letter-spacing: 0.1em;
+}
+
+@keyframes ct-wide-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 14px, 0) scale(0.92);
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(38px, 6px, 0) scale(0.95);
+  }
+}
+
+/* =====================================================================
+ * WIN! / LOSS / TIE — Match-End Championship Broadcast Banners
+ * ===================================================================== */
+.ct-banner--win {
+  animation: ct-win-in 4.2s cubic-bezier(0.18, 0.9, 0.25, 1) forwards;
+}
+
+.ct-banner--win .ct-banner-clip {
+  padding: clamp(16px, 2.6vw, 26px) clamp(32px, 6vw, 72px);
+  background: linear-gradient(130deg, #061329 0%, #0d2b4e 46%, #064e3b 100%);
+  border: 2.5px solid #ffd54f;
+  border-radius: 10px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+}
+
+.ct-banner--win::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 13px;
+  border: 2px solid #fde68a;
+  box-shadow:
+    0 0 24px rgba(255, 213, 79, 0.85),
+    0 0 50px rgba(52, 211, 153, 0.45),
+    inset 0 0 18px rgba(255, 213, 79, 0.35);
+  opacity: 0.45;
+  will-change: opacity;
+  animation: ct-glow-pulse 0.55s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.ct-banner--win .ct-banner-kicker {
+  color: #6ee7b7;
+  font-size: clamp(10px, 1.3vw, 13px);
+}
+
+.ct-banner--win .ct-banner-label {
+  font-size: clamp(38px, 6.8vw, 74px);
+  background: linear-gradient(180deg, #fffbeb 0%, #ffd54f 52%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(6, 19, 41, 0.92));
+}
+
+.ct-banner--win .ct-banner-sub {
+  color: #ecfdf5;
+  font-size: clamp(12px, 1.6vw, 16px);
+}
+
+.ct-banner--loss {
+  animation: ct-win-in 3.8s cubic-bezier(0.18, 0.9, 0.25, 1) forwards;
+}
+
+.ct-banner--loss .ct-banner-clip {
+  padding: clamp(14px, 2.2vw, 22px) clamp(28px, 5vw, 60px);
+  background: linear-gradient(130deg, #111318 0%, #1f2430 50%, #7f1d1d 100%);
+  border: 2px solid #fb7185;
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+.ct-banner--loss .ct-banner-kicker {
+  color: #fda4af;
+}
+
+.ct-banner--loss .ct-banner-label {
+  font-size: clamp(34px, 6vw, 64px);
+  color: #fff1f2;
+  text-shadow: 0 3px 0 #881337;
+}
+
+.ct-banner--loss .ct-banner-sub {
+  color: #ffe4e6;
+}
+
+.ct-banner--tie {
+  animation: ct-win-in 3.8s cubic-bezier(0.18, 0.9, 0.25, 1) forwards;
+}
+
+.ct-banner--tie .ct-banner-clip {
+  padding: clamp(14px, 2.2vw, 22px) clamp(28px, 5vw, 60px);
+  background: linear-gradient(130deg, #17153b 0%, #2e236c 55%, #0f172a 100%);
+  border: 2px solid #fde047;
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+.ct-banner--tie .ct-banner-kicker {
+  color: #fef08a;
+}
+
+.ct-banner--tie .ct-banner-label {
+  font-size: clamp(34px, 6vw, 64px);
+  color: #ffffff;
+  text-shadow: 0 3px 0 #312e81;
+}
+
+.ct-banner--tie .ct-banner-sub {
+  color: #e0e7ff;
+}
+
+@keyframes ct-win-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.76) skewX(-6deg);
+  }
+  8% {
+    opacity: 1;
+    transform: translate3d(0, -8px, 0) scale(1.06) skewX(-6deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) skewX(-6deg);
+  }
+  88% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.01) skewX(-6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(0.95) skewX(-6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-banner,
+  .ct-banner::before,
+  .ct-banner-sheen,
+  .ct-sparkle {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
