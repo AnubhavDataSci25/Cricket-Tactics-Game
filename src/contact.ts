@@ -63,6 +63,7 @@ export function contact(
   y: number,
   delay: number,
   aim?: number,
+  difficulty = 0,
 ) {
   const [direction, height, line, foot, tilt] = shots[shot];
   const step = y / 6,
@@ -75,17 +76,22 @@ export function contact(
   const correction = bound(ball.x - base, 0.2 + skill * 0.25 - balance * 0.1);
   const swingTime = delay - (ball.time - d.seconds);
   const late = bound(swingTime, 1);
+  // Keep the actual impact time for tracking and reviews. On harder levels
+  // there is less automatic face control once the swing is off time.
+  const pressure = difficulty * (mode === 1 ? 1 : mode === 0 ? 0.65 : 0);
+  const error = Math.max(0, Math.abs(late) - 0.02) * pressure;
+  const drift = late + Math.sign(late) * error * 0.38;
   const turn = d.breakAngle * d.length;
   const faceX =
     base +
     correction * (0.79 + skill * 0.19) -
     turn * (0.23 - 0.14 * skill) -
-    late * (0.36 + balance * 0.16);
+    drift * (0.36 + balance * 0.16);
   const faceH =
     height +
     bound(ball.height - height, 0.42 + skill * 0.16 - balance * 0.19) *
       (0.69 + skill * 0.24) -
-    late * 0.55;
+    drift * 0.55;
   const dx = ball.x - faceX,
     dh = ball.height - faceH;
   // Resolve the ball centre across the 108 mm face and along the blade from its sweet spot.
@@ -97,7 +103,7 @@ export function contact(
   );
   const miss =
     rim > 0.036 ||
-    Math.abs(late) > (mode === 2 ? 0.225 : 0.165) - balance * 0.044;
+    Math.abs(drift) > (mode === 2 ? 0.225 : 0.165) - balance * 0.044;
   const edge = !miss && Math.abs(across) > 0.054;
   const label = miss
     ? "Miss"
@@ -124,7 +130,7 @@ export function contact(
     (mode === 2 ? 1 : mode === 1 ? 19 : 14) *
     (p.power / 100 + 0.2) *
     (1 - 0.25 * balance) *
-    Math.max(0.3, 1 - 2 * Math.abs(late));
+    Math.max(0.3, 1 - 2 * Math.abs(late) - 3.5 * error);
   const restitution = 0.14 + 0.33 * centre;
   const exitSpeed = miss
     ? 0

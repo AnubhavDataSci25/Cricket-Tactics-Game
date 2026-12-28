@@ -30,11 +30,19 @@ test("bowling plan, pitch keyboard control and responsive match layout", async (
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(new URL("../dist/index.html", import.meta.url).href);
   await expect(page.locator(".scene canvas")).toBeVisible();
-  const grid = await page
-    .locator(".layout")
-    .evaluate((el) => Array.from(el.children, (c) => c.clientWidth));
-  expect(Math.abs(grid[1] - 2 * grid[0])).toBeLessThan(4);
-  expect(grid[0]).toBe(grid[2]);
+  for (const width of [881, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const grid = await page.locator(".layout").evaluate((el) =>
+      Array.from(el.children, (c) => c.getBoundingClientRect().width),
+    );
+    const unit = grid.reduce((sum, w) => sum + w, 0) / 12;
+    for (const [i, share] of [2, 7, 3].entries()) {
+      expect(Math.abs(grid[i] - unit * share)).toBeLessThan(1);
+    }
+    expect(await page.locator(".bowling-panel").evaluate(
+      (el) => el.scrollWidth - el.clientWidth,
+    )).toBe(0);
+  }
   await page.screenshot({
     path: "test-results/bowling-plan.png",
     fullPage: true,
@@ -64,7 +72,7 @@ test("bowling plan, pitch keyboard control and responsive match layout", async (
 });
 for (const [kind, roll, press] of [
   ["LBW", 0.25, 0],
-  ["Edge", 0.02, 1400],
+  ["Edge", 0.02, 1430],
 ] as const) {
   test(
     kind + " decision held until review and committed once",

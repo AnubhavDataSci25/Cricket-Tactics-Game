@@ -431,7 +431,10 @@ export function athlete(
     receiveDelta?: number,
     high = false,
     motionProgress = 0,
-    salute?: { time: number; kind: "bat" | "fist" | "appeal" | "applaud" },
+    salute?: {
+      time: number;
+      kind: "bat" | "fist" | "appeal" | "applaud" | "cup";
+    },
   ) {
     const beat = salute?.time ?? 0;
     const raise = clamp(beat * 2.7);
@@ -641,7 +644,15 @@ export function athlete(
         hand.lerp(wrist, blend);
       }
       if (salute) {
-        if (salute.kind === "bat" && s === 1) hand.copy(grip);
+        if (salute.kind === "cup") {
+          const u = clamp((beat - 1.25) / 0.8);
+          const lift = u * u * (3 - 2 * u);
+          hand.set(
+            s * 0.243,
+            1.18 + lift * (0.88 + 0.025 * pump),
+            -0.48 + 0.245 * lift,
+          );
+        } else if (salute.kind === "bat" && s === 1) hand.copy(grip);
         else if (salute.kind === "applaud") {
           hand.lerp(
             vec(s * (0.079 + 0.2 * Math.abs(Math.cos(beat * 9))), 1.4, -0.47),
@@ -734,7 +745,7 @@ export function athlete(
     return kind < 0 ? [] : [{ part, kind }];
   });
   function celebrate(
-    kind: "bat" | "fist" | "appeal" | "applaud",
+    kind: "bat" | "fist" | "appeal" | "applaud" | "cup",
     time: number,
   ) {
     // Rebuild the articulated limbs each frame, keeping the feet planted.

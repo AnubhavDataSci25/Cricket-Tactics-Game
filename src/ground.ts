@@ -14,6 +14,7 @@ import { TEAMS, type TeamConfig } from "./teams";
 import { faces } from "./faces";
 import type { Highlights, HighlightFrame } from "./highlights";
 import { directHighlight } from "./replayCamera";
+import { createCelebration, type Victory } from "./victory";
 import { wicketTime } from "./physics";
 import { deliveryZ, STUMP_Z } from "./crease";
 import { runUpMs, flightMsFor } from "./tempo";
@@ -43,6 +44,7 @@ export function signalUmpire(kind: UmpireSignal) {
 }
 
 export const motion = {
+  victory: null as Victory | null,
   strikerName: "",
   partnerName: "",
   view: 1,
@@ -226,6 +228,7 @@ export function startGround(
   );
   const simplify = distantPlayers(scene, players);
   const [striker, partner, ...fielders] = players;
+  const celebration = createCelebration(scene);
   const bowler = fielders[10];
   const ball = mesh(scene, ballGeo, leather());
   ball.castShadow = true;
@@ -433,13 +436,13 @@ export function startGround(
   }
   function delivery() {
     chasing = false;
-    if (!clip) view(m.view === 0 ? 42 : m.view === 1 ? 36 : 29);
+    if (!clip) view(m.view === 0 ? 42 : m.view === 1 ? 32 : 29);
     if (m.view === 0) {
       camera.position.set(0.37 * m.sign, 2.27, 15.16);
       camera.lookAt(0, 1.13, 4.6);
     } else if (m.view === 1) {
       camera.position.set(m.round ? 2.45 : -2.45, 3.85, -24.1);
-      camera.lookAt(0, 1.28, 1);
+      camera.lookAt(0, 1.15, 3.5);
     } else {
       camera.position.set(35, 4.2, -1.85);
       camera.lookAt(0, 0.9, -1.85);
@@ -447,8 +450,12 @@ export function startGround(
     const d = m.delivery,
       playing = m.t >= 0 && d;
     const batterPos = clampBatterOffset(m.x, m.y, m.sign);
-    const stride = m.charge && playing ? ease((m.progress-.05)/.8) : 0;
-    striker.group.position.set(batterPos.worldX, 0, m.charge && playing ? 9.34 - .87*stride : batterPos.worldZ);
+    const stride = m.charge && playing ? ease((m.progress - 0.05) / 0.8) : 0;
+    striker.group.position.set(
+      batterPos.worldX,
+      0,
+      m.charge && playing ? 9.34 - 0.87 * stride : batterPos.worldZ,
+    );
     striker.group.rotation.y = 0;
     striker.group.scale.x = m.sign;
     striker.pose(0, 0, 0, m);
@@ -517,7 +524,11 @@ export function startGround(
     if (!playing) return;
     const contact =
       m.contact?.ball ??
-      atDepth(d, (m.charge ? 1.04 : (-m.y * 0.52) / 6) + (m.shot === "Late cut" ? -0.3 : 0));
+      atDepth(
+        d,
+        (m.charge ? 1.04 : (-m.y * 0.52) / 6) +
+          (m.shot === "Late cut" ? -0.3 : 0),
+      );
     const time = clamp(m.progress) * contact.time;
     const p = sample(d, time),
       dt = Math.max(0, m.follow - 0.115);
@@ -576,7 +587,9 @@ export function startGround(
     request = schedule(frame);
     clip = highlights.frame(performance.now());
     m = clip?.motion ?? motion;
+    const victory = !clip && m.victory;
     const state = [
+      victory ? now : "",
       clip?.cut,
       clip?.fraction,
       m.t,
@@ -695,20 +708,30 @@ export function startGround(
     );
     dust(0, 0, 0);
     rings.forEach((r) => (r.visible = false));
-    players.forEach((p, i) => {
-      p.group.visible = true;
-      p.dress(
-        i < 2 ? m.bat : !m.bat,
-        i === 0
-          ? m.strikerName
-          : i === 1
-            ? m.partnerName
-            : (m.defenders[i - 2] ?? ""),
-        i === 0 && m.sign === -1,
-      );
-    });
-    if (m.live) field(m.live);
-    else delivery();
+    celebration.root.visible = !!victory;
+    umpires.groups.forEach((g) => (g.visible = !victory));
+    if (victory) {
+      view(33);
+      ball.visible = striker.group.visible = partner.group.visible = false;
+      celebration.pose(victory, performance.now(), camera, fielders);
+      chasing = false;
+      savedView = "";
+    } else {
+      players.forEach((p, i) => {
+        p.group.visible = true;
+        p.dress(
+          i < 2 ? m.bat : !m.bat,
+          i === 0
+            ? m.strikerName
+            : i === 1
+              ? m.partnerName
+              : (m.defenders[i - 2] ?? ""),
+          i === 0 && m.sign === -1,
+        );
+      });
+      if (m.live) field(m.live);
+      else delivery();
+    }
     if (clip) {
       view(clip.cut === "contact" ? 34 : 36);
       rings.forEach((r) => (r.visible = false));
@@ -717,10 +740,11 @@ export function startGround(
     }
     ball.rotation.set(m.follow * 18, 0.6, m.follow * 7);
     updateContacts();
-    simplify(camera, m.bat);
+    simplify(camera, victory ? !victory.user : m.bat);
     camera.updateMatrixWorld();
     csm.update();
     if (
+      !victory &&
       !m.live &&
       (lastProbe === -Infinity || (m.closeUp && now - lastProbe > 420))
     ) {
@@ -735,7 +759,9 @@ export function startGround(
       striker.group.visible = a;
       partner.group.visible = b;
     }
-    if (m.closeUp && m.t < 0) {
+    if (victory) {
+      renderer.render(scene, camera);
+    } else if (m.closeUp && m.t < 0) {
       // Portrait focus. Filter the distant stadium separately from the subject.
       const subject = (m.bat ? striker : bowler).group;
       subject.visible = false;

@@ -47,32 +47,55 @@ export function simulate(
   charge = false,
 ) {
   const { s, bat, level } = m;
-  const plan = userBat ? null : batPlan(m, points, bowl, line, variation, rand);
 
   const d =
     delivery ??
     deliver(bowl, variation, line, m.surface ?? 0, s.balls, 0.88, bat.left, 0);
   const accuracy = d.accuracy;
+  const plan = userBat
+    ? null
+    : batPlan(m, points, bowl, line, variation, rand, d);
   if (plan) {
     mode = plan.mode;
     x = Math.max(
       -8,
-      Math.min(8, line * 0.6 + (rand() - 0.5) * (10 - level * 2)),
+      Math.min(8, plan.guessedLine * 0.6 + (rand() - 0.5) * (10 - level * 2)),
     );
-    y =
-      plan.predictable || rand() < 0.45 + level * 0.18
-        ? d.length > 5.7
-          ? 6
-          : -6
-        : 0;
+    const footwork = plan.predictable ? 0 : rand();
+    y = footwork < 0.45 + level * 0.18 ? (d.length > 5.7 ? 6 : -6) : 0;
+    // A batter who commits early can be caught on the wrong foot.
+    if (plan.expectedLength) {
+      y = plan.expectedLength === "Short" ? 6 : -6;
+    } else if (footwork > 1 - plan.surprise * (level === 2 ? 0.23 : 0.33)) {
+      y = d.length > 5.7 ? -6 : 6;
+    }
+    const yorker = d.length <= 1.8 && accuracy > 0.85;
     delay =
       (rand() - 0.5) *
-      (0.36 - 0.05 * level + 0.09 * accuracy - (plan.predictable ? 0.09 : 0));
+      plan.anticipation *
+      (m.mind?.timing ?? 1) *
+      (0.36 -
+        0.05 * level +
+        0.09 * accuracy -
+        (plan.predictable ? 0.09 : 0) -
+        (plan.punish ? 0.025 * level : 0) +
+        plan.surprise * (level === 2 ? 0.085 : 0.105) +
+        (level && yorker && !plan.predictable ? 0.08 : 0));
   }
   const shot = selectStroke(d, mode, x, selected);
   const charged = d.spin && (userBat ? charge : y === -6 && mode === 1);
   if (charged) y = -12;
-  const impact = contact(d, bat, mode, shot, x, y, delay, plan?.angle);
+  const impact = contact(
+    d,
+    bat,
+    mode,
+    shot,
+    x,
+    y,
+    delay,
+    plan?.angle,
+    userBat ? level * (m.mind?.timing ?? 1) : 0,
+  );
   let { angle, exitSpeed: speed, elevation: air } = impact;
   let ball: Ball = { runs: 0 },
     stop = -1,

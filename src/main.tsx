@@ -55,6 +55,7 @@ import {
   Play,
   RotateCcw,
   SkipForward,
+  Trophy,
   Target,
 } from "lucide-react";
 import {
@@ -98,8 +99,25 @@ import "@fontsource/barlow-condensed/800-italic.css";
 import { newReviews, edgeCheck, resolveReview, type Review } from "./review";
 import { runCheck, type CreaseCheck } from "./thirdUmpire";
 import { ReviewDialog, Evidence, type Pending } from "./ReviewDialog";
+import { DeliveryStrip, type StatsHandle } from "./ShotAnalysis";
+import { recordDelivery } from "./matchStats";
+import { MatchAnalysis } from "./MatchAnalysis";
+import {
+  adjustRelease,
+  learn,
+  newMemory,
+  readMatch,
+  type Memory,
+} from "./adaptive";
+import { DynamicsButton, DynamicsReport } from "./Dynamics";
+import { matchWinner, victoryMs, type Victory } from "./victory";
+import "./victory.css";
+import { TVGraphic } from "./TVGraphic";
+import { liveDistance, releaseKph, shotDistance } from "./shotMetrics";
 import "./style.css";
 import "./match.css";
+import "./analysis.css";
+import "./graphics.css";
 
 const starters = Array.from({ length: 11 }, (_, i) => i);
 function fresh(
@@ -133,11 +151,12 @@ function fresh(
     level: 1,
     field: null as Formation | null,
     history: [] as Read[],
+    pastHistory: null as Read[] | null,
     insight: "",
   };
 }
-const useMatch = create<ReturnType<typeof fresh>>()(
-  persist(() => fresh(2, true, starters), {
+const useMatch = create<ReturnType<typeof fresh> & { memory: Memory }>()(
+  persist(() => ({ ...fresh(2, true, starters), memory: newMemory() }), {
     name: "ct-v2",
     storage: createJSONStorage(() => safeStorage),
   }),
@@ -171,6 +190,8 @@ function App() {
   const {
     surface,
     lastBall,
+    pastHistory,
+    memory,
     reviews,
     lastReview,
     lastCheck,
@@ -211,6 +232,7 @@ function App() {
     [rewardMsg, setRewardMsg] = useState("");
   const [closeUp, setCloseUp] = useState(false);
   const [status, setStatus] = useState("");
+  const statsRef = useRef<StatsHandle>(null);
   const earlyRun = useRef(false),
     clock = useRef({ start: 0, target: 1 }),
     matchEndBannerShown = useRef(false);
@@ -234,39 +256,27 @@ function App() {
   const target = past ? past.runs + 1 : 0,
     done = finished(s, f, target),
     busy = phase !== "ready";
-  useEffect(() => {
-    if (!started || !done || !past) {
-      matchEndBannerShown.current = false;
-      return;
-    }
-    if (matchEndBannerShown.current) return;
-    matchEndBannerShown.current = true;
-    const isTie = s.runs === target - 1;
-    const userWon = !isTie && (s.runs >= target ? bat : !bat);
-    const marginText = isTie
-      ? `${userTeam.name} & ${aiTeam.name} tied`
-      : `${userWon ? userTeam.name : aiTeam.name} won by ${
-          s.runs >= target
-            ? `${10 - s.w} wickets`
-            : `${target - 1 - s.runs} runs`
-        }`;
-    if (isTie) {
-      showEventBanner("TIE", marginText);
-      triggerFireworks("FOUR", userTeam.colors.light, aiTeam.colors.light);
-    } else if (userWon) {
-      showEventBanner("WIN", marginText);
-      triggerFireworks("WIN", userTeam.colors.light, userTeam.colors.edge);
-    } else {
-      showEventBanner("LOSS", marginText);
-      triggerFireworks("WICKET", aiTeam.colors.light, aiTeam.colors.edge);
-    }
-  }, [started, done, past, s.runs, s.w, target, bat, userTeam, aiTeam]);
+  const winner =
+    done && past ? matchWinner(past.runs, s.runs, s.w, bat) : undefined;
+  const [victory, showVictory] = useState<Victory>();
+  function playVictory() {
+    if (!winner) return;
+    clearEventBanners();
+    clearFireworks();
+    setCloseUp(false);
+    showVictory({
+      ...winner,
+      team: winner.user ? userTeam : aiTeam,
+      names: (winner.user ? me : cpu).map((p) => p.name),
+      start: performance.now(),
+    });
+  }
   const options = choose(s, bowls, f, bat);
   const pick = (s.balls % 6 === 0 && !s.over.length) || s.reset;
 
   const end = Math.floor(s.balls / 6) % 2,
     rough = wearLevel(wear, end);
-  const match = {
+  const baseMatch = {
     rough,
     surface,
     s,
@@ -279,13 +289,16 @@ function App() {
   const id =
     !done && pick
       ? bat
-        ? pickBowler(options, bowls, match)
+        ? pickBowler(options, bowls, baseMatch)
         : options.includes(s.bowler)
           ? s.bowler
           : options[0]
       : s.bowler;
   const bowler = bowls[id],
     stats = s.bowl[id];
+  const mind = readMatch(baseMatch, id, memory, bat);
+  const match = { ...baseMatch, mind };
+  const shotLevel = bat ? level * (mind?.timing ?? 1) : 0;
   const players = lineup(bowls, id);
   const pp = s.balls < 6 * powerplay(f);
   const plan = setField(match, bowler);
@@ -325,6 +338,39 @@ function App() {
       game.destroy(true);
     };
   }, [started, highlights]);
+  useEffect(() => {
+    if (!started || !done || !past) {
+      matchEndBannerShown.current = false;
+      return;
+    }
+    if (busy || cut || modal || matchEndBannerShown.current) return;
+    matchEndBannerShown.current = true;
+    if (winner) playVictory();
+    else {
+      showEventBanner("TIE", userTeam.name + " & " + aiTeam.name + " tied");
+      triggerFireworks("FOUR", userTeam.colors.light, aiTeam.colors.light);
+    }
+  }, [started, done, past, busy, cut, modal]);
+  useEffect(() => {
+    if (!victory) return;
+    motion.victory = victory;
+    const burst = window.setTimeout(() => {
+      triggerFireworks(
+        "WIN",
+        victory.team.colors.light,
+        victory.team.colors.edge,
+      );
+      broadcast.victoryCheer();
+    }, 1400);
+    const stop = window.setTimeout(() => showVictory(undefined), victoryMs);
+    return () => {
+      window.clearTimeout(burst);
+      window.clearTimeout(stop);
+      motion.victory = null;
+      clearFireworks();
+      broadcast.stopCheer();
+    };
+  }, [victory, broadcast]);
   useEffect(() => {
     motion.bat = bat;
     motion.round = !bat && round;
@@ -437,6 +483,7 @@ function App() {
         signalUmpire("NONE");
         save({
           past: s,
+          pastHistory: history,
           lastBall: null,
           lastReview: null,
           lastCheck: null,
@@ -464,6 +511,7 @@ function App() {
       return;
     }
     earlyRun.current = false;
+    statsRef.current?.show({});
     signalUmpire("NONE");
     setCloseUp(false);
     setStatus("");
@@ -479,7 +527,7 @@ function App() {
         choice.line,
         surface,
         s.balls,
-        release * 0.65 + bowler.bowl * 0.0035,
+        adjustRelease(release * 0.65 + bowler.bowl * 0.0035, mind),
         match.bat.left,
         noise,
         wear,
@@ -525,6 +573,17 @@ function App() {
       liveStart = 0,
       margin = 0,
       bannerTriggered = false;
+    let speedShown = false,
+      shownDistance = -1;
+    function trackDistance(seconds: number) {
+      if (!outcome?.inPlay || outcome.read.contact.miss) return;
+      const distance = Math.round(
+        liveDistance(outcome.path, seconds, outcome.read.travel),
+      );
+      if (distance <= shownDistance) return;
+      shownDistance = distance;
+      statsRef.current?.show({ speed: releaseKph(flight.speed), distance });
+    }
     function frame(now: number) {
       const elapsedMs = Math.max(0, now - start);
       if (!released && elapsedMs >= runup) {
@@ -537,6 +596,10 @@ function App() {
       const flightMs = flightMsFor(flight.seconds);
       const t = (motion.t = elapsedMs / clock.current.target);
       motion.progress = (elapsedMs - runup) / (flightMs + 115);
+      if (!speedShown && motion.progress >= 0) {
+        speedShown = true;
+        statsRef.current?.show({ speed: releaseKph(flight.speed) });
+      }
       motion.follow = (elapsedMs - runup - flightMs) / 1000;
       if (!bounced && motion.progress > 0) {
         const depth =
@@ -551,9 +614,9 @@ function App() {
       if (!bat) motion.swingAt = 0;
 
       if (meter.current && motion.hit < 0)
-        meter.current.style.left = meterPosition(t) + "%";
+        meter.current.style.left = meterPosition(t, shotLevel) + "%";
       if (motion.follow >= 0.115 && !outcome) {
-        timing = timingQuality(motion.hit);
+        timing = timingQuality(motion.hit, shotLevel);
         outcome = simulate(
           match,
           bowler,
@@ -613,6 +676,7 @@ function App() {
         landed = true;
         broadcast.impact("grass", 0.2, 1.04);
       }
+      if (!motion.live) trackDistance(Math.min(0.255, motion.follow - 0.115));
       if (outcome?.inPlay && !motion.live && motion.follow >= 0.37) {
         const ch = chase(
           outcome,
@@ -643,6 +707,7 @@ function App() {
         const { ch, runs } = live;
         const elapsed = Math.max(0, (now - liveStart) * 0.00125);
         const time = (live.time = Math.min(elapsed, ch.deadline));
+        trackDistance(time);
         if (
           !landed &&
           ch.path &&
@@ -829,8 +894,20 @@ function App() {
               : motion.hit < 1
                 ? "Early"
                 : "Late";
+      const read: Read = {
+        ...outcome.read,
+        delivery: recordDelivery(s, next, flight, ball),
+        wicket: next.w > s.w,
+        boundary: !!live?.ch.boundary,
+        releaseKph: releaseKph(flight.speed),
+        carry:
+          live?.ch.boundary && ball.runs === 6 ? outcome.path.carry : undefined,
+        batRuns: !ball.extra || ball.extra === "Nb" ? ball.runs : 0,
+      };
       save({
         s: next,
+        memory: learn(memory, read, bat, level, !history.length || s.reset),
+        history: [...history, read],
         lastBall: flight,
         lastReview: decision,
         lastCheck: outcome.crease ?? null,
@@ -844,10 +921,6 @@ function App() {
           live,
           next.reset,
         ),
-        history: [
-          ...history,
-          { ...outcome.read, boundary: !!live?.ch.boundary },
-        ],
         insight:
           flight.name +
           " · " +
@@ -945,6 +1018,7 @@ function App() {
     gameplayStop();
   }
   function setup() {
+    showVictory(undefined);
     gameplayStop();
     setPaused(false);
     setRewardMsg("");
@@ -1013,6 +1087,7 @@ function App() {
       if (e.key === "Escape") {
         e.preventDefault();
         if (modal) open("");
+        else if (victory) showVictory(undefined);
         else if (cut) skipHighlight();
         else if (paused) resumeMatch();
         else if (started && !done) pauseMatch();
@@ -1043,6 +1118,11 @@ function App() {
         advance();
         return;
       }
+      if (!busy && (e.code === "KeyW" || e.code === "KeyA")) {
+        open(e.code === "KeyW" ? "Wagon wheel" : "Match analysis");
+        return;
+      }
+      if (victory) return;
       if (!busy && e.code === "KeyH" && highlights.last) {
         clearEventBanners();
         clearFireworks();
@@ -1065,14 +1145,9 @@ function App() {
     return () => window.removeEventListener("keydown", key);
   });
   const warning = validateXI(userTeam, xi, format);
-  const result =
-    s.runs === target - 1
-      ? "Match tied"
-      : teamName(s.runs >= target ? bat : !bat) +
-        " won by " +
-        (s.runs >= target
-          ? 10 - s.w + " wickets"
-          : target - 1 - s.runs + " runs");
+  const result = winner
+    ? teamName(winner.user) + " won by " + winner.margin
+    : "Match tied";
   function card(a: Inn, user: boolean) {
     const team = user ? me : cpu;
     return (
@@ -1328,91 +1403,157 @@ function App() {
           <div className="play">
             <div className="scene" ref={sceneRef}>
               <div ref={ground} />
-              {!busy && !cut && (
-                <button
-                  className="view3d portrait"
-                  title="Player close-up"
-                  aria-pressed={closeUp}
-                  onClick={() => setCloseUp(!closeUp)}
-                >
-                  {closeUp ? "Back to pitch" : "Player close-up"}
-                </button>
-              )}
-              {!busy && !cut && (
-                <button
-                  className="view3d"
-                  title="Switch camera"
-                  onClick={() => {
-                    setCloseUp(false);
-                    setView((view + 1) % 3);
-                  }}
-                >
-                  <Camera />
-                  {["Batter", "Broadcast", "Side"][view]}
-                </button>
-              )}
-              {!done && !busy && !cut && (
-                <button
-                  className="mapbutton"
-                  onClick={() => open(bat ? "Opponent field" : "Set field")}
-                >
-                  <Target />
-                  {bat ? "View field" : "Set field"}
-                </button>
-              )}
-              {!cut && (
-                <button title="Toggle focus view" onClick={() => expand(!full)}>
-                  {full ? <Minimize /> : <Maximize />}
-                </button>
-              )}
-              {cut && highlights.last && (
-                <span
-                  role="group"
-                  className={
-                    "highlightStrip " +
-                    (replaying ? "replaying" : "celebrating")
-                  }
-                  aria-label="Match highlight"
-                >
-                  <span className="replayTag">
-                    {replaying ? "Replay" : "Live"} <i />{" "}
-                    {highlights.last.outcome}
-                  </span>
-                  <span className="replayName">
-                    {highlights.last.name}{" "}
-                    <em>
-                      {cut === "contact"
-                        ? "Slow motion"
-                        : cut === "finish"
-                          ? highlights.last.dismissal || "At the rope"
-                          : highlights.last.dismissal ||
-                            highlights.last.shot.shot}
-                    </em>
-                  </span>
-                  <button onClick={skipHighlight} title="Skip highlight">
-                    <SkipForward size={15} /> Skip
+              {victory ? (
+                <>
+                  <div className="victory-title" role="status">
+                    <span className="winner-crest">
+                      <TeamCrest team={victory.team} size="sm" />
+                    </span>
+                    <span className="winner-copy">
+                      <small>
+                        <Trophy />
+                        Match winners
+                      </small>
+                      <b>{victory.team.name}</b>
+                    </span>
+                    <span className="winner-margin">
+                      Won by<b>{victory.margin}</b>
+                    </span>
+                  </div>
+                  <button
+                    className="skip-victory"
+                    title="Skip celebration (Esc)"
+                    onClick={() => showVictory(undefined)}
+                  >
+                    <SkipForward /> Skip
                   </button>
-                </span>
-              )}
-              {!busy && !cut && highlights.last && (
-                <button
-                  className="view3d replayButton"
-                  title="Replay last highlight (H)"
-                  onClick={() => {
-                    clearEventBanners();
-                    clearFireworks();
-                    highlights.play();
-                  }}
-                >
-                  <RotateCcw /> Replay
-                </button>
-              )}
-              {!busy && !cut && (log || done) && (
-                <strong>
-                  {done ? (past ? result : "Innings break") : log}
-                </strong>
+                </>
+              ) : (
+                <>
+                  {winner && !cut && !busy && (
+                    <button
+                      className="mapbutton"
+                      title="Replay victory celebration"
+                      onClick={playVictory}
+                    >
+                      <Trophy />
+                      Celebration
+                    </button>
+                  )}
+                  {!busy && !cut && !closeUp && (
+                    <TVGraphic
+                      key={Number(!!past) + "-" + history.length + "-" + id}
+                      score={s}
+                      history={history}
+                      bats={bats}
+                      bowler={bowler}
+                      bowlerId={id}
+                      batting={bat ? userTeam : aiTeam}
+                      bowling={bat ? aiTeam : userTeam}
+                      done={done}
+                    />
+                  )}
+                  {!busy && !cut && (
+                    <button
+                      className="view3d portrait"
+                      title="Player close-up"
+                      aria-pressed={closeUp}
+                      onClick={() => setCloseUp(!closeUp)}
+                    >
+                      {closeUp ? "Back to pitch" : "Player close-up"}
+                    </button>
+                  )}
+                  {!busy && !cut && (
+                    <button
+                      className="view3d"
+                      title="Switch camera"
+                      onClick={() => {
+                        setCloseUp(false);
+                        setView((view + 1) % 3);
+                      }}
+                    >
+                      <Camera />
+                      {["Batter", "Broadcast", "Side"][view]}
+                    </button>
+                  )}
+                  {!done && !busy && !cut && (
+                    <button
+                      className="mapbutton"
+                      onClick={() => open(bat ? "Opponent field" : "Set field")}
+                    >
+                      <Target />
+                      {bat ? "View field" : "Set field"}
+                    </button>
+                  )}
+                  {!cut && (
+                    <button
+                      title="Toggle focus view"
+                      onClick={() => expand(!full)}
+                    >
+                      {full ? <Minimize /> : <Maximize />}
+                    </button>
+                  )}
+                  {cut && highlights.last && (
+                    <span
+                      role="group"
+                      className={
+                        "highlightStrip " +
+                        (replaying ? "replaying" : "celebrating")
+                      }
+                      aria-label="Match highlight"
+                    >
+                      <span className="replayTag">
+                        {replaying ? "Replay" : "Live"} <i />{" "}
+                        {highlights.last.outcome}
+                      </span>
+                      <span className="replayName">
+                        {highlights.last.name}{" "}
+                        <em>
+                          {cut === "contact"
+                            ? "Slow motion"
+                            : cut === "finish"
+                              ? highlights.last.dismissal || "At the rope"
+                              : highlights.last.dismissal ||
+                                highlights.last.shot.shot}
+                        </em>
+                      </span>
+                      <button onClick={skipHighlight} title="Skip highlight">
+                        <SkipForward size={15} /> Skip
+                      </button>
+                    </span>
+                  )}
+                  {!busy && !cut && highlights.last && (
+                    <button
+                      className="view3d replayButton"
+                      title="Replay last highlight (H)"
+                      onClick={() => {
+                        clearEventBanners();
+                        clearFireworks();
+                        highlights.play();
+                      }}
+                    >
+                      <RotateCcw /> Replay
+                    </button>
+                  )}
+                  {!busy && !cut && (log || done) && (
+                    <strong>
+                      {done ? (past ? result : "Innings break") : log}
+                    </strong>
+                  )}
+                </>
               )}
             </div>
+            <DeliveryStrip
+              ref={statsRef}
+              busy={busy}
+              open={() => open("Wagon wheel")}
+              analyze={() => open("Match analysis")}
+              last={{
+                speed: lastBall ? releaseKph(lastBall.speed) : undefined,
+                distance: shotDistance(history.at(-1)),
+                projected: !!history.at(-1)?.carry,
+              }}
+            />
             {busy && !pending && phase !== "fielding" ? (
               <div className="timing">
                 <div>
@@ -1624,6 +1765,14 @@ function App() {
                 )}
               </div>
             </section>
+            {mind && (
+              <DynamicsButton
+                mind={mind}
+                bat={bat}
+                busy={busy}
+                open={() => open("Match dynamics")}
+              />
+            )}
             <section>
               <h4>
                 Batting <span>R</span>
@@ -1748,12 +1897,41 @@ function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <h2>
-              {modal}
+              {modal === "Wagon wheel" ? "Match analysis" : modal}
               <button title="Close" onClick={() => open("")}>
                 <X />
               </button>
             </h2>
-            {modal === "Edge check" && lastBall && history.at(-1)?.contact ? (
+            {modal === "Wagon wheel" || modal === "Match analysis" ? (
+              <MatchAnalysis
+                initial={modal === "Wagon wheel" ? modal : "Pitch map"}
+                format={f}
+                innings={[
+                  ...(past && pastHistory
+                    ? [
+                        {
+                          number: 1,
+                          team: teamName(!bat),
+                          short: (bat ? aiTeam : userTeam).shortName,
+                          bowlers: bats,
+                          players: bowls,
+                          history: pastHistory,
+                        },
+                      ]
+                    : []),
+                  {
+                    number: past ? 2 : 1,
+                    team: teamName(bat),
+                    short: (bat ? userTeam : aiTeam).shortName,
+                    bowlers: bowls,
+                    players: bats,
+                    history,
+                  },
+                ]}
+              />
+            ) : modal === "Edge check" &&
+              lastBall &&
+              history.at(-1)?.contact ? (
               <Evidence
                 contact={history.at(-1)!.contact!}
                 delivery={lastBall}
@@ -1786,6 +1964,16 @@ function App() {
                   open("");
                 }}
               />
+            ) : modal === "Match dynamics" && mind ? (
+              <DynamicsReport
+                mind={mind}
+                memory={memory}
+                batter={match.bat.name}
+                bowler={bowler.name}
+                bat={bat}
+                level={levels[level]}
+                reset={() => save({ memory: newMemory() })}
+              />
             ) : modal === "Scorecard" ? (
               <>
                 {past && card(past, first)}
@@ -1806,22 +1994,30 @@ function App() {
                 to start and time your release. Choose Set field to place your
                 nine fielders and keeper. Save named formations for future
                 matches. View field shows the opponent’s placements when
-                batting.<h3>Pitch and shot selection</h3>Pick a stroke or keep
-                Auto. Use the arrows before the bounce to adjust your feet.
-                Front suits full balls, Back suits short ones. The center button
-                resets your stance. Open the pitch report above the field to
-                review swing, bounce and turn. Step back for short balls and
-                forward for full ones. On dry pitches, try Ground against spin
-                for a sweep.<h3>Energy and fielding</h3>
+                batting. On Pro and Expert, follow a short ball with a
+                well-timed yorker or slower ball. Repeating the same line and
+                length lets the AI anticipate your delivery.
+                <h3>Adaptive AI</h3>On Pro and Expert, select the confidence,
+                rhythm and pressure bars to see what the AI has learned. It
+                remembers recent patterns on this device across matches. Vary
+                your shots and change your bowling sequence to catch it out.
+                <h3>Pitch and shot selection</h3>Pick a stroke or keep Auto. Use
+                the arrows before the bounce to adjust your feet. Front suits
+                full balls, Back suits short ones. The center button resets your
+                stance. Open the pitch report above the field to review swing,
+                bounce and turn. Step back for short balls and forward for full
+                ones. On dry pitches, try Ground against spin for a sweep.
+                <h3>Energy and fielding</h3>
                 Lightning shows energy. Bowling, running and diving tire
                 players. Rest and breaks restore energy. Tired players move
                 slower and lose accuracy. A lime ring marks the lead fielder and
                 cyan marks a relay receiver.<h3>Highlights and sound</h3>
-                Sixes, fours and wickets have automatic slow-motion replays.
-                Skip with Esc, or start the next ball immediately with Space.
-                Press H or choose Replay to watch again before the next
-                delivery. The speaker controls commentary, crowd and on-field
-                sounds.
+                Sixes, fours and wickets have automatic slow-motion replays. The
+                winning XI lifts the trophy after the last replay. Press Esc to
+                skip or select Celebration to watch it again. Skip with Esc, or
+                start the next ball immediately with Space. Press H or choose
+                Replay to watch again before the next delivery. The speaker
+                controls commentary, crowd and on-field sounds.
                 <h3>Winning</h3>
                 Outscore your opponent in two innings. Start a new match to
                 change overs, batting order and your XI.
@@ -1829,6 +2025,14 @@ function App() {
                 Switch between Batter, Bowler and Side between deliveries.
                 Player close-up shows your striker or bowler until the next
                 ball.
+                <h3>Shot analysis</h3>
+                Ball speed is measured at release. Distance tracks the ball
+                until the stop or boundary. For sixes, estimated carry is the
+                projected distance to the first bounce. Press W between balls to
+                inspect the wagon wheel by batter and innings. Press A for pitch
+                maps, scoring zones, Manhattan and worm graphs and partnerships.
+                Tap the on-field stats banner to cycle through both batters, the
+                bowler and the latest partnership.
                 <h3>Third umpire</h3>
                 Choose Charge against spin to step out. A miss can give the
                 keeper a stumping chance. Run outs, tight returns and stumpings

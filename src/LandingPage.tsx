@@ -567,8 +567,8 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
                   {level === 0
                     ? "Relaxed bowling lines and wider timing windows."
                     : level === 1
-                      ? "Balanced tactical fields and competitive chase AI."
-                      : "Aggressive matchups, sharp bowling, and smart running."}
+                      ? "Tighter shot timing. Vary pace and length to take wickets."
+                      : "Precise timing required. Bowlers counter lofts and batters punish repetition."}
                 </p>
               </div>
             </div>

@@ -329,6 +329,23 @@ export class Broadcast {
     }
   }
 
+  victoryCheer() {
+    if (
+      !this.enabled ||
+      !this.crowd ||
+      document.hidden ||
+      this.context?.state !== "running"
+    )
+      return;
+    this.stopCheer();
+    this.cheer = this.play(this.crowd, 0.32, 5.5, 4.7);
+  }
+
+  stopCheer() {
+    this.cheer?.stop();
+    this.cheer = undefined;
+  }
+
   dispose() {
     this.listen(false);
     window.removeEventListener("pointerdown", this.unlock);

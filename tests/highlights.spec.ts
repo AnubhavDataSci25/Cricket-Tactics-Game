@@ -3,8 +3,8 @@ import { resumeMatch } from "./setup";
 
 for (const [name, roll, press] of [
   ["SIX", 0.3, 1540],
-  ["FOUR", 0.25, 1490],
-  ["WICKET", 0.3, 1460],
+  ["FOUR", 0.25, 1506],
+  ["WICKET", 0.3, 1640],
 ] as const) {
   test(
     name + " celebration, slow motion and replay without scoring again",

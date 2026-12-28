@@ -2,9 +2,31 @@
 
 Open [dist/index.html](dist/index.html) in Chrome with WebGL 2 and hardware acceleration enabled to play offline. Choose teams, match conditions and your XI. Call the toss to determine who chooses whether to bat or bowl. Starting a match replaces the local save.
 
+## Victory celebration
+
+After a win, the winning eleven gather for a trophy lift once the final highlight finishes. The first player in the winning lineup leads the celebration. Press **Esc** or tap **Skip** to return to the pitch. Select **Celebration** to watch again without changing the score. Ties have their own result banner.
+
+## Difficulty
+
+Club retains the original timing. Pro and Expert narrow the batting window, with the biggest cost for mistimed lofts. The ideal press and the bowling meter stay the same. The AI tracks each batter’s recent lofts and varies its replies. When bowling, set up the batter with stock balls, then change length or pace with an accurate release. Expert batters recover faster and attack predictable deliveries more often.
+
+### Adaptive AI and match dynamics
+
+On Pro and Expert, select the three bars in the score panel to see the AI’s current read. It learns from up to 18 of your recent swings and 18 of your deliveries, saved locally across matches. It weighs newer examples more heavily. Expert acts on fewer examples and commits to its predictions more often. Try a different line or length when the AI starts anticipating your sequence. **Clear learned patterns** forgets both sets of tendencies while keeping the current match, score and player form. Club neither uses nor updates this memory.
+
+Confidence belongs to the striker and rhythm belongs to the selected bowler. Each starts at 50 every innings. Clean strokes help the batter recover from misses. Dots, wickets and accurate releases help the bowler recover from expensive deliveries. Pressure depends on the chase, wickets, recent scoring and balls remaining. The score panel shows your side’s pressure. Open **Match dynamics** for both sides. These effects adjust timing tolerance, shot choices and release control while the usual contact, fielding and review rules determine the result.
+
+## Ball speed and shot analysis
+
+The strip below the match shows release speed in km/h and tracks shot distance in metres up to the stop, catch or boundary. For a six, **Est. carry** shows the projected distance to the first bounce. Misses and byes have no shot distance.
+
+Between deliveries, choose **Wagon wheel** or press **W**. Filter by innings, batter or runs, then pick a line or use the shot selector to see the stroke, contact, distance and release speed. The chart puts the off side on the right for both batting hands and draws sixes to the rope. It includes runs off the bat on no-balls and excludes extras. First-innings history is retained when starting the chase. Older saves only show data they recorded.
+
+Choose **Analysis** or press **A** between balls. Filter the pitch map by bowler and batter, select a bounce, or explore eight scoring zones. Manhattan shows runs per over and the worm compares cumulative scores by legal ball. Choose an over to compare both innings. The graphs require delivery records from the start of an innings. Partnerships include extras and break down each batter’s contribution. Click the TV banner on the pitch to cycle through both batters, the bowler and the latest partnership.
+
 ## Bowling and decision reviews
 
-The desktop match view gives a quarter of the width to the bowling plan, half to the ground and a quarter to the scorecard. On narrow screens the pitch controls and scorecard sit below the ground.
+The desktop match view uses a 2:7:3 grid for the bowling plan, the ground and the scorecard. On narrow screens the pitch controls and scorecard sit below the ground.
 
 - Choose **Over the wicket** or **Round the wicket** before starting a delivery. Drag on the left pitch map or the 3D strip to pick a bounce point. With the map focused, the arrow keys adjust line and length. Leg and off follow the striker's handedness.
 - On a disputed LBW or catch, use **U** to challenge the on-field call or **Space** to accept it. The CPU can also challenge. Press **Space** after a review to confirm the result and update the score.

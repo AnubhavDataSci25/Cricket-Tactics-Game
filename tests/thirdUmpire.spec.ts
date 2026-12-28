@@ -28,10 +28,12 @@ for (const kind of ["Stumping", "Run out", "LBW"]) {
       );
       await page.keyboard.press("Space");
       if (kind === "Run out") {
-        await page.clock.fastForward(1640);
+        await page.clock.fastForward(1627);
         await page.keyboard.press("Space");
         await page.clock.fastForward(650);
         await page.clock.runFor(32);
+        // A hesitant call leaves the runner short on the return from cover.
+        await page.clock.fastForward(520);
         await page.keyboard.press("r");
         await page.clock.fastForward(12000);
       } else await page.clock.fastForward(3000);
