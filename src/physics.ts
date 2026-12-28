@@ -105,6 +105,7 @@ export function deliver(
   wear = freshPitch(),
   end = Math.floor(age / 6) % 2,
   customLength?: number,
+  round = false,
 ) {
   const spin = bowler.spin,
     side = left ? -1 : 1;
@@ -133,9 +134,16 @@ export function deliver(
     : [0.055, -0.08, 0.03, 0, -0.31, 0.31, -0.04, 0.04][variation] *
       (0.35 + 0.65 * Math.exp(-age / 15)) *
       (bowler.swing / 80);
-  const lateral = line / 24 + noise * (1 - accuracy) * 0.46;
+  // Right-arm release in batter-relative coordinates. Aim through a picked
+  // bounce point, letting the change of angle carry on after pitching.
+  const releaseX = (round ? -1.11 : 0.49) * side;
+  const error = noise * (1 - accuracy) * 0.46;
+  const lateral =
+    customLength !== undefined
+      ? ((line / 24 + error - swing) * span - releaseX * length) / land
+      : line / 24 + error + ((0.49 * side - releaseX) * length) / land;
   const landingX =
-    0.49 * side * (1 - land / span) + (lateral * land) / span + swing;
+    releaseX * (1 - land / span) + (lateral * land) / span + swing;
   const cell = patch(end, length, landingX * side),
     rough = wear[cell] ?? 0;
   const pitch = wornSurface(surface, rough);
@@ -178,6 +186,8 @@ export function deliver(
     rebound,
     swing,
     lateral,
+    round,
+    releaseX,
     breakAngle,
     side,
     accuracy,
@@ -195,7 +205,7 @@ export function sample(d: Delivery, time: number) {
   const movement =
     d.swing * (alpha ** 2 + (2 * (z - d.land > 0 ? z - d.land : 0)) / d.land);
   const x =
-    0.49 * d.side * (1 - z / d.span) +
+    (d.releaseX ?? 0.49 * d.side) * (1 - z / d.span) +
     (d.lateral * z) / d.span +
     movement +
     Math.max(0, z - d.land) * d.breakAngle;

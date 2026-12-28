@@ -44,12 +44,12 @@ export function lengthZone(length: number): { label: string; color: string } {
 export function targetToWorld(line: number, length: number, sign: number) {
   return {
     x: (line / 24) * sign,
-    z: 10.0 - length,
+    z: deliveryZ(17.8 - length),
   };
 }
 
 export function worldToTarget(worldX: number, worldZ: number, sign: number) {
   const line = worldX * sign * 24;
-  const length = 10.0 - worldZ;
+  const length = 17.8 - (worldZ + 7.8) * (17.8 / 17.25);
   return clampPitchTarget(line, length);
 }

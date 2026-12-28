@@ -2,6 +2,19 @@
 
 Open [dist/index.html](dist/index.html) in Chrome with WebGL 2 and hardware acceleration enabled to play offline. Choose teams, match conditions and your XI. Call the toss to determine who chooses whether to bat or bowl. Starting a match replaces the local save.
 
+## Bowling and decision reviews
+
+The desktop match view gives a quarter of the width to the bowling plan, half to the ground and a quarter to the scorecard. On narrow screens the pitch controls and scorecard sit below the ground.
+
+- Choose **Over the wicket** or **Round the wicket** before starting a delivery. Drag on the left pitch map or the 3D strip to pick a bounce point. With the map focused, the arrow keys adjust line and length. Leg and off follow the striker's handedness.
+- On a disputed LBW or catch, use **U** to challenge the on-field call or **Space** to accept it. The CPU can also challenge. Press **Space** after a review to confirm the result and update the score.
+- Both sides start each innings with two reviews. A failed challenge costs one. A reversal or umpire’s call keeps the review.
+- **3D tracking** follows the recorded flight in cyan, the bounce to impact in lime, and the projected path to the wickets in orange. Switch angles or jump to **At wickets**.
+- **UltraEdge** illustrates the contact model with a moving trace. Choose **At bat** and use the frame buttons for 0.5 ms steps. The trace is generated from the simulation, with no microphone input.
+- Against spin, **Charge** advances the striker down the pitch for one ball. If the striker misses, the keeper's gather and transfer compete with the time needed to regain ground.
+- Run-outs, close safe returns and stumping attempts trigger a free third-umpire check. Choose **Bail frame** to compare bat and crease at the instant of the break. Toggle between square-leg and overhead views, or scrub and step in 5 ms intervals. The umpire inset shows the TV referral and decision.
+- **Edge check · Last ball** reopens the completed delivery without changing the score. Crease replays reconstruct the final movement from the saved throw and running times, including the batter at risk and the end attacked.
+
 ## Match audio
 
 Use the speaker in the top bar to mute or restore the whole stadium mix. The setting is saved locally. A restored match may need a click or key press for browser audio to start. Switching tabs silences the game.

@@ -57,6 +57,9 @@ export const motion = {
   defenders: [] as string[],
   path: null as Path | null,
   bowled: false,
+  pad: false,
+  charge: false,
+  round: false,
   bat: true,
   delivery: null as Delivery | null,
   progress: 0,
@@ -435,7 +438,7 @@ export function startGround(
       camera.position.set(0.37 * m.sign, 2.27, 15.16);
       camera.lookAt(0, 1.13, 4.6);
     } else if (m.view === 1) {
-      camera.position.set(-1.06 * m.sign, 3.14, -24.1);
+      camera.position.set(m.round ? 2.45 : -2.45, 3.85, -24.1);
       camera.lookAt(0, 1.28, 1);
     } else {
       camera.position.set(35, 4.2, -1.85);
@@ -444,11 +447,12 @@ export function startGround(
     const d = m.delivery,
       playing = m.t >= 0 && d;
     const batterPos = clampBatterOffset(m.x, m.y, m.sign);
-    striker.group.position.set(batterPos.worldX, 0, batterPos.worldZ);
+    const stride = m.charge && playing ? ease((m.progress-.05)/.8) : 0;
+    striker.group.position.set(batterPos.worldX, 0, m.charge && playing ? 9.34 - .87*stride : batterPos.worldZ);
     striker.group.rotation.y = 0;
     striker.group.scale.x = m.sign;
     striker.pose(0, 0, 0, m);
-    partner.group.position.set(1.66, 0, -9.32);
+    partner.group.position.set(m.round ? 1.66 : -1.66, 0, -9.32);
     partner.group.rotation.y = pi;
     partner.pose();
     m.points.forEach(([x, y], i) => {
@@ -476,7 +480,7 @@ export function startGround(
         )
       : 0;
     bowler.group.position.set(
-      0.8,
+      m.round ? -0.8 : 0.8,
       0,
       -15.8 + run * 8 + (playing ? clamp(m.progress) * 1.5 : 0),
     );
@@ -513,7 +517,7 @@ export function startGround(
     if (!playing) return;
     const contact =
       m.contact?.ball ??
-      atDepth(d, (-m.y * 0.52) / 6 + (m.shot === "Late cut" ? -0.3 : 0));
+      atDepth(d, (m.charge ? 1.04 : (-m.y * 0.52) / 6) + (m.shot === "Late cut" ? -0.3 : 0));
     const time = clamp(m.progress) * contact.time;
     const p = sample(d, time),
       dt = Math.max(0, m.follow - 0.115);
@@ -542,6 +546,9 @@ export function startGround(
       );
       ball.position.add(vec(age * 1.7, -age * age * 4.9, age * 1.2));
       ball.position.y = Math.max(0.05, ball.position.y);
+    } else if (dt > 0 && m.pad) {
+      ball.position.z -= Math.min(dt, 0.42) * 1.6;
+      ball.position.y = Math.max(0.04, ball.position.y - 4.9 * dt * dt);
     } else if (dt > 0) {
       ball.position.z += dt * 17;
       ball.position.y = Math.max(0.06, ball.position.y - 1.8 * dt);
@@ -579,6 +586,7 @@ export function startGround(
       m.targetLine,
       m.targetLength,
       m.showTarget,
+      m.round,
       m.sign,
       m.strikerName,
       m.partnerName,
@@ -748,6 +756,7 @@ export function startGround(
       // players, equipment and shadows remain live at the presentation rate.
       const key = [
         m.view,
+        m.round,
         m.sign,
         m.night,
         m.team,

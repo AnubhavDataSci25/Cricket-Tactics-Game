@@ -1,8 +1,18 @@
 import { expect, it } from "vitest";
 import { squad } from "./engine";
-import { intercept, lineup, preset, type Point } from "./field";
+import {
+  BOUNDARY_CATCH_MARGIN,
+  CATCH_MAX_HEIGHT,
+  CATCH_MIN_HEIGHT,
+  boundary,
+  intercept,
+  lineup,
+  preset,
+  type Point,
+} from "./field";
 import { chase, route, ballAt, runningTime, Runs, type Shot } from "./live";
 import { available, workload, rested } from "./fitness";
+import { strike } from "./physics";
 const team = squad(0).slice(0, 11),
   players = lineup(team, 7),
   points = preset(1, true).points;
@@ -105,4 +115,117 @@ it("affects running, bowling and fielding without changing base skills or eligib
   expect(runningTime(fatigued, fatigued)).toBeGreaterThan(runningTime(p, p));
   expect(available(team[0], { [team[0].name]: 65 }).bowl).toBe(0);
   expect(available(p, {})).toEqual(p);
+});
+
+it("never awards a catch after the ball has bounced or past the boundary margin", () => {
+  const path = strike(22, 0.55); // Lofted ball
+  const slow = { ...team[0], speed: 45, reaction: 50 };
+  const p = { ...team[0], speed: 80, reaction: 80 };
+  // Fielder placed 14m behind carry -> cannot reach before bounce, MUST be ground fielding only
+  const afterBounce = intercept(
+    [[0, path.carry - 10 + 14]],
+    0,
+    22,
+    path.carry,
+    path.distance,
+    true,
+    [slow],
+    path,
+  );
+  expect(afterBounce.caught).toBe(false);
+  expect(afterBounce.index).toBe(0);
+
+  // Near/at boundary rope -> verify a catch is never awarded outside boundary margin
+  const nearRope = boundary(0) - BOUNDARY_CATCH_MARGIN + 0.5;
+  const ropeHit = intercept(
+    [[0, nearRope - 10]],
+    0,
+    28,
+    boundary(0),
+    boundary(0),
+    true,
+    [slow],
+    strike(28, 0.65),
+  );
+  if (ropeHit.caught) {
+    expect(ropeHit.at).toBeLessThanOrEqual(boundary(0) - BOUNDARY_CATCH_MARGIN);
+  }
+  // High ball still well above catching height when passing the boundary margin
+  const highPath = strike(30, 0.72);
+  const outsideMargin = intercept(
+    [[0, boundary(0) - 10]],
+    0,
+    30,
+    highPath.carry,
+    boundary(0),
+    true,
+    [slow],
+    highPath,
+  );
+  expect(outsideMargin.caught).toBe(false);
+});
+
+it("catches lofted balls strictly before ground bounce within catching height", () => {
+  const path = strike(22, 0.52);
+  const p = { ...team[0], speed: 85, reaction: 85 };
+  // Place fielder right beneath the descending airborne ball before carry
+  const targetAlong = path.carry - 2.5;
+  const hit = intercept(
+    [[0, targetAlong - 10]],
+    0,
+    22,
+    path.carry,
+    path.distance,
+    true,
+    [p],
+    path,
+  );
+  expect(hit.caught).toBe(true);
+  expect(hit.at).toBeLessThanOrEqual(path.carry);
+  expect(hit.catchTime).toBeDefined();
+  expect(hit.catchTime!).toBeLessThan(path.airborne);
+  expect(hit.catchHeight).toBeGreaterThanOrEqual(CATCH_MIN_HEIGHT);
+  expect(hit.catchHeight).toBeLessThanOrEqual(CATCH_MAX_HEIGHT);
+});
+
+it("holds a caught ball at catch height in the fielder's hands (not on the ground)", () => {
+  const c = chase(
+    {
+      ...shot,
+      loft: true,
+      dive: false,
+      ball: { runs: 0, out: "Caught" },
+      catchHeight: 1.45,
+      catchTime: 1.2,
+      read: { ...shot.read, angle: 0, travel: 30, stop: 0 },
+    },
+    [
+      [0, 20],
+      [25, 10],
+    ],
+    [players[0], players[1]],
+    () => 0.1, // Guarantee catch held (drop check is rand() > 0.36 + catching * 0.0065)
+  );
+  expect(c.caught).toBe(true);
+  expect(ballAt(c, c.flight, true).height).toBeCloseTo(1.45, 3);
+  expect(ballAt(c, c.flight + 0.3, true).height).toBeCloseTo(1.45, 3);
+});
+
+it("does not clobber dive flag with a farther losing fielder", () => {
+  const p = { ...team[0], speed: 60, reaction: 60 };
+  // Closer fielder needs no dive (gap 0), farther fielder needs dive (gap 11)
+  const hit = intercept(
+    [
+      [0, 20],
+      [11, 25],
+    ],
+    0,
+    20,
+    5,
+    60,
+    false,
+    [p, p],
+  );
+  expect(hit.index).toBe(0);
+  expect(hit.dive).toBe(false);
 });

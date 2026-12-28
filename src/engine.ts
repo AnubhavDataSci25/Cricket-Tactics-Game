@@ -99,7 +99,12 @@ export function score(
     a = s.bat[s.striker],
     b = s.bowl[s.bowler];
   const illegal = extra === "Wd" || extra === "Nb";
-  if ((s.free || illegal) && out !== "Run out") out = undefined;
+  if (
+    (s.free || illegal) &&
+    out !== "Run out" &&
+    !(out === "Stumped" && extra === "Wd" && !s.free)
+  )
+    out = undefined;
   if (!extra || extra === "Nb") a.runs += runs;
   if (extra !== "Wd") a.balls++;
   s.runs += runs + Number(illegal);

@@ -25,6 +25,8 @@ test("play through a short match", async ({ page }) => {
       await page.clock.runFor(48);
       await page.clock.fastForward(20000);
       await page.clock.runFor(50);
+      if (await page.getByRole("dialog", { name: /Decision review|Third umpire/ }).isVisible())
+        await page.keyboard.press("Space");
     }
     if (!j) {
       await expect(page.locator(".primary")).toContainText("Start chase");

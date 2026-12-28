@@ -22,7 +22,8 @@ function getSdk() {
  * Initialize PokiSDK safely with .then() / .catch() fallback.
  * Always resolves to true/false (never rejects).
  */
-export function initPoki() {
+export async function initPoki() {
+  if (typeof window !== "undefined" && window.pokiScript) await window.pokiScript;
   if (initPromise) return initPromise;
   const sdk = getSdk();
   if (!sdk || typeof sdk.init !== "function") {

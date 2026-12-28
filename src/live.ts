@@ -4,9 +4,18 @@ import { flightTime, polar, reaction, sprint, type Point } from "./field";
 import type { simulate } from "./simulation";
 export type Shot = { read: import("./tactics").Read } & Omit<
   ReturnType<typeof simulate>,
-  "path" | "read"
+  | "path"
+  | "read"
+  | "catchHeight"
+  | "catchTime"
+  | "appeal"
+  | "pad"
+  | "crease"
+  | "charged"
 > &
-  Partial<Pick<ReturnType<typeof simulate>, "path">>;
+  Partial<
+    Pick<ReturnType<typeof simulate>, "path" | "catchHeight" | "catchTime">
+  >;
 export const dist = (a: Point, b: Point) =>
   Math.hypot(a[0] - b[0], a[1] - b[1]);
 export const clamp = (x: number) => Math.min(1, Math.max(0, x));
@@ -99,9 +108,14 @@ export function chase(
 ) {
   const { angle, travel, stop } = shot.read;
   const point = polar(angle, travel!);
-  const flight = shot.path
-    ? timeTo(shot.path, travel!)
-    : flightTime(travel!, shot.speed, shot.loft);
+  const isCaughtAttempt = shot.ball.out === "Caught";
+  const catchHeight = isCaughtAttempt ? (shot.catchHeight ?? 1.15) : 0;
+  const flight =
+    isCaughtAttempt && shot.catchTime !== undefined
+      ? shot.catchTime
+      : shot.path
+        ? timeTo(shot.path, travel!)
+        : flightTime(travel!, shot.speed, shot.loft);
   const order = points
     .map((p, i) => ({
       i,
@@ -113,9 +127,10 @@ export function chase(
   const lead = stop >= 0 ? stop : order[0].i;
   const dive = shot.dive;
   const player = players[lead];
-  const pickup = dive
-    ? flight
-    : Math.max(flight, order.find((v) => v.i === lead)!.time);
+  const pickup =
+    isCaughtAttempt || dive
+      ? flight
+      : Math.max(flight, order.find((v) => v.i === lead)!.time);
   const drop =
     shot.ball.out === "Caught" && rand() > 0.36 + player.catching * 0.0065;
   if (drop) delete shot.ball.out;
@@ -151,6 +166,7 @@ export function chase(
     deadline,
     boundary,
     caught,
+    catchHeight,
     drop,
     player,
     points,
@@ -162,6 +178,7 @@ export function runningTime(a: Player, b: Player) {
   return 4.72 - 0.021 * Math.min(a.running, b.running);
 }
 export class Runs {
+  lastHome = -Infinity;
   completed = 0;
   start = Infinity;
   queued = false;
@@ -183,6 +200,7 @@ export class Runs {
   }
   advance(t: number) {
     while (t >= this.start + this.duration) {
+      this.lastHome = this.start + this.duration;
       this.completed++;
       this.won = this.completed >= this.need;
       this.start =
@@ -253,11 +271,23 @@ export function ballAt(c: Chase, t: number, loft: boolean) {
   }
   if (t < c.flight || c.boundary)
     return arc([0, -10], c.point, 0, c.flight, loft ? 29 : 3);
-  if (t < c.release || c.caught)
+  if (t < c.release || c.caught) {
+    if (c.caught) {
+      return {
+        position: c.point,
+        height: c.catchHeight,
+      };
+    }
     return {
       position: c.point,
-      height: c.drop ? Math.max(0, 4 * Math.sin((t - c.pickup) * 8)) : 0,
+      height: c.drop
+        ? Math.max(
+            0,
+            (c.catchHeight || 1.2) * (1 - clamp((t - c.pickup) / 0.35)),
+          )
+        : 0,
     };
+  }
   if (relay && t < relay.release) {
     const off: Point = [relay.point[0] + relay.miss, relay.point[1]];
     if (t < relay.receive)

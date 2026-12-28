@@ -159,6 +159,7 @@ export function contact(
     label,
     across,
     along,
+    rim,
     miss,
     edge,
     angle,

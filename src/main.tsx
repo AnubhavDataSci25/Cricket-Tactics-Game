@@ -3,6 +3,7 @@ import { choices, selectStroke } from "./contact";
 import { captureHighlight, Highlights, type Cut } from "./highlights";
 import {
   deliver,
+  sample,
   atDepth,
   wicketTime,
   freshPitch,
@@ -94,7 +95,11 @@ import {
 import "@fontsource-variable/inter";
 import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/800-italic.css";
+import { newReviews, edgeCheck, resolveReview, type Review } from "./review";
+import { runCheck, type CreaseCheck } from "./thirdUmpire";
+import { ReviewDialog, Evidence, type Pending } from "./ReviewDialog";
 import "./style.css";
+import "./match.css";
 
 const starters = Array.from({ length: 11 }, (_, i) => i);
 function fresh(
@@ -121,6 +126,9 @@ function fresh(
     surface: 0,
     wear: freshPitch(),
     lastBall: null as Delivery | null,
+    lastReview: null as Review | null,
+    lastCheck: null as CreaseCheck | null,
+    reviews: newReviews(),
     load: {} as Load,
     level: 1,
     field: null as Formation | null,
@@ -163,6 +171,9 @@ function App() {
   const {
     surface,
     lastBall,
+    reviews,
+    lastReview,
+    lastCheck,
     wear,
     userTeamId,
     aiTeamId,
@@ -184,6 +195,8 @@ function App() {
     [format, setFormat] = useState(f),
     [xi, setXi] = useState(ids),
     [batFirst, setFirst] = useState(first);
+  const [pending, setPending] = useState<Pending | null>(null);
+  const [round, setRound] = useState(false);
   const [phase, setPhase] = useState("ready"),
     [mode, setMode] = useState(0),
     [difficulty, setDifficulty] = useState(level),
@@ -304,7 +317,7 @@ function App() {
   useEffect(() => {
     if (!started || !ground.current) return;
     const game = startGround(ground.current, highlights, () => {
-      notifyGameLoadingFinished();
+      void initPoki().then(notifyGameLoadingFinished);
     });
     mountEventBanners(sceneRef.current);
     return () => {
@@ -314,6 +327,7 @@ function App() {
   }, [started, highlights]);
   useEffect(() => {
     motion.bat = bat;
+    motion.round = !bat && round;
     motion.strikerName = bats[s.striker].name;
     motion.partnerName = bats[s.other].name;
     motion.view = view;
@@ -341,6 +355,7 @@ function App() {
   }, [
     bat,
     busy,
+    round,
     done,
     line,
     targetLength,
@@ -368,7 +383,7 @@ function App() {
     setMode(n);
     if (!choices[n].includes(selected)) select("Auto");
   }
-  function move(x: number, y: number) {
+  function move(x: number, y: number, charge = false) {
     if (
       !bat ||
       done ||
@@ -381,6 +396,7 @@ function App() {
     )
       return;
     const clamped = clampBatterOffset(x, y, sign);
+    motion.charge = charge && bowler.spin;
     motion.x = clamped.x;
     motion.y = clamped.y;
     if (busy && motion.delivery)
@@ -394,15 +410,17 @@ function App() {
   }
   function reset() {
     select("Auto");
+    motion.charge = false;
     motion.x = motion.y = 0;
     setVar(0);
     setMode(0);
+    setRound(false);
 
     setLine(0);
     setTargetLength(null);
   }
   function advance() {
-    if (adPlaying || paused) return;
+    if (adPlaying || paused || pending) return;
     if (motion.t === -1) {
       if (cut) skipHighlight();
       highlights.stop(true);
@@ -420,6 +438,9 @@ function App() {
         save({
           past: s,
           lastBall: null,
+          lastReview: null,
+          lastCheck: null,
+          reviews: newReviews(),
           load: rested(load, 12),
           s: innings(),
           log: "",
@@ -443,6 +464,7 @@ function App() {
       return;
     }
     earlyRun.current = false;
+    signalUmpire("NONE");
     setCloseUp(false);
     setStatus("");
     broadcast.unlock();
@@ -462,7 +484,10 @@ function App() {
         noise,
         wear,
         end,
-        bat ? undefined : (targetLength ?? undefined),
+        bat
+          ? undefined
+          : (targetLength ?? defaultLengthForVariation(bowler.spin, variation)),
+        !bat && round,
       );
     let flight = createBall(
       bat ? Math.min(1, 0.49 + 0.1 * level + Math.random() * 0.37) : 0.7,
@@ -480,6 +505,7 @@ function App() {
       bat ? selected : "Auto",
     );
     motion.contact = null;
+    motion.pad = false;
     motion.swingAt = -1;
     motion.follow = -2;
     motion.inPlay = false;
@@ -514,7 +540,8 @@ function App() {
       motion.follow = (elapsedMs - runup - flightMs) / 1000;
       if (!bounced && motion.progress > 0) {
         const depth =
-          (-motion.y * 0.52) / 6 + (motion.shot === "Late cut" ? -0.3 : 0);
+          (motion.charge ? 1.04 : (-motion.y * 0.52) / 6) +
+          (motion.shot === "Late cut" ? -0.3 : 0);
         if (motion.progress * atDepth(flight, depth).time >= flight.bounceAt) {
           bounced = true;
           broadcast.bounce(flight);
@@ -543,11 +570,14 @@ function App() {
           flight,
           bat ? selected : "Auto",
           motion.hit < 0 ? 1 : ((motion.hit - 1) * (runup + flightMs)) / 1000,
+          motion.charge,
         );
+        motion.charge = outcome.charged;
         motion.contact = outcome.read.contact;
         broadcast.strike(motion.contact!);
         motion.shot = motion.contact.shot;
         motion.inPlay = outcome.inPlay;
+        motion.pad = outcome.pad;
         motion.path = outcome.path;
         motion.bowled = outcome.ball.out === "Bowled";
         Object.assign(motion, {
@@ -555,17 +585,8 @@ function App() {
           dy: outcome.dy,
           loft: outcome.loft,
         });
-        if (
-          !bannerTriggered &&
-          (outcome.ball.out === "Bowled" ||
-            (!outcome.inPlay && outcome.ball.out === "LBW"))
-        ) {
-          showEventBanner(
-            "WICKET",
-            outcome.ball.out === "Bowled"
-              ? `BOWLED · ${bats[s.striker].name}`
-              : `LBW · ${bats[s.striker].name}`,
-          );
+        if (!bannerTriggered && outcome.ball.out === "Bowled") {
+          showEventBanner("WICKET", `BOWLED · ${bats[s.striker].name}`);
           triggerFireworks("WICKET", "#fb7185", "#fde68a");
           signalUmpire("WICKET");
           bannerTriggered = true;
@@ -668,6 +689,7 @@ function App() {
           return;
         }
         runs.finish(outcome.ball, s, ch);
+        outcome.crease = runCheck(runs, ch, s, outcome.ball);
         if (!outcome.ball.runs && outcome.ball.extra === "B")
           delete outcome.ball.extra;
         outcome.read.runs = outcome.ball.extra ? 0 : outcome.ball.runs;
@@ -677,7 +699,70 @@ function App() {
         requestAnimationFrame(frame);
         return;
       }
+      // Check only a completed catch. A dropped chance stays live.
+      const c = outcome.read.contact;
+      const appeal =
+        live?.ch.caught && c.edge
+          ? edgeCheck(c, Math.random())
+          : outcome.appeal;
+      const final = outcome;
+      if (final.crease) {
+        const check = final.crease;
+        if (!broken) broadcast.impact("stumps", 0.55, 1.05);
+        setPhase("decision");
+        signalUmpire("REFER");
+        setPending({
+          crease: check,
+          name: bats[check.batter].name,
+          reviewed: true,
+          delivery: flight,
+          contact: c,
+          finish: () => {
+            setPending(null);
+            settle(final);
+          },
+        });
+        return;
+      }
+      if (!appeal) return settle(final);
+      const side = appeal.original === bat ? "user" : "cpu";
+      const request: Review = { appeal, side, reviewed: false };
+      if (!reviews[side]) return settle(final, request);
+      if (side === "cpu") {
+        if (!appeal.close || Math.random() > 0.55)
+          return settle(final, request);
+        request.reviewed = true;
+      }
+      setPhase("decision");
+      signalUmpire(
+        request.reviewed ? "REFER" : appeal.original ? "WICKET" : "NOT_OUT",
+      );
+      setPending({
+        ...request,
+        delivery: flight,
+        contact: c,
+        finish: (reviewed) => {
+          setPending(null);
+          settle(final, { ...request, reviewed });
+        },
+      });
+    }
+    let settled = false;
+    function settle(
+      outcome: ReturnType<typeof simulate>,
+      decision: Review | null = null,
+    ) {
+      if (settled) return;
+      settled = true;
+      const live = motion.live;
       const { ball } = outcome;
+      const ruling = decision && resolveReview(reviews, decision);
+      if (ruling) {
+        if (ruling.dismissal) ball.out = ruling.dismissal;
+        else delete ball.out;
+        outcome.read.wicket = ruling.out;
+      }
+      if ((decision || outcome.crease) && !ball.out) signalUmpire("NOT_OUT");
       if (!bannerTriggered) {
         if (ball.out) {
           const victimName =
@@ -747,6 +832,9 @@ function App() {
       save({
         s: next,
         lastBall: flight,
+        lastReview: decision,
+        lastCheck: outcome.crease ?? null,
+        reviews: ruling?.reviews ?? reviews,
         wear: scuff(wear, flight),
         load: workload(
           load,
@@ -784,12 +872,25 @@ function App() {
                       ? "Direct hit"
                       : "Clean return"))
             : ""),
-        log: result + " · " + timingText + (bat ? " timing" : " release"),
+        log:
+          result +
+          (decision?.reviewed
+            ? " · DRS " +
+              (decision.appeal.call
+                ? "umpire’s call"
+                : ruling?.lost
+                  ? "upheld"
+                  : "overturned")
+            : "") +
+          " · " +
+          timingText +
+          (bat ? " timing" : " release"),
       });
       if (next.reset) setVar(0);
       if (ball.out || next.reset || finished(next, f, target)) {
         gameplayStop();
       }
+      motion.charge = false;
       motion.live = null;
       motion.t = -1;
       motion.dx = motion.dy = 0;
@@ -838,7 +939,7 @@ function App() {
     if (started && !done && !modal) gameplayStart();
   }
   function pauseMatch() {
-    if (!started || modal) return;
+    if (!started || modal || pending) return;
     setPaused(true);
     setRewardMsg("");
     gameplayStop();
@@ -892,9 +993,23 @@ function App() {
       startNow();
     }
   }
+  function challenge() {
+    if (!pending || pending.reviewed) return;
+    signalUmpire("REFER");
+    setPending({ ...pending, reviewed: true });
+  }
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (adPlaying) return;
+      if (pending) {
+        if (e.code === "KeyU" || e.code === "Space") {
+          e.preventDefault();
+          if (e.repeat) return;
+          if (e.code === "Space") pending.finish(pending.reviewed);
+          else challenge();
+        }
+        return;
+      }
       if (e.key === "Escape") {
         e.preventDefault();
         if (modal) open("");
@@ -1038,7 +1153,7 @@ function App() {
           </button>
           <button
             title={paused ? "Resume" : "Pause (ESC)"}
-            disabled={adPlaying || done}
+            disabled={adPlaying || done || !!pending}
             onClick={() => (paused ? resumeMatch() : pauseMatch())}
           >
             {paused ? "Resume" : "Pause"}
@@ -1084,6 +1199,132 @@ function App() {
           </button>
         </div>
         <div className="layout">
+          <div className="bowling-panel">
+            {!bat && !done ? (
+              <fieldset disabled={busy}>
+                <div className="match-panel-title">
+                  <Target size={17} /> Bowling plan
+                </div>
+                <div
+                  className="release-side"
+                  role="group"
+                  aria-label="Bowling side"
+                >
+                  {["Over the wicket", "Round the wicket"].map((label, i) => (
+                    <button
+                      key={label}
+                      aria-pressed={round === !!i}
+                      onClick={() => setRound(!!i)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <PitchLocator
+                  readOnly={busy}
+                  line={line}
+                  length={
+                    targetLength ??
+                    defaultLengthForVariation(bowler.spin, variation)
+                  }
+                  onChange={(pickedLine, pickedLength) => {
+                    setLine(pickedLine);
+                    setTargetLength(pickedLength);
+                  }}
+                  onReset={() => {
+                    setLine(0);
+                    setTargetLength(null);
+                  }}
+                />
+                <div className="bowl-selects">
+                  <button title="Edit field" onClick={() => open("Set field")}>
+                    {active.name}
+                  </button>
+                  <select
+                    aria-label="Delivery"
+                    value={variation}
+                    onChange={(e) => {
+                      setVar(+e.target.value);
+                      setTargetLength(null);
+                      e.target.blur();
+                    }}
+                  >
+                    {variations(bowler).map((v, i) => (
+                      <option key={v} value={i}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    aria-label="Line"
+                    value={[-6, 0, 6].includes(line) ? line : "custom"}
+                    onChange={(e) => {
+                      setLine(+e.target.value);
+                      e.target.blur();
+                    }}
+                  >
+                    {![-6, 0, 6].includes(line) && (
+                      <option value="custom" disabled>
+                        Custom
+                      </option>
+                    )}
+                    {["Leg", "Middle", "Off"].map((v, i) => (
+                      <option key={v} value={(i - 1) * 6}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </fieldset>
+            ) : (
+              <div className="last-delivery">
+                <div className="match-panel-title">
+                  <Target size={17} /> Delivery analysis
+                </div>
+                <PitchLocator
+                  line={
+                    lastBall ? sample(lastBall, lastBall.bounceAt).x * 24 : 0
+                  }
+                  length={lastBall?.length ?? 5.5}
+                  readOnly
+                  empty={!lastBall}
+                />
+                {lastBall ? (
+                  <div className="last-info">
+                    <b>
+                      {lastBall.name} · {Math.round(lastBall.speed * 3.6)} km/h
+                    </b>
+                    <span>
+                      {lastBall.round ? "Round" : "Over"} the wicket ·{" "}
+                      {history.at(-1)?.contact?.label}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="last-info">
+                    <b>Awaiting first ball</b>
+                    <span>See where the ball pitched after each delivery.</span>
+                  </div>
+                )}
+              </div>
+            )}
+            <div className="review-tools">
+              <div>
+                <b>DRS</b>
+                <span>
+                  You <b>{reviews.user}</b>
+                </span>
+                <span>
+                  CPU <b>{reviews.cpu}</b>
+                </span>
+              </div>
+              <button
+                disabled={busy || !lastBall || !history.at(-1)?.contact}
+                onClick={() => open("Edge check")}
+              >
+                <TableProperties size={16} /> Edge check · Last ball
+              </button>
+            </div>
+          </div>
           <div className="play">
             <div className="scene" ref={sceneRef}>
               <div ref={ground} />
@@ -1172,7 +1413,7 @@ function App() {
                 </strong>
               )}
             </div>
-            {busy && phase !== "fielding" ? (
+            {busy && !pending && phase !== "fielding" ? (
               <div className="timing">
                 <div>
                   {phase === "played" || phase === "contact"
@@ -1193,7 +1434,7 @@ function App() {
                 </div>
               </div>
             ) : null}
-            {bat && !done && phase !== "fielding" && (
+            {bat && !pending && !done && phase !== "fielding" && (
               <div className="setupBat">
                 <label>
                   Shot
@@ -1212,10 +1453,24 @@ function App() {
                   </select>
                 </label>
                 <div className="steps">
+                  {bowler.spin && (
+                    <button
+                      title="Advance down the pitch against spin. A miss risks stumping."
+                      aria-pressed={motion.charge}
+                      className={motion.charge ? "active" : ""}
+                      onClick={() => move(motion.x, -6, true)}
+                    >
+                      Charge
+                    </button>
+                  )}
                   {["Front", "Neutral", "Back"].map((v, i) => (
                     <button
                       key={v}
-                      className={Math.sign(motion.y) === i - 1 ? "active" : ""}
+                      className={
+                        !motion.charge && Math.sign(motion.y) === i - 1
+                          ? "active"
+                          : ""
+                      }
                       onClick={() => move(motion.x, (i - 1) * 6)}
                     >
                       {v}
@@ -1257,7 +1512,7 @@ function App() {
                 </div>
               </div>
             )}
-            {phase === "fielding" ? (
+            {pending ? null : phase === "fielding" ? (
               <div className="runbar">
                 <div aria-live="polite">{status || "Ball in play"}</div>
                 {bat && !motion.live?.ch.boundary && (
@@ -1289,62 +1544,7 @@ function App() {
                         </button>
                       ))}
                     </div>
-                  ) : (
-                    <div className="modes bowl-modes">
-                      <PitchLocator
-                        line={line}
-                        length={
-                          targetLength ??
-                          defaultLengthForVariation(bowler.spin, variation)
-                        }
-                        onChange={(pickedLine, pickedLength) => {
-                          setLine(pickedLine);
-                          setTargetLength(pickedLength);
-                        }}
-                        onReset={() => {
-                          setLine(0);
-                          setTargetLength(null);
-                        }}
-                      />
-                      <div className="bowl-selects">
-                        <button
-                          title="Edit field"
-                          onClick={() => open("Set field")}
-                        >
-                          {active.name}
-                        </button>
-                        <select
-                          aria-label="Delivery"
-                          value={variation}
-                          onChange={(e) => {
-                            setVar(+e.target.value);
-                            setTargetLength(null);
-                            e.target.blur();
-                          }}
-                        >
-                          {variations(bowler).map((v, i) => (
-                            <option key={v} value={i}>
-                              {v}
-                            </option>
-                          ))}
-                        </select>
-                        <select
-                          aria-label="Line"
-                          value={Math.round(line / 6) * 6}
-                          onChange={(e) => {
-                            setLine(+e.target.value);
-                            e.target.blur();
-                          }}
-                        >
-                          {["Leg", "Middle", "Off"].map((v, i) => (
-                            <option key={v} value={(i - 1) * 6}>
-                              {v}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-                  ))}
+                  ) : null)}
                 <button
                   className="primary"
                   disabled={phase === "played" || phase === "contact"}
@@ -1534,6 +1734,13 @@ function App() {
           <kbd>Space</kbd> Start & time {bat ? "shot" : "release"}
         </footer>
       </main>
+      {pending && (
+        <ReviewDialog
+          pending={pending}
+          reviews={reviews}
+          challenge={challenge}
+        />
+      )}
       {modal && (
         <div className="backdrop" onClick={() => open("")}>
           <article
@@ -1546,7 +1753,14 @@ function App() {
                 <X />
               </button>
             </h2>
-            {modal === "Pitch report" ? (
+            {modal === "Edge check" && lastBall && history.at(-1)?.contact ? (
+              <Evidence
+                contact={history.at(-1)!.contact!}
+                delivery={lastBall}
+                decision={lastReview}
+                crease={lastCheck}
+              />
+            ) : modal === "Pitch report" ? (
               <PitchReport
                 surface={surface}
                 delivery={lastBall}
@@ -1587,10 +1801,11 @@ function App() {
                 another. S cancels the next run. A crossing already underway
                 must finish. Watch for wide throws and run-outs. Boundaries
                 score automatically.<h3>Bowling</h3>Pick an eligible bowler at
-                the start of each over. Set the field, delivery and line. Press
-                Space twice to start and time your release. Choose Set field to
-                place your nine fielders and keeper. Save named formations for
-                future matches. View field shows the opponent’s placements when
+                the start of each over. Choose over or round the wicket, then
+                drag the pitch marker to set line and length. Press Space twice
+                to start and time your release. Choose Set field to place your
+                nine fielders and keeper. Save named formations for future
+                matches. View field shows the opponent’s placements when
                 batting.<h3>Pitch and shot selection</h3>Pick a stroke or keep
                 Auto. Use the arrows before the bounce to adjust your feet.
                 Front suits full balls, Back suits short ones. The center button
@@ -1614,6 +1829,18 @@ function App() {
                 Switch between Batter, Bowler and Side between deliveries.
                 Player close-up shows your striker or bowler until the next
                 ball.
+                <h3>Third umpire</h3>
+                Choose Charge against spin to step out. A miss can give the
+                keeper a stumping chance. Run outs, tight returns and stumpings
+                go to the third umpire automatically. Scrub the replay or step
+                frame by frame to check the bat when the bails light up. These
+                checks cost no reviews.
+                <h3>Decision review</h3>
+                On a disputed LBW or catch, press U to review or Space to
+                accept. Each side has two reviews per innings. Overturned
+                decisions and umpire’s call retain the review. Press Space to
+                continue after tracking. Edge check shows the last delivery
+                without changing the score.
                 <h3>Player credits</h3>
                 Cricket movement tracks adapted from{" "}
                 <a href="https://commons.wikimedia.org/wiki/File:High_Beach_CC_v_Woodford_Wells_CC_at_High_Beach,_Essex,_England_off_drive_square_drive_and_cut_shots_1.webm">
@@ -1790,11 +2017,7 @@ function App() {
                 <span className="ad-pill">AD</span> Watch Ad: Free Hit
               </button>
             )}
-            <button
-              type="button"
-              disabled={adPlaying}
-              onClick={setup}
-            >
+            <button type="button" disabled={adPlaying} onClick={setup}>
               Back to Menu
             </button>
             {rewardMsg && <p className="pause-note">{rewardMsg}</p>}

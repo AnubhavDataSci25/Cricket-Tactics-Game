@@ -23,7 +23,12 @@ export function directHighlight(
     ball.visible = false;
     let hero = striker;
     if (highlight.dismissal) {
-      hero = ch ? fielders[ch.lead] : bowler;
+      hero = ch
+        ? fielders[ch.lead]
+        : highlight.dismissal === "Caught" || highlight.dismissal === "Stumped"
+          ? fielders[9]
+          : bowler;
+      hero.group.visible = true;
       if (!ch) bowler.group.position.z = -6.4;
       for (const [i, player] of fielders.entries()) {
         player.group.rotation.x = 0;
@@ -36,7 +41,7 @@ export function directHighlight(
       // Turn toward the infield, so the camera remains inside the boundary.
       const p = hero.group.position;
       hero.group.rotation.y = Math.atan2(p.x, p.z) + 0.16 * Math.sin(3 * t);
-      if (ch?.caught) {
+      if (highlight.dismissal === "Caught") {
         ball.visible = true;
         ball.scale.setScalar(0.048);
         ball.position

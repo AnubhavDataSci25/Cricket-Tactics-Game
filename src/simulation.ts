@@ -24,6 +24,8 @@ export function choose(s: Inn, team: Player[], f: Format, ai: boolean) {
 export { variations } from "./physics";
 import { atDepth, deliver, strike, type Delivery } from "./physics";
 import { contact, selectStroke } from "./contact";
+import { edgeCheck, padReview, type Appeal } from "./review";
+import { stumping, outAtCrease, type CreaseCheck } from "./thirdUmpire";
 import { boundary, intercept, type Point } from "./field";
 import { batPlan, type Match } from "./tactics";
 export function simulate(
@@ -42,6 +44,7 @@ export function simulate(
   delivery?: Delivery,
   selected = "Auto",
   delay = (1 - timing) * 0.24,
+  charge = false,
 ) {
   const { s, bat, level } = m;
   const plan = userBat ? null : batPlan(m, points, bowl, line, variation, rand);
@@ -67,6 +70,8 @@ export function simulate(
       (0.36 - 0.05 * level + 0.09 * accuracy - (plan.predictable ? 0.09 : 0));
   }
   const shot = selectStroke(d, mode, x, selected);
+  const charged = d.spin && (userBat ? charge : y === -6 && mode === 1);
+  if (charged) y = -12;
   const impact = contact(d, bat, mode, shot, x, y, delay, plan?.angle);
   let { angle, exitSpeed: speed, elevation: air } = impact;
   let ball: Ball = { runs: 0 },
@@ -76,17 +81,42 @@ export function simulate(
   const wicket = atDepth(d, -1.12);
   const outside = Math.abs(impact.ball.x) > 0.84;
   const onStumps = Math.abs(wicket.x) < 0.15 && wicket.height < 0.748;
+  let appeal: Appeal | undefined;
+  let crease: CreaseCheck | undefined;
+  const pad =
+    Math.abs(impact.ball.x - (x / 29 - 0.115)) < 0.095 &&
+    impact.ball.height < 0.68 &&
+    (impact.miss || impact.label === "Inside edge");
   if (rand() < (1 - accuracy) ** 3 * 0.12) ball.extra = "Nb";
-  else if (impact.miss) {
+  else if (pad) {
+    speed = 0;
+    if (!s.free) {
+      appeal = padReview(d, impact, !userBat || delay !== 1, rand());
+      if (appeal.original) ball.out = "LBW";
+    }
+  } else if (impact.miss) {
     if (outside) ball.extra = "Wd";
-    else if (onStumps && !s.free) {
-      const pad =
-        Math.abs(impact.ball.x - (x / 29 - 0.115)) < 0.095 &&
-        impact.ball.height < 0.62;
-      const pitchedLeg = atDepth(d, d.length).x < -0.115;
-      if (pad && !pitchedLeg) ball.out = "LBW";
-      else if (!pad) ball.out = "Bowled";
-    } else if (rand() < 0.12) {
+    if (!outside && onStumps && !s.free) {
+      ball.out = "Bowled";
+    }
+    if (charged && players?.[9]) {
+      crease = stumping(d, impact, bat, players[9], s, ball, m.target);
+      if (crease && outAtCrease(crease)) ball.out = "Stumped";
+    }
+    if (
+      !ball.out &&
+      !outside &&
+      !crease &&
+      !s.free &&
+      Math.abs(impact.late) < 0.2 &&
+      impact.rim < 0.065 &&
+      Math.abs(impact.ball.x) < 0.52 &&
+      impact.ball.height > 0.25 &&
+      impact.ball.height < 1.5
+    ) {
+      appeal = edgeCheck(impact, rand());
+      if (appeal.original) ball.out = "Caught";
+    } else if (!ball.out && !outside && !crease && rand() < 0.12) {
       ball.extra = "B";
       angle = (impact.ball.x < 0 ? -1 : 1) * 2.84;
       speed = 20;
@@ -98,7 +128,9 @@ export function simulate(
   const aerial =
     (mode === 1 && !impact.miss) ||
     (impact.edge && impact.label !== "Bottom edge");
-  let travel = boundary(angle);
+  let travel = boundary(angle),
+    catchHeight = 0,
+    catchTime: number | undefined;
   if (!speed) {
     travel = 0;
   } else if (carry > boundary(angle)) {
@@ -118,9 +150,14 @@ export function simulate(
     );
     stop = hit.index;
     dive = hit.dive;
-    if (hit.caught && !s.free) ball.out = "Caught";
-    else if (stop < 0 && distance > boundary(angle)) ball.runs = 4;
-    else {
+    if (hit.caught && !s.free && !ball.extra) {
+      ball.out = "Caught";
+      travel = Math.min(boundary(angle) - 0.6, hit.at);
+      catchHeight = hit.catchHeight;
+      catchTime = hit.catchTime;
+    } else if (stop < 0 && distance > boundary(angle)) {
+      ball.runs = 4;
+    } else {
       travel = Math.min(distance, hit.at);
     }
   }
@@ -128,10 +165,16 @@ export function simulate(
   const struck = inPlay;
   return {
     ball,
+    appeal,
+    crease,
+    charged,
+    pad,
     inPlay,
     dive,
     path,
     speed,
+    catchHeight,
+    catchTime,
     loft: struck && aerial,
     dx: struck ? Math.sin(angle) * speed * 9 : 0,
     dy: struck ? Math.cos(angle) * speed * 6 : -48,

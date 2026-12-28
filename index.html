@@ -4,7 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#090f1b" />
-    <script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+    <script>
+      if (location.protocol !== "file:" && navigator.onLine) {
+        window.pokiScript = new Promise((resolve) => {
+          const sdk = document.createElement("script");
+          sdk.onload = sdk.onerror = () => resolve();
+          sdk.src = "https://game-cdn.poki.com/scripts/v2/poki-sdk.js";
+          document.head.appendChild(sdk);
+        });
+      }
+    </script>
     <link
       rel="icon"
       type="image/svg+xml"

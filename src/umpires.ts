@@ -1,10 +1,14 @@
 import * as T from "three";
 import { mat, mesh, pi } from "./world";
 
-export type UmpireSignal = "NONE" | "SIX" | "FOUR" | "WICKET" | "WIDE";
+export type UmpireSignal =
+  "NONE" | "SIX" | "FOUR" | "WICKET" | "WIDE" | "NOT_OUT" | "REFER";
 
 interface UmpireRig {
   root: T.Group;
+  head: T.Group;
+  finger: T.Mesh;
+  pointer: T.Mesh;
   rightArm: T.Group;
   leftArm: T.Group;
   rightForearm: T.Group;
@@ -62,24 +66,47 @@ function buildUmpire(
   );
   // Neck & head
   mesh(root, new T.CylinderGeometry(0.055, 0.06, 0.1, 8), skinMat, 0, 1.44, 0);
-  mesh(root, new T.SphereGeometry(0.12, 12, 10), skinMat, 0, 1.56, 0);
+  const head = new T.Group();
+  head.position.y = 1.56;
+  root.add(head);
+  mesh(head, new T.SphereGeometry(0.12, 20, 16), skinMat).scale.set(
+    0.89,
+    1.14,
+    1,
+  );
+  for (const side of [-1, 1]) {
+    mesh(
+      head,
+      new T.SphereGeometry(0.023, 10, 8),
+      skinMat,
+      0.102 * side,
+      -0.02,
+      0,
+    );
+    mesh(
+      head,
+      new T.SphereGeometry(0.043, 16, 8),
+      trouserMat,
+      0.045 * side,
+      0.006,
+      0.108,
+    ).scale.set(1, 0.67, 0.33);
+  }
+  mesh(head, new T.BoxGeometry(0.028, 0.009, 0.01), trouserMat, 0, 0.01, 0.113);
+  mesh(head, new T.SphereGeometry(0.017, 10, 8), skinMat, 0, -0.022, 0.118);
+  mesh(
+    head,
+    new T.BoxGeometry(0.044, 0.005, 0.01),
+    trouserMat,
+    0,
+    -0.063,
+    0.105,
+  );
+  for (const y of [1.19, 1.27, 1.35])
+    mesh(root, new T.SphereGeometry(0.009, 8, 6), trouserMat, 0, y, 0.18);
   // Classic wide-brimmed white sun hat
-  mesh(
-    root,
-    new T.CylinderGeometry(0.24, 0.26, 0.025, 16),
-    hatMat,
-    0,
-    1.63,
-    0,
-  );
-  mesh(
-    root,
-    new T.CylinderGeometry(0.11, 0.13, 0.11, 14),
-    hatMat,
-    0,
-    1.69,
-    0,
-  );
+  mesh(root, new T.CylinderGeometry(0.24, 0.26, 0.025, 16), hatMat, 0, 1.63, 0);
+  mesh(root, new T.CylinderGeometry(0.11, 0.13, 0.11, 14), hatMat, 0, 1.69, 0);
   // Hat band
   mesh(
     root,
@@ -119,7 +146,16 @@ function buildUmpire(
       0,
     );
     mesh(elbow, new T.SphereGeometry(0.045, 8, 8), skinMat, 0, -0.28, 0);
-    return { shoulder, elbow };
+    const finger = mesh(
+      elbow,
+      new T.CapsuleGeometry(0.012, 0.075, 5, 8),
+      skinMat,
+      side * 0.016,
+      -0.349,
+      0.006,
+    );
+    finger.visible = false;
+    return { shoulder, elbow, finger };
   }
 
   const left = makeArm(1);
@@ -128,6 +164,9 @@ function buildUmpire(
   parent.add(root);
   return {
     root,
+    head,
+    finger: right.finger,
+    pointer: left.finger,
     rightArm: right.shoulder,
     leftArm: left.shoulder,
     rightForearm: right.elbow,
@@ -154,7 +193,7 @@ export function createUmpires(scene: T.Scene) {
     skinMat,
     shoeMat,
   );
-  standing.root.position.set(-1.65, 0, -11.35);
+  standing.root.position.set(0, 0, -12.5);
   standing.root.rotation.y = 0; // Facing batter's end (+Z)
 
   const squareLeg = buildUmpire(
@@ -175,15 +214,53 @@ export function createUmpires(scene: T.Scene) {
   function signal(kind: UmpireSignal) {
     current = kind;
     elapsed = 0;
-    timer =
-      kind === "WIDE" ? 1.9 : kind === "NONE" ? 0 : 2.6;
+    timer = kind === "WIDE" ? 1.9 : kind === "NONE" ? 0 : 2.6;
   }
 
   function damp(a: number, b: number, rate: number, dt: number) {
     return a + (b - a) * (1 - Math.exp(-rate * dt));
   }
 
-  function applyPose(rig: UmpireRig, kind: UmpireSignal, t: number, dt: number) {
+  function applyPose(
+    rig: UmpireRig,
+    kind: UmpireSignal,
+    t: number,
+    dt: number,
+  ) {
+    rig.head.rotation.y =
+      kind === "NOT_OUT"
+        ? 0.52 * Math.sin(11 * t) * Math.min(1, t * 6, Math.max(0, 2 - t))
+        : 0;
+    rig.finger.visible = kind === "WICKET" || kind === "REFER";
+    rig.pointer.visible = kind === "REFER";
+    if (kind === "REFER") {
+      // Two hands trace opposite sides of the television rectangle.
+      const u = Math.min(3, t * 2.6);
+      const width = 0.33 * Math.min(1, u, 3 - u);
+      const h = 1.62 - 0.39 * Math.max(0, Math.min(1, u - 1));
+      for (const side of [-1, 1]) {
+        const arm = side < 0 ? rig.rightArm : rig.leftArm;
+        const fore = side < 0 ? rig.rightForearm : rig.leftForearm;
+        const target = new T.Vector3(side * width, h - 1.37, 0.36);
+        target.x -= side * 0.22;
+        const elbow = new T.Vector3(side * 0.11, -0.2, 0.16).setLength(0.28);
+        arm.quaternion.setFromUnitVectors(
+          new T.Vector3(0, -1, 0),
+          elbow.clone().normalize(),
+        );
+        fore.quaternion.setFromUnitVectors(
+          new T.Vector3(0, -1, 0),
+          target
+            .sub(elbow)
+            .normalize()
+            .applyQuaternion(arm.quaternion.clone().invert()),
+        );
+      }
+      return;
+    }
+    rig.rightArm.rotation.y = rig.leftArm.rotation.y = 0;
+    rig.rightForearm.rotation.y = rig.leftForearm.rotation.y = 0;
+    rig.rightForearm.rotation.z = rig.leftForearm.rotation.z = 0;
     let rZ = -0.1,
       rX = 0,
       lZ = 0.1,
@@ -207,8 +284,9 @@ export function createUmpires(scene: T.Scene) {
       lfX = -0.2;
     } else if (kind === "WICKET") {
       // Right arm raised straight up (dismissal signal)
-      rZ = -pi + 0.1;
-      rfX = 0;
+      const lift = Math.min(1, t * 2.4);
+      rZ = -0.1 - (pi - 0.23) * lift;
+      rfX = -0.9 * (1 - lift);
       lZ = 0.14;
       lX = 0;
       lfX = -0.22;
@@ -230,8 +308,18 @@ export function createUmpires(scene: T.Scene) {
     rig.rightArm.rotation.x = damp(rig.rightArm.rotation.x, rX, rate, dt);
     rig.leftArm.rotation.z = damp(rig.leftArm.rotation.z, lZ, rate, dt);
     rig.leftArm.rotation.x = damp(rig.leftArm.rotation.x, lX, rate, dt);
-    rig.rightForearm.rotation.x = damp(rig.rightForearm.rotation.x, rfX, rate, dt);
-    rig.leftForearm.rotation.x = damp(rig.leftForearm.rotation.x, lfX, rate, dt);
+    rig.rightForearm.rotation.x = damp(
+      rig.rightForearm.rotation.x,
+      rfX,
+      rate,
+      dt,
+    );
+    rig.leftForearm.rotation.x = damp(
+      rig.leftForearm.rotation.x,
+      lfX,
+      rate,
+      dt,
+    );
   }
 
   function update(dt: number, sign: number) {
@@ -250,7 +338,7 @@ export function createUmpires(scene: T.Scene) {
     squareLeg.root.rotation.y = (pi / 2) * sign;
 
     applyPose(standing, current, elapsed, step);
-    applyPose(squareLeg, current, elapsed, step);
+    applyPose(squareLeg, "NONE", elapsed, step);
   }
 
   function isSignaling() {
@@ -274,8 +362,12 @@ export function createUmpires(scene: T.Scene) {
   }
 
   const groups = [standing.root, squareLeg.root];
-  for (const root of groups) root.traverse(object => {
-    if (object instanceof T.Mesh) object.castShadow = true;
-  });
-  return { signal, update, isSignaling, dispose, groups };
+  for (const root of groups)
+    root.traverse((object) => {
+      if (object instanceof T.Mesh) object.castShadow = true;
+    });
+  function poseAt(kind: UmpireSignal, time: number) {
+    applyPose(standing, kind, time, 10);
+  }
+  return { signal, update, isSignaling, dispose, groups, poseAt };
 }

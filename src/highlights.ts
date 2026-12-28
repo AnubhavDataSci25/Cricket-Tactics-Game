@@ -43,7 +43,8 @@ export function captureHighlight(
     onPickTarget: null,
   };
   const name = wicket
-    ? (live?.ch.player.name ?? m.defenders[10])
+    ? (live?.ch.player.name ??
+      m.defenders[ball.out === "Caught" || ball.out === "Stumped" ? 9 : 10])
     : m.strikerName;
   return { shot, outcome, dismissal: wicket ? ball.out : undefined, name };
 }
@@ -153,7 +154,7 @@ export class Highlights {
         play("pitch", () => this.audio.bounce(d, true));
       if (m.progress >= 1 && m.follow < 0.2)
         play("bat", () => this.audio.strike(contact, true));
-      if (m.bowled && m.follow >= wicketTime(d,contact.ball.time))
+      if (m.bowled && m.follow >= wicketTime(d, contact.ball.time))
         play("wood", () => this.audio.impact("stumps", 0.83, 1, true));
     }
     if (frame.cut === "finish" && m.live) {
