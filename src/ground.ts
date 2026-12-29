@@ -71,6 +71,8 @@ export const motion = {
   inPlay: false,
   follow: 0,
   swingAt: -1,
+  effort: 75,
+  battingMode: 0,
   shot: "",
   live: null as Live | null,
   points: [] as Point[],

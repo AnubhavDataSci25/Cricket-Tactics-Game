@@ -13,8 +13,7 @@ import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { vec, mesh, mat, paint, ballGeo, up, pi, type Vec } from "./world";
 import { clamp } from "./live";
-import { shots } from "./contact";
-import { deliveryZ } from "./crease";
+import { battingPose } from "./battingMotion";
 import type { motion } from "./ground";
 
 type M = typeof motion;
@@ -441,15 +440,12 @@ export function athlete(
     const reachUp = raise * raise * (3 - 2 * raise);
     const pump = Math.sin(Math.max(0, beat - 0.27) * 8);
     const atBat = !!m;
-    const playing = m && m.t >= 0;
-    const lift = playing ? clamp((m.progress - 0.1) / 0.55) : 0;
-    const dt = playing && m.swingAt !== -1 ? m.follow - m.swingAt : -1;
-    const through = clamp(dt / 0.115),
-      end = clamp((dt - 0.115) / 0.24);
-    const sweep = m?.shot.toLowerCase().includes("sweep"),
-      block = m?.shot.includes("defence") || m?.shot.includes("block");
+    const stroke = m && battingPose(m, group.position.z);
+    const lift = stroke?.load ?? 0;
+    const through = stroke?.through ?? 0,
+      end = stroke?.end ?? 0;
     const step = atBat ? (m!.y / -6) * (0.28 + 0.72 * lift) : 0;
-    const crouch = atBat ? 0.09 + lift * (sweep ? 0.27 : 0.08) : bend * 0.38;
+    const crouch = stroke ? 0.09 + stroke.sink : bend * 0.38;
     // Time-warp the recorded actions to contact, release and intercept.
     const stride =
       runTime === undefined ? null : capture("run", (runTime * 1.54) % 1);
@@ -458,12 +454,7 @@ export function athlete(
       releaseDelta !== undefined && Math.abs(releaseDelta) < 0.44;
     const fieldReceive =
       receiveDelta !== undefined && Math.abs(receiveDelta) < 0.42;
-    const phase =
-      dt < 0
-        ? lift * 0.44
-        : dt < 0.115
-          ? 0.44 + 0.2 * through
-          : 0.64 + end * 0.36;
+    const phase = lift * 0.44 + through * 0.2 + end * 0.36;
     const keeping =
       id === 11 &&
       !fieldThrow &&
@@ -505,10 +496,11 @@ export function athlete(
           blend
         : 0);
 
-    torso.position.set(0, hip, 0);
+    const shift = stroke ? 0.075 * lift + 0.08 * stroke.turn : 0;
+    torso.position.set(shift, hip, -(stroke?.plant ?? 0) * 0.38);
     torso.rotation.set(
       -(atBat ? 0.18 : 0.08) - bend * 0.85 - crouch * 0.5,
-      atBat ? -0.42 + through * 0.48 + end * 0.34 : 0,
+      atBat ? -0.42 : 0,
       atBat ? -0.16 - lift * 0.1 : run * 0.07,
     );
     if (salute) {
@@ -528,6 +520,11 @@ export function athlete(
       torso.rotation.z += (action.roll - torso.rotation.z) * blend * 0.6;
       torso.rotation.x += (action.lean - torso.rotation.x) * blend * 0.56;
     }
+    if (stroke) {
+      torso.rotation.y += stroke.turn;
+      torso.rotation.x += stroke.lean;
+      torso.rotation.z -= stroke.plant * 0.38;
+    }
     head.position.set(
       atBat ? 0.11 : 0,
       hip + 0.678 - bend * 0.28,
@@ -537,7 +534,7 @@ export function athlete(
       .applyQuaternion(torso.quaternion)
       .add(torso.position);
     head.position.lerp(neck.add(vec(0, 0.13, -0.026)), 0.87);
-    head.rotation.y = atBat ? -0.18 : torso.rotation.y * 0.29;
+    head.rotation.y = stroke ? -0.18 + stroke.gaze : torso.rotation.y * 0.29;
     head.rotation.x = atBat ? -0.036 - lift * 0.11 : torso.rotation.x * 0.32;
     if (salute) {
       head.rotation.y += 0.33 * Math.sin(beat * 3.3);
@@ -548,35 +545,11 @@ export function athlete(
       grip.set(0.34 + reachUp * 0.18, hip + 0.78 * reachUp, -0.22);
       bat.position.copy(grip);
       bat.rotation.set(0.03, -0.32, 0.38 + reachUp * (2.4 + 0.13 * pump));
-    } else if (atBat) {
-      const p = m!,
-        v = (shots[p.shot] ?? shots["Straight drive"])[4];
-      const strike = p.contact;
-      const rise = lift * (1 - through);
-      const finish = block ? 0.16 * end : end;
-      const angle =
-        0.42 +
-        rise * 1.94 +
-        through * (v - 0.42) +
-        finish * (p.shot === "Reverse sweep" ? -2.2 : 2.46);
-      const direction = vec(
-        Math.sin(angle),
-        -Math.cos(angle),
-        0.08 + rise * 0.35 - through * 0.28,
-      ).normalize();
-      grip.add(vec(0.09 * rise, 0.48 * rise, 0.16 * rise));
-      if (strike && !strike.miss) {
-        const centre = vec(
-          0.46 - (p.x * p.sign) / 29 + strike.faceX,
-          strike.faceH + 0.043,
-          deliveryZ(strike.ball.z) - group.position.z + 0.062,
-        );
-        const goal = centre.addScaledVector(direction, -0.55);
-        grip.lerp(goal, through * (1 - end));
-      }
-      grip.add(vec(-0.35 * finish, 0.55 * finish, -0.38 * finish));
+    } else if (stroke) {
+      grip.copy(stroke.grip);
       bat.position.copy(grip);
-      bat.quaternion.setFromUnitVectors(vec(0, -1, 0), direction);
+      bat.quaternion.setFromUnitVectors(vec(0, -1, 0), stroke.direction);
+      bat.rotateY(stroke.roll);
     } else if (batter) {
       bat.position.set(0.34, hip, 0.05);
       bat.rotation.set(-0.88, 0, 0.4);
@@ -584,6 +557,7 @@ export function athlete(
     for (const l of limbs) {
       const { side: s } = l;
       const a = vec(s * 0.084, hip - 0.005, 0);
+      if (stroke) a.add(vec(shift, 0, -stroke.plant * 0.38));
       const ankle = vec(
         s * (atBat ? 0.176 : 0.125),
         0.09 + Math.max(0, s * run) * 0.28,
@@ -605,6 +579,17 @@ export function athlete(
           );
         }
       }
+      if (stroke) {
+        const plant = stroke.plant;
+        ankle.z -= s < 0 ? Math.max(0, plant) : Math.min(0, plant);
+        ankle.x += s * stroke.knee * 0.13;
+        if (s > 0) ankle.z += 0.25 * stroke.knee;
+        ankle.y +=
+          Math.abs(plant) *
+          0.39 *
+          Math.sin(lift * pi) *
+          (s * plant < 0 ? 1 : 0);
+      }
       const k = a
         .clone()
         .lerp(ankle, 0.52)
@@ -614,20 +599,26 @@ export function athlete(
           action.joint(3, s).add(vec(0, hip, 0)),
           blend * (atBat ? 0.3 : 0.72),
         );
+      if (stroke && s > 0) {
+        k.y += (0.112 - k.y) * stroke.knee;
+        k.z += 0.145 * stroke.knee;
+      }
       l.thigh(a, k);
       l.calf(k, ankle);
       l.knee.position.copy(k);
       l.pad.position.copy(k).lerp(ankle, 0.5);
       l.pad.quaternion.setFromUnitVectors(up, k.clone().sub(ankle).normalize());
       l.foot.position.copy(ankle).add(vec(0.017, -0.019, -0.055));
-      l.foot.rotation.y = atBat ? -0.55 : 0;
+      l.foot.rotation.y = stroke
+        ? -0.55 + stroke.turn * (s < 0 ? 0.48 : 0.25)
+        : 0;
       const shoulder = vec(s * 0.195, 0.426, 0)
         .multiply(torso.scale)
         .applyQuaternion(torso.quaternion)
         .add(torso.position);
       l.shoulder.position.copy(shoulder);
-      const hand = atBat
-        ? grip.clone().add(vec(s * 0.023, s * 0.066, 0))
+      const hand = stroke
+        ? grip.clone().addScaledVector(stroke.direction, s * 0.069 - 0.035)
         : vec(
             s * 0.31,
             hip -
@@ -716,6 +707,8 @@ export function athlete(
         elbow.lerp(joint, blend * (pitch && s === 1 ? 0.09 : 1));
       }
       l.palm.position.copy(hand);
+      if (stroke) l.palm.quaternion.copy(bat.quaternion);
+      else if (batter) l.palm.quaternion.identity();
       l.elbow.position.copy(elbow);
       l.upper(shoulder, elbow);
       l.arm(elbow, hand);

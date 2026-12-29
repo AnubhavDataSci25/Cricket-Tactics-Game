@@ -226,15 +226,32 @@ export function atDepth(d: Delivery, depth: number) {
 export function wicketTime(d: Delivery, contactTime: number) {
   return 0.115 + Math.max(0.01, atDepth(d, -1.12).time - contactTime);
 }
-export function stroke(d: Delivery, mode: number, offset: number) {
+export function stroke(
+  d: Delivery,
+  mode: number,
+  offset: number,
+  varyStraight = false,
+) {
   const { height, x } = sample(d, d.seconds);
   if (mode === 2) return d.length > 5 ? "Back-foot block" : "Forward defence";
-  if (mode === 1) return height > 1.2 ? "Hook" : "Lofted drive";
+  const width = x - offset / 29;
+  const driveLimit = varyStraight ? 0.025 : 0.125;
+  if (mode === 1) {
+    if (height > 1.2) return width > 0.2 ? "Upper cut" : "Hook";
+    if (height > 1.02 || d.length > 7)
+      return width > 0.16 ? "Upper cut" : "Pull";
+    if (width > driveLimit) return "Inside-out drive";
+    if (width < -driveLimit) return "Pick-up shot";
+    return "Lofted drive";
+  }
   if (d.spin && d.surface === 2 && height < 0.86) return "Sweep";
-  if (height > 1.02 || d.length > 7) return x > 0.16 ? "Square cut" : "Pull";
-  if (x < -0.16) return "Flick";
-  if (x > 0.14 || offset > 3) return "Cover drive";
-  return offset < -3 ? "On drive" : "Straight drive";
+  if (height > 1.02 || d.length > 7)
+    return width > 0.16 ? "Square cut" : "Pull";
+  if (width < -0.33) return "Leg glance";
+  if (width < -driveLimit) return "Flick";
+  if (width > 0.34) return height > 0.72 ? "Glide" : "Square drive";
+  if (width > driveLimit) return "Cover drive";
+  return "Straight drive";
 }
 // Speed loss at first contact and rolling deceleration on the outfield.
 export function strike(speed: number, angle: number) {

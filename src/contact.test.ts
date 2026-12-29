@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { squad } from "./engine";
-import { contact, choices, selectStroke } from "./contact";
+import { contact, choices, selectStroke, shotTargets } from "./contact";
 import { atDepth, deliver, freshPitch, scuff, wearLevel } from "./physics";
 
 const batter = squad(0)[0],
@@ -10,6 +10,32 @@ const batter = squad(0)[0],
 const yorker = deliver(pacer, 1, 0, 0, 0, 1, false, 0);
 const hit = (step: number, delay = 0) =>
   contact(yorker, batter, 0, "Straight drive", 0, step, delay);
+it.each([0, 1])(
+  "plays seven distinct sectors off a good ball in mode %i",
+  (mode) => {
+    const d = deliver(pacer, 0, 0, 0, 0, 1, false, 0, undefined, 0, 4);
+    const sectors = [-2.36, -1.48, -0.91, 0, 0.81, 1.48, 2.36];
+    for (const [i, target] of shotTargets.slice(1).entries()) {
+      const shot = target[mode + 1];
+      expect(selectStroke(d, mode, 0, shot, true)).toBe(shot);
+      const c = contact(d, batter, mode, shot, 0, 0, 0);
+      expect(c.miss || c.edge, shot).toBe(false);
+      expect(Math.abs(c.angle - sectors[i]), shot).toBeLessThan(0.38);
+    }
+  },
+);
+it("uses the ball relative to the stance and varies consecutive straight drives", () => {
+  const ball = (line: number) =>
+    deliver(pacer, 0, line, 0, 0, 1, false, 0, undefined, 0, 4);
+  expect(selectStroke(ball(7), 1, 0, "Auto")).toBe("Inside-out drive");
+  expect(selectStroke(ball(-7), 1, 0, "Auto")).toBe("Pick-up shot");
+  const d = ball(0);
+  const offset = (atDepth(d, 0).x - 0.08) * 29;
+  expect(selectStroke(d, 1, offset, "Auto")).toBe("Lofted drive");
+  expect(selectStroke(d, 1, offset, "Auto", true)).toBe("Inside-out drive");
+  expect(selectStroke(d, 0, offset, "Auto", true)).toBe("Cover drive");
+  expect(selectStroke(d, 1, offset, "Lofted drive", true)).toBe("Lofted drive");
+});
 it("uses blade geometry for a middle, glancing edge and a miss", () => {
   const good = hit(-6),
     edge = hit(-6, -0.175),

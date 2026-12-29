@@ -8,6 +8,15 @@ import {
 } from "./tempo";
 import { capture, type Clip } from "./capture";
 
+test.each([0, 1, 2])(
+  "speeds marker travel by ten percent around the ideal press at level %i",
+  (level) => {
+    const oldTravel = 10 * (1 + 0.26 * level);
+    expect(meterPosition(0.93, level)).toBeCloseTo(50 - oldTravel * 1.1);
+    expect(meterPosition(1.07, level)).toBeCloseTo(50 + oldTravel * 1.1);
+    expect(timingQuality(1, level)).toBe(1);
+  },
+);
 test("batting and bowling targets arrive one eighth sooner with a shorter green window", () => {
   for (const seconds of [0.46, 0.72, 0.97]) {
     const previous = 720 + 1280 * seconds;

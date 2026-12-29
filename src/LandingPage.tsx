@@ -8,10 +8,12 @@ import {
   Flame,
   Hexagon,
   Moon,
+  Music2,
   Orbit,
   Play,
   Sparkles,
   Sun,
+  VolumeX,
   Wand2,
 } from "lucide-react";
 import type { Format } from "./engine";
@@ -29,6 +31,8 @@ import {
 } from "./teams";
 import animeStadiumBg from "./assets/anime-stadium-bg.jpg";
 import animeBatterBg from "./assets/anime-batter-bg.jpg";
+import menuTheme from "./assets/Powerplay.mp3";
+import { safeStorage } from "./storage";
 import "./landing.css";
 
 const HERO_BACKGROUNDS = [animeStadiumBg, animeBatterBg];
@@ -83,10 +87,63 @@ export function TeamCrest({
 
 interface LandingPageProps {
   initial: MatchSetupConfig;
+  adPlaying: boolean;
   onStart: (config: MatchSetupConfig) => void;
 }
 
-export function LandingPage({ initial, onStart }: LandingPageProps) {
+function MenuMusic({ paused }: { paused: boolean }) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [enabled, setEnabled] = useState(
+    () => safeStorage.getItem("ct-menu-music") !== "off",
+  );
+  useEffect(() => {
+    const player = audio.current!;
+    player.volume = 0.22;
+    if (!enabled || paused) return;
+    function syncPlayback() {
+      if (document.hidden) player.pause();
+      // Autoplay can be blocked until a real tap or key press.
+      else if (player.paused) void player.play().catch(() => {});
+    }
+    syncPlayback();
+    document.addEventListener("visibilitychange", syncPlayback);
+    window.addEventListener("click", syncPlayback);
+    window.addEventListener("keydown", syncPlayback);
+    return () => {
+      document.removeEventListener("visibilitychange", syncPlayback);
+      window.removeEventListener("click", syncPlayback);
+      window.removeEventListener("keydown", syncPlayback);
+      player.pause();
+    };
+  }, [enabled, paused]);
+
+  return (
+    <>
+      <audio
+        ref={audio}
+        loop
+        src={menuTheme}
+        preload={enabled ? "auto" : "none"}
+      />
+      <button
+        type="button"
+        className="menu-music"
+        aria-label="Menu music"
+        aria-pressed={enabled}
+        title={enabled ? "Mute menu music" : "Play menu music"}
+        onClick={() => {
+          safeStorage.setItem("ct-menu-music", enabled ? "off" : "on");
+          setEnabled(!enabled);
+        }}
+      >
+        {enabled ? <Music2 size={16} /> : <VolumeX size={16} />}
+        <span>Music {enabled ? "on" : "off"}</span>
+      </button>
+    </>
+  );
+}
+
+export function LandingPage({ initial, onStart, adPlaying }: LandingPageProps) {
   const [step, setStep] = useState<Step>("teams");
   const [bgIndex, setBgIndex] = useState(0);
   const [userTeamId, setUserTeamId] = useState<TeamId>(initial.userTeamId);
@@ -139,7 +196,9 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
   const xiWarning = validateXI(userTeam, ids, format);
   const minBowlers = format === 2 ? 2 : 5;
   const wkCount = ids.filter((i) => userTeam.players[i]?.role === "WK").length;
-  const bowlCount = ids.filter((i) => (userTeam.players[i]?.bowl ?? 0) > 0).length;
+  const bowlCount = ids.filter(
+    (i) => (userTeam.players[i]?.bowl ?? 0) > 0,
+  ).length;
   const tossComplete = tossWinner !== null && !flipping;
   const canStart = tossComplete && !xiWarning;
 
@@ -253,9 +312,7 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
             key={src}
             src={src}
             alt=""
-            className={
-              "landing-bg-img" + (bgIndex === i ? " is-visible" : "")
-            }
+            className={"landing-bg-img" + (bgIndex === i ? " is-visible" : "")}
           />
         ))}
         <div className="landing-bg-scrim" />
@@ -295,6 +352,7 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
             <span className="matchup-sep">·</span>
             {night ? "NIGHT" : "DAY"}
           </div>
+          <MenuMusic paused={adPlaying} />
         </div>
       </header>
 
@@ -353,7 +411,8 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
               <div>
                 <h1 className="panel-title">Choose Your Teams</h1>
                 <p className="panel-sub">
-                  Pick your squad and your AI Engine opponent from the 5 franchises.
+                  Pick your squad and your AI Engine opponent from the 5
+                  franchises.
                 </p>
               </div>
               <button
@@ -374,8 +433,7 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
                   <div
                     key={team.id}
                     className={
-                      "team-card" +
-                      (isUser ? " is-user" : isAi ? " is-ai" : "")
+                      "team-card" + (isUser ? " is-user" : isAi ? " is-ai" : "")
                     }
                     style={
                       {
@@ -416,7 +474,9 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
                           <div className="stat-track">
                             <div
                               className="stat-fill"
-                              style={{ width: `${Math.min(100, Number(val))}%` }}
+                              style={{
+                                width: `${Math.min(100, Number(val))}%`,
+                              }}
                             />
                           </div>
                           <span>{val}</span>
@@ -454,7 +514,8 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
               <div>
                 <h1 className="panel-title">Match Conditions</h1>
                 <p className="panel-sub">
-                  Set overs, day or night lighting, pitch surface, and AI difficulty.
+                  Set overs, day or night lighting, pitch surface, and AI
+                  difficulty.
                 </p>
               </div>
               <button
@@ -474,13 +535,19 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
                     <button
                       key={n}
                       type="button"
-                      className={"choice-btn" + (format === n ? " is-active" : "")}
+                      className={
+                        "choice-btn" + (format === n ? " is-active" : "")
+                      }
                       onClick={() => setFormat(n)}
                     >
                       <span>
                         {n} Overs
                         <span className="choice-btn-sub">
-                          {n === 2 ? "Blitz" : n === 5 ? "Quick T5" : "Full T10"}
+                          {n === 2
+                            ? "Blitz"
+                            : n === 5
+                              ? "Quick T5"
+                              : "Full T10"}
                         </span>
                       </span>
                     </button>
@@ -535,7 +602,9 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
                     <button
                       key={v.name}
                       type="button"
-                      className={"choice-btn" + (surface === i ? " is-active" : "")}
+                      className={
+                        "choice-btn" + (surface === i ? " is-active" : "")
+                      }
                       onClick={() => setSurface(i)}
                     >
                       <span
@@ -556,7 +625,9 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
                     <button
                       key={v}
                       type="button"
-                      className={"choice-btn" + (level === i ? " is-active" : "")}
+                      className={
+                        "choice-btn" + (level === i ? " is-active" : "")
+                      }
                       onClick={() => setLevel(i)}
                     >
                       {v}
@@ -668,14 +739,18 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
                         <div className="option-row" style={{ width: "100%" }}>
                           <button
                             type="button"
-                            className={"choice-btn" + (first ? " is-active" : "")}
+                            className={
+                              "choice-btn" + (first ? " is-active" : "")
+                            }
                             onClick={() => setFirst(true)}
                           >
                             Bat First
                           </button>
                           <button
                             type="button"
-                            className={"choice-btn" + (!first ? " is-active" : "")}
+                            className={
+                              "choice-btn" + (!first ? " is-active" : "")
+                            }
                             onClick={() => setFirst(false)}
                           >
                             Bowl First
@@ -723,7 +798,10 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
 
         {/* Step 4: Playing XI */}
         {step === "xi" && (
-          <section className="setup-panel" aria-label="Playing eleven selection">
+          <section
+            className="setup-panel"
+            aria-label="Playing eleven selection"
+          >
             <div className="panel-head">
               <div>
                 <h1 className="panel-title">{userTeam.name} — Playing XI</h1>
@@ -744,14 +822,16 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
               <div className="xi-chips">
                 <span
                   className={
-                    "xi-chip " + (ids.length === 11 ? "xi-chip--ok" : "xi-chip--warn")
+                    "xi-chip " +
+                    (ids.length === 11 ? "xi-chip--ok" : "xi-chip--warn")
                   }
                 >
                   {ids.length}/11 Players
                 </span>
                 <span
                   className={
-                    "xi-chip " + (wkCount >= 1 ? "xi-chip--ok" : "xi-chip--warn")
+                    "xi-chip " +
+                    (wkCount >= 1 ? "xi-chip--ok" : "xi-chip--warn")
                   }
                 >
                   WK: {wkCount}
@@ -791,7 +871,9 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
                           {p.left ? "(L)" : "(R)"}
                         </small>
                       </span>
-                      <span className={"xi-role xi-role--" + p.role.toLowerCase()}>
+                      <span
+                        className={"xi-role xi-role--" + p.role.toLowerCase()}
+                      >
                         {p.role}
                       </span>
                       <span className="xi-ratings">
@@ -813,7 +895,9 @@ export function LandingPage({ initial, onStart }: LandingPageProps) {
                     <div className="xi-order-row" key={id}>
                       <span className="xi-pos">{pos + 1}</span>
                       <span className="xi-player-name">{p.name}</span>
-                      <span className={"xi-role xi-role--" + p.role.toLowerCase()}>
+                      <span
+                        className={"xi-role xi-role--" + p.role.toLowerCase()}
+                      >
                         {p.role}
                       </span>
                       <div className="xi-move-btns">

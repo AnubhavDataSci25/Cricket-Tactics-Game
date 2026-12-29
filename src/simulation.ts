@@ -23,7 +23,7 @@ export function choose(s: Inn, team: Player[], f: Format, ai: boolean) {
 }
 export { variations } from "./physics";
 import { atDepth, deliver, strike, type Delivery } from "./physics";
-import { contact, selectStroke } from "./contact";
+import { contact, selectStroke, type BatControl } from "./contact";
 import { edgeCheck, padReview, type Appeal } from "./review";
 import { stumping, outAtCrease, type CreaseCheck } from "./thirdUmpire";
 import { boundary, intercept, type Point } from "./field";
@@ -45,6 +45,7 @@ export function simulate(
   selected = "Auto",
   delay = (1 - timing) * 0.24,
   charge = false,
+  control?: BatControl,
 ) {
   const { s, bat, level } = m;
 
@@ -95,6 +96,7 @@ export function simulate(
     delay,
     plan?.angle,
     userBat ? level * (m.mind?.timing ?? 1) : 0,
+    userBat ? control : undefined,
   );
   let { angle, exitSpeed: speed, elevation: air } = impact;
   let ball: Ball = { runs: 0 },

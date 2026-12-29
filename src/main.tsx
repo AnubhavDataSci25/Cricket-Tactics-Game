@@ -1,5 +1,12 @@
 import { available, workload, rested, type Load } from "./fitness";
-import { choices, selectStroke } from "./contact";
+import {
+  aimedShot,
+  choices,
+  selectStroke,
+  shotTargets,
+  stockPower,
+} from "./contact";
+import { BatControls } from "./BatControls";
 import { captureHighlight, Highlights, type Cut } from "./highlights";
 import {
   deliver,
@@ -206,8 +213,19 @@ function App() {
   const roster = userTeam.players,
     cpu = aiTeam.players.slice(0, 11);
   const teamName = useTeamName();
-  const [selected, select] = useState("Auto"),
+  const [selected, setSelected] = useState("Auto"),
+    [direction, setDirection] = useState<number>(),
+    [power, setPower] = useState(stockPower),
+    [compact, setCompact] = useState(
+      () => window.matchMedia("(max-width: 880px)").matches,
+    ),
     [, refresh] = useState(0);
+  useEffect(() => {
+    const narrow = window.matchMedia("(max-width: 880px)");
+    const resize = () => setCompact(narrow.matches);
+    narrow.addEventListener("change", resize);
+    return () => narrow.removeEventListener("change", resize);
+  }, []);
   const [pitch, setPitch] = useState(surface);
   const load = useMatch((state) => state.load);
   const { f, s, past, first, ids, sound, log, level, history, field, insight } =
@@ -299,6 +317,17 @@ function App() {
   const mind = readMatch(baseMatch, id, memory, bat);
   const match = { ...baseMatch, mind };
   const shotLevel = bat ? level * (mind?.timing ?? 1) : 0;
+  const recentHit = history
+    .slice(-6)
+    .reverse()
+    .find(
+      (r) =>
+        r.striker === s.striker &&
+        r.travel &&
+        !r.contact?.miss &&
+        !r.contact?.edge,
+    );
+  const varyStraight = !!recentHit && Math.abs(recentHit.angle) < 0.3;
   const players = lineup(bowls, id);
   const pp = s.balls < 6 * powerplay(f);
   const plan = setField(match, bowler);
@@ -425,9 +454,25 @@ function App() {
     players,
     bowler,
   ]);
+  function select(shot: string) {
+    setDirection(undefined);
+    setSelected(shot);
+  }
+  function aim(angle?: number) {
+    setDirection(angle);
+    setSelected(
+      angle === undefined ? "Auto" : aimedShot(angle, mode, selected),
+    );
+  }
   function chooseMode(n: number) {
     setMode(n);
-    if (!choices[n].includes(selected)) select("Auto");
+    if (direction != null && n < 2) {
+      setSelected(aimedShot(direction, n, n === mode ? selected : "Auto"));
+      return;
+    }
+    const target = shotTargets.find((t) => t[mode + 1] === selected);
+    if (target && n < 2) select(target[n + 1]);
+    else if (!choices[n].includes(selected)) select("Auto");
   }
   function move(x: number, y: number, charge = false) {
     if (
@@ -451,11 +496,13 @@ function App() {
         mode,
         motion.x * sign,
         selected,
+        varyStraight,
       );
     refresh((n) => n + 1);
   }
   function reset() {
     select("Auto");
+    setPower(stockPower);
     motion.charge = false;
     motion.x = motion.y = 0;
     setVar(0);
@@ -505,6 +552,8 @@ function App() {
         goal = clock.current.target;
       if (motion.hit < 0 && ms < goal + (bat ? 115 : 189)) {
         motion.hit = ms / goal;
+        if (meter.current)
+          meter.current.style.left = meterPosition(motion.hit, shotLevel) + "%";
         if (bat) motion.swingAt = (ms - goal) / 1000;
         setPhase("played");
       }
@@ -551,8 +600,11 @@ function App() {
       bat ? mode : 0,
       motion.x * sign,
       bat ? selected : "Auto",
+      bat && varyStraight,
     );
     motion.contact = null;
+    motion.effort = bat && mode < 2 ? power : stockPower;
+    motion.battingMode = bat ? mode : 0;
     motion.pad = false;
     motion.swingAt = -1;
     motion.follow = -2;
@@ -568,7 +620,8 @@ function App() {
     let bounced = false,
       landed = false,
       broken = false;
-    let outcome: ReturnType<typeof simulate> | undefined,
+    let prepared: ReturnType<typeof simulate> | undefined,
+      outcome: ReturnType<typeof simulate> | undefined,
       timing = 0,
       liveStart = 0,
       margin = 0,
@@ -615,9 +668,15 @@ function App() {
 
       if (meter.current && motion.hit < 0)
         meter.current.style.left = meterPosition(t, shotLevel) + "%";
-      if (motion.follow >= 0.115 && !outcome) {
+      // Once the swing is committed the pose can meet the predicted contact
+      // point. Keep the ball, effects and score untouched until impact.
+      if (
+        !prepared &&
+        released &&
+        (!bat || motion.hit >= 0 || motion.follow >= 0.115)
+      ) {
         timing = timingQuality(motion.hit, shotLevel);
-        outcome = simulate(
+        prepared = simulate(
           match,
           bowler,
           bat,
@@ -631,14 +690,19 @@ function App() {
           Math.random,
           players,
           flight,
-          bat ? selected : "Auto",
+          bat ? motion.shot : "Auto",
           motion.hit < 0 ? 1 : ((motion.hit - 1) * (runup + flightMs)) / 1000,
           motion.charge,
+          { direction, power },
         );
-        motion.charge = outcome.charged;
-        motion.contact = outcome.read.contact;
-        broadcast.strike(motion.contact!);
+        motion.charge = prepared.charged;
+        motion.contact = prepared.read.contact;
         motion.shot = motion.contact.shot;
+        motion.battingMode = prepared.read.mode;
+      }
+      if (motion.follow >= 0.115 && !outcome && prepared) {
+        outcome = prepared;
+        broadcast.strike(outcome.read.contact);
         motion.inPlay = outcome.inPlay;
         motion.pad = outcome.pad;
         motion.path = outcome.path;
@@ -1130,6 +1194,17 @@ function App() {
         return;
       }
       if (done || !bat || (busy && phase !== "timing")) return;
+      if (
+        !busy &&
+        mode < 2 &&
+        /^[0-7]$/.test(e.key) &&
+        !e.altKey &&
+        !e.ctrlKey &&
+        !e.metaKey
+      ) {
+        select(shotTargets[Number(e.key)][mode + 1]);
+        return;
+      }
       const n = ["g", "l", "d"].indexOf(e.key.toLowerCase());
       if (n >= 0 && !busy) chooseMode(n);
       if (e.key.startsWith("Arrow")) {
@@ -1145,6 +1220,17 @@ function App() {
     return () => window.removeEventListener("keydown", key);
   });
   const warning = validateXI(userTeam, xi, format);
+  const batControls = bat && !done && mode < 2 && (
+    <BatControls
+      points={active.points}
+      direction={direction}
+      shot={selected}
+      power={power}
+      disabled={busy || !!pending}
+      aim={aim}
+      setPower={setPower}
+    />
+  );
   const result = winner
     ? teamName(winner.user) + " won by " + winner.margin
     : "Match tied";
@@ -1182,6 +1268,7 @@ function App() {
   if (!started) {
     return (
       <LandingPage
+        adPlaying={adPlaying}
         initial={{
           userTeamId,
           aiTeamId,
@@ -1275,6 +1362,7 @@ function App() {
         </div>
         <div className="layout">
           <div className="bowling-panel">
+            {!compact && !full && batControls}
             {!bat && !done ? (
               <fieldset disabled={busy}>
                 <div className="match-panel-title">
@@ -1400,7 +1488,7 @@ function App() {
               </button>
             </div>
           </div>
-          <div className="play">
+          <div className={bat ? "play batting" : "play"}>
             <div className="scene" ref={sceneRef}>
               <div ref={ground} />
               {victory ? (
@@ -1653,6 +1741,38 @@ function App() {
                 </div>
               </div>
             )}
+            {(compact || full) &&
+              !pending &&
+              phase !== "fielding" &&
+              batControls}
+            {bat && !pending && !done && phase !== "fielding" && mode < 2 && (
+              <div
+                className="shot-targets"
+                role="group"
+                aria-label="Shot direction"
+              >
+                {shotTargets.map((target, i) => {
+                  const shot = target[mode + 1];
+                  return (
+                    <button
+                      key={target[0]}
+                      type="button"
+                      disabled={busy}
+                      aria-pressed={selected === shot}
+                      aria-keyshortcuts={String(i)}
+                      title={`${i} · ${i === 0 ? "Choose from line and bounce" : shot}`}
+                      onClick={() => select(shot)}
+                    >
+                      <span aria-hidden="true">
+                        {["✦", "↙", "←", "↖", "↑", "↗", "→", "↘"][i]}{" "}
+                        <small>{i}</small>
+                      </span>
+                      {target[0]}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             {pending ? null : phase === "fielding" ? (
               <div className="runbar">
                 <div aria-live="polite">{status || "Ball in play"}</div>
@@ -1669,23 +1789,22 @@ function App() {
               </div>
             ) : (
               <div className="controls">
-                {!busy &&
-                  !done &&
-                  (bat ? (
-                    <div className="modes">
-                      {["Ground", "Loft", "Defend"].map((v, i) => (
-                        <button
-                          key={v}
-                          className={mode === i ? "active" : ""}
-                          onClick={() => chooseMode(i)}
-                        >
-                          {[<MoveRight />, <MoveUpRight />, <Shield />][i]}
-                          {v}
-                          <kbd>{"GLD"[i]}</kbd>
-                        </button>
-                      ))}
-                    </div>
-                  ) : null)}
+                {!done && bat && (
+                  <div className="modes">
+                    {["Ground", "Loft", "Defend"].map((v, i) => (
+                      <button
+                        key={v}
+                        disabled={busy}
+                        className={mode === i ? "active" : ""}
+                        onClick={() => chooseMode(i)}
+                      >
+                        {[<MoveRight />, <MoveUpRight />, <Shield />][i]}
+                        {v}
+                        <kbd>{"GLD"[i]}</kbd>
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <button
                   className="primary"
                   disabled={phase === "played" || phase === "contact"}
@@ -1983,27 +2102,37 @@ function App() {
               <div className="help">
                 <h3>Batting</h3>Choose Ground (G) for control, Loft (L) for
                 distance or Defend (D) to protect your wicket. Use the arrows to
-                adjust your stance before the ball.<h3>Timing</h3>Press Space or
-                tap Next ball. Press again as the marker crosses the green
-                center. Press R after hitting to run, then R again to queue
-                another. S cancels the next run. A crossing already underway
-                must finish. Watch for wide throws and run-outs. Boundaries
-                score automatically.<h3>Bowling</h3>Pick an eligible bowler at
-                the start of each over. Choose over or round the wicket, then
-                drag the pitch marker to set line and length. Press Space twice
-                to start and time your release. Choose Set field to place your
-                nine fielders and keeper. Save named formations for future
-                matches. View field shows the opponent’s placements when
-                batting. On Pro and Expert, follow a short ball with a
-                well-timed yorker or slower ball. Repeating the same line and
-                length lets the AI anticipate your delivery.
+                adjust your stance before the ball.
+                <h3>Aim and power</h3>Drag the joystick before the delivery. Up
+                is straight, right is off side, left is leg side and down is
+                behind the keeper. Orange dots show fielders. Tap the centre for
+                Auto. Focus the stick and use arrows for 1° steps, or Shift and
+                arrows for 15°. Slide Power down for a soft push or above 75%
+                for a harder swing with less room for timing errors. Reset
+                restores Auto and 75% power.<h3>Timing</h3>Press Space or tap
+                Next ball. Press again as the marker crosses the green center.
+                Press R after hitting to run, then R again to queue another. S
+                cancels the next run. A crossing already underway must finish.
+                Watch for wide throws and run-outs. Boundaries score
+                automatically.<h3>Bowling</h3>Pick an eligible bowler at the
+                start of each over. Choose over or round the wicket, then drag
+                the pitch marker to set line and length. Press Space twice to
+                start and time your release. Choose Set field to place your nine
+                fielders and keeper. Save named formations for future matches.
+                View field shows the opponent’s placements when batting. On Pro
+                and Expert, follow a short ball with a well-timed yorker or
+                slower ball. Repeating the same line and length lets the AI
+                anticipate your delivery.
                 <h3>Adaptive AI</h3>On Pro and Expert, select the confidence,
                 rhythm and pressure bars to see what the AI has learned. It
                 remembers recent patterns on this device across matches. Vary
                 your shots and change your bowling sequence to catch it out.
-                <h3>Pitch and shot selection</h3>Pick a stroke or keep Auto. Use
-                the arrows before the bounce to adjust your feet. Front suits
-                full balls, Back suits short ones. The center button resets your
+                <h3>Pitch and shot selection</h3>In Ground or Loft, tap a
+                direction or press 1–7 from fine leg through straight to third
+                man. Directions match the wagon wheel for either batting hand.
+                Press 0 for Auto or choose a specific stroke under Shot. Use the
+                arrows before the bounce to adjust your feet. Front suits full
+                balls, Back suits short ones. The center button resets your
                 stance. Open the pitch report above the field to review swing,
                 bounce and turn. Step back for short balls and forward for full
                 ones. On dry pitches, try Ground against spin for a sweep.

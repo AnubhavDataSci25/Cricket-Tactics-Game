@@ -15,6 +15,15 @@ export const shots: Record<string, [number, number, number, number, number]> = {
   Sweep: [-1.42, 0.39, -0.08, -1, 1.29],
   "Reverse sweep": [1.43, 0.4, 0.17, -1, -1.29],
   "Lofted drive": [0, 0.54, 0, -1, 0.08],
+  "Leg glance": [-2.36, 0.52, -0.19, 0, -0.38],
+  "Square drive": [1.42, 0.54, 0.26, -1, 0.32],
+  Glide: [2.31, 0.64, 0.24, 0, 0.48],
+  Scoop: [-2.4, 0.39, -0.09, -1, -0.52],
+  "Slog sweep": [-1.46, 0.49, -0.1, -1, 1.14],
+  "Pick-up shot": [-0.86, 0.5, -0.16, 0, -0.31],
+  "Inside-out drive": [0.84, 0.53, 0.19, -1, 0.24],
+  "Upper cut": [1.62, 1.15, 0.32, 1, 1.41],
+  Ramp: [2.37, 0.72, 0.2, 0, 0.65],
   "Forward defence": [0, 0.44, 0, -1, 0],
   "Back-foot block": [0, 0.93, 0, 1, 0.06],
 };
@@ -27,6 +36,9 @@ export const choices = [
     "Flick",
     "Square cut",
     "Late cut",
+    "Leg glance",
+    "Square drive",
+    "Glide",
     "Pull",
     "Sweep",
     "Reverse sweep",
@@ -34,6 +46,13 @@ export const choices = [
   [
     "Auto",
     "Lofted drive",
+    "Scoop",
+    "Slog sweep",
+    "Pick-up shot",
+    "Inside-out drive",
+    "Square drive",
+    "Upper cut",
+    "Ramp",
     "Hook",
     "Pull",
     "Sweep",
@@ -43,15 +62,42 @@ export const choices = [
   ],
   ["Auto", "Forward defence", "Back-foot block"],
 ];
+// Batter-relative directions, matching the wagon wheel for both hands.
+export const shotTargets = [
+  ["Auto", "Auto", "Auto"],
+  ["Fine leg", "Leg glance", "Scoop"],
+  ["Square leg", "Sweep", "Slog sweep"],
+  ["Midwicket", "Flick", "Pick-up shot"],
+  ["Straight", "Straight drive", "Lofted drive"],
+  ["Cover", "Cover drive", "Inside-out drive"],
+  ["Point", "Square drive", "Square drive"],
+  ["Third man", "Glide", "Ramp"],
+];
+
+export const stockPower = 75;
+export type BatControl = { power: number; direction?: number };
+export function aimedShot(angle: number, mode: number, current: string) {
+  // Keep a specialist stroke (e.g. reverse sweep) while fine-tuning its angle.
+  if (
+    shots[current] &&
+    choices[mode].includes(current) &&
+    Math.abs(shots[current][0] - angle) < 0.42
+  )
+    return current;
+  const sector = Math.min(3, Math.round(Math.abs(angle) / (Math.PI / 4)));
+  return shotTargets[4 + Math.sign(angle) * sector][mode + 1];
+}
+
 export function selectStroke(
   d: Delivery,
   mode: number,
   x: number,
   selected: string,
+  varyStraight = false,
 ) {
   return selected !== "Auto" && choices[mode].includes(selected)
     ? selected
-    : stroke(d, mode, x);
+    : stroke(d, mode, x, varyStraight);
 }
 const bound = (x: number, n: number) => Math.max(-n, Math.min(n, x));
 export function contact(
@@ -64,7 +110,13 @@ export function contact(
   delay: number,
   aim?: number,
   difficulty = 0,
+  control?: BatControl,
 ) {
+  const power =
+    mode === 2
+      ? stockPower
+      : Math.min(100, Math.max(0, control?.power ?? stockPower));
+  const target = mode === 2 ? undefined : control?.direction;
   const [direction, height, line, foot, tilt] = shots[shot];
   const step = y / 6,
     depth = -step * 0.52 + (shot === "Late cut" ? -0.3 : 0);
@@ -80,7 +132,9 @@ export function contact(
   // there is less automatic face control once the swing is off time.
   const pressure = difficulty * (mode === 1 ? 1 : mode === 0 ? 0.65 : 0);
   const error = Math.max(0, Math.abs(late) - 0.02) * pressure;
-  const drift = late + Math.sign(late) * error * 0.38;
+  const extraEffort = Math.max(0, (power - stockPower) / (100 - stockPower));
+  const drift =
+    late * (1 + 0.18 * extraEffort) + Math.sign(late) * error * 0.38;
   const turn = d.breakAngle * d.length;
   const faceX =
     base +
@@ -128,10 +182,15 @@ export function contact(
   const incoming = d.outgoing * Math.exp(-d.drag * (ball.time - d.bounceAt));
   const batSpeed =
     (mode === 2 ? 1 : mode === 1 ? 19 : 14) *
+    (power < stockPower
+      ? 0.1 + (0.9 * power) / stockPower
+      : 1 + 0.16 * extraEffort) *
     (p.power / 100 + 0.2) *
     (1 - 0.25 * balance) *
     Math.max(0.3, 1 - 2 * Math.abs(late) - 3.5 * error);
-  const restitution = 0.14 + 0.33 * centre;
+  // Even a dead bat redirects some of the incoming pace.
+  const restitution =
+    (0.14 + 0.33 * centre) * (0.55 + 0.45 * Math.min(1, power / stockPower));
   const exitSpeed = miss
     ? 0
     : edge
@@ -139,10 +198,12 @@ export function contact(
       : (incoming * restitution + batSpeed * (1 + restitution)) *
         (mode === 2 ? 0.54 : 1);
   const normal =
-    aim === undefined ? direction + x * 0.044 : direction * 0.46 + aim * 0.54;
+    target ??
+    (aim === undefined ? direction + x * 0.044 : direction * 0.46 + aim * 0.54);
+  const outgoing = normal + late * 3.1 + across * 4;
   const angle = edge
     ? (dx < 0 ? -1 : 1) * (label === "Top edge" ? 1.9 : 2.68) + late
-    : normal + late * 3.1 + across * 4;
+    : Math.atan2(Math.sin(outgoing), Math.cos(outgoing));
   const elevation = edge
     ? label === "Top edge"
       ? 0.82
@@ -157,11 +218,14 @@ export function contact(
           : 0.76
         : shot === "Pull"
           ? 0.2
-          : shot.includes("sweep")
+          : shot.toLowerCase().includes("sweep")
             ? 0.07
             : 0.12;
   return {
     shot,
+    power,
+    target,
+    mode,
     label,
     across,
     along,

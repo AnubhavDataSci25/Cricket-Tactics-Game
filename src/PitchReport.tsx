@@ -86,6 +86,19 @@ export function PitchReport({
             <b>
               {contact.shot} · {contact.label}
             </b>
+            {contact.mode < 2 && contact.power != null && (
+              <small>
+                {contact.power}% power
+                {contact.target != null &&
+                  " · Aim " +
+                    Math.round((contact.target * 180) / Math.PI) +
+                    "°"}
+                {!contact.miss &&
+                  " · Exit " +
+                    Math.round((contact.angle * 180) / Math.PI) +
+                    "°"}
+              </small>
+            )}
             <small>
               {contact.miss
                 ? "No bat contact"

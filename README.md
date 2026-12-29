@@ -8,7 +8,7 @@ After a win, the winning eleven gather for a trophy lift once the final highligh
 
 ## Difficulty
 
-Club retains the original timing. Pro and Expert narrow the batting window, with the biggest cost for mistimed lofts. The ideal press and the bowling meter stay the same. The AI tracks each batter’s recent lofts and varies its replies. When bowling, set up the batter with stock balls, then change length or pace with an accurate release. Expert batters recover faster and attack predictable deliveries more often.
+Club has the widest batting window. Pro and Expert narrow it, with the biggest cost for mistimed lofts. Bowling timing is the same across difficulty levels. The AI tracks each batter’s recent lofts and varies its replies. When bowling, set up the batter with stock balls, then change length or pace with an accurate release. Expert batters recover faster and attack predictable deliveries more often.
 
 ### Adaptive AI and match dynamics
 
@@ -39,6 +39,8 @@ The desktop match view uses a 2:7:3 grid for the bowling plan, the ground and th
 
 ## Match audio
 
+The landing page loops **Powerplay**, an original 30-second electronic instrumental bundled for offline play. If the browser blocks autoplay, interact with the menu to start playback. The **Music** button remembers your preference separately from match audio. The music pauses in background tabs and during ads, and stops when you enter a match.
+
 Use the speaker in the top bar to mute or restore the whole stadium mix. The setting is saved locally. A restored match may need a click or key press for browser audio to start. Switching tabs silences the game.
 
 The game bundles original English commentary, cricket effects and stadium crowd recordings generated with Sound. Thirteen short calls cover boundaries, dismissals, extras, selected dots and singles, and over changes. Sixteen additional lines respond to the score, wickets, consecutive boundaries, milestones, dot balls, the chase and the result. Each delivery can trigger one follow-up. Starting another ball cancels any pending analysis.
@@ -54,7 +56,7 @@ Fours, sixes and wickets automatically cut to a player celebration, followed by 
 ## Controls
 
 - Player close-up shows your current batter or bowler. Starting the next ball returns you to the selected playing camera.
-- Both timing meters now reach the ideal input in 87.5% of the previous time. Aim for the center of the green zone. The ideal bowling input is at 1.068 seconds. Batting depends on delivery speed.
+- Both markers move 10% faster through the timing zone. Aim for the center of the green zone. The ideal bowling input stays at 1.068 seconds. Batting depends on delivery speed.
 - Use the camera button in the lower right of the ground between deliveries to cycle through Broadcast, Side and Batter views. The fielding camera follows the ball and both wickets automatically. A lime ring identifies the main fielder and a cyan ring marks a relay.
 - Choose Ground, Loft or Defend with G, L or D. Choose a stroke in Shot or leave Auto selected. Use the arrow keys or touch controls to shift across the crease and choose Front, Neutral or Back. You can adjust your feet until the bounce. The center button resets your stance.
 - Press Space or tap Next ball to begin. Press again when the timing marker crosses the center. After contact, press R or tap Run for a single. Call again while running to queue the next crossing. S or Stop next cancels the queued run. Both batters finish a crossing once committed. Boundaries score automatically.
@@ -67,7 +69,25 @@ Choose a surface in **New match**. Balanced has moderate bounce, Green encourage
 
 Pace bowlers offer seam, yorker, bouncer, slower ball, inswing, outswing and two cutters. Spin bowlers offer off spin, slider, googly, leg break, top spin and arm ball. New balls swing more and turn increases with wear. The ball resets for each innings.
 
-Release near the center of the bowling meter to control line and length. Batters should watch the bounce and time their swing. Auto selects the stroke from your mode, stance and the ball at contact. Manual selection commits you to the chosen shot before the delivery. Short balls can produce cuts, pulls or hooks. Ground mode on a dry surface can produce a sweep against spin. Left-handers use mirrored stances.
+Release near the center of the bowling meter to control line and length. Batters should watch the bounce and time their swing. **Auto (0)** reads the line relative to your stance and the height at contact. After a straight hit it favors playing to either side when there’s room. Short balls can produce cuts, pulls or hooks. Ground mode on a dry surface can produce a sweep against spin. Left-handers use mirrored stances.
+
+### Shot aim and power
+
+Before **Next ball**, drag the joystick in **Ground** or **Loft** to aim anywhere around the wicket. Up is straight, right is off side, left is leg side and down is behind the keeper. Orange dots show the fielders. The stick holds its angle when released and picks a suitable stroke. You can also choose a specialist stroke in **Shot** and fine-tune the direction nearby. Tap the centre for Auto. With the joystick focused, use the arrows for 1° adjustments or Shift and arrows for 15°. Home aims straight and End aims behind.
+
+Set **Power** from 0–100%. At 0% the bat still redirects some incoming pace. At 75% you get the original hitting strength. Above 75%, the bat moves faster and mistimed swings lose more control. **Reset** restores Auto and 75% power. Aim and power lock for each delivery. **Defend** uses its own blocking technique. Check the pitch report to compare the chosen power and aim with actual speed and direction.
+
+Tap a preset or use the number keys for quick selection. Switching between Ground and Loft keeps your target. The directions match the wagon wheel for either hand. Timing, footwork, bounce and edges can change where the ball goes.
+
+| Key | Direction | Ground | Loft |
+| --- | --- | --- | --- |
+| 1 | Fine leg | Leg glance | Scoop |
+| 2 | Square leg | Sweep | Slog sweep |
+| 3 | Midwicket | Flick | Pick-up shot |
+| 4 | Straight | Straight drive | Lofted drive |
+| 5 | Cover | Cover drive | Inside-out drive |
+| 6 | Point | Square drive | Square drive |
+| 7 | Third man | Glide | Ramp |
 
 ## Contact and pitch wear
 
@@ -103,6 +123,7 @@ Use Node 20.19+ or 22.12+ and npm. Run `npm ci` and `npm run dev`. Run `npm test
 - `src/simulation.ts` applies timing, player ratings, opponent decisions, field coverage and estimated shot distance.
 - **src/fitness.ts** tracks individual effort, recovery and rating adjustments.
 - **src/contact.ts** resolves shot selection, footwork, blade contact, exit angle and speed.
+- **src/BatControls.tsx** renders the field joystick and power meter. **src/battingMotion.ts** layers procedural shot-specific technique onto the existing drive capture. The live rig and slow-motion replay share the same contact point, grip and follow-through.
 - **src/physics.ts** calculates the ball path through the air, bounce, surface interaction and outfield deceleration. **src/PitchReport.tsx** plots the last delivery.
 - **src/live.ts** models pursuit, throws, run calls and run-outs.
 - **src/tactics.ts** selects bowlers, lines, variations, batting risk and opponent formations.
