@@ -4,6 +4,7 @@ import { overs, type Inn, type Player } from "./engine";
 import type { TeamConfig } from "./teams";
 import type { Read } from "./tactics";
 import { partnerships } from "./matchStats";
+import { actionLabel, type PaceAction } from "./bowlingMotion";
 
 export function TVGraphic({
   score,
@@ -11,6 +12,7 @@ export function TVGraphic({
   bats,
   bowler,
   bowlerId,
+  action,
   batting,
   bowling,
   done,
@@ -20,6 +22,7 @@ export function TVGraphic({
   bats: Player[];
   bowler: Player;
   bowlerId: number;
+  action?: PaceAction;
   batting: TeamConfig;
   bowling: TeamConfig;
   done: boolean;
@@ -58,7 +61,7 @@ export function TVGraphic({
       ["Extras", String(stand.extras)],
     ];
   } else if (panel === 2) {
-    title = bowler.spin ? "Right-arm spin" : "Right-arm fast";
+    title = actionLabel(bowler, action);
     name = bowler.name;
     figures = bowl.w + "–" + bowl.runs;
     items = [

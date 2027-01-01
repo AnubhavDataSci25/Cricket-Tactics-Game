@@ -1,7 +1,10 @@
 export const STUMP_Z = 10.22;
 // Project the simulated release-to-contact span onto the animated strip.
 // Neutral contact is in front of the batter's hips. Bat and ball share it.
-export const deliveryZ = (distance: number) => -7.8 + distance * (17.25 / 17.8);
+export const RELEASE_Z = -9;
+const metresPerUnit = (9.45 - RELEASE_Z) / 17.8;
+export const deliveryZ = (distance: number) =>
+  RELEASE_Z + distance * metresPerUnit;
 export const STUMP_CLEAR_X = 0.36; // Keep-out lateral half-width around stumps
 export const STUMP_CLEAR_Z = 9.96; // Max Z allowed when aligned in front of stumps
 export const PITCH_MIN_LENGTH = 0.65;
@@ -29,7 +32,7 @@ export function clampPitchTarget(line: number, length: number) {
 
 export function defaultLengthForVariation(spin: boolean, variation: number) {
   const lengths = spin
-    ? [4.4, 3.8, 4.2, 4.6, 5.3, 4]
+    ? [4.4, 3.8, 4.2, 4.6, 5.3, 4, 3.5, 4.35]
     : [5.5, 1, 8.6, 5.4, 4.7, 4.9, 5.6, 5.8];
   return lengths[variation] ?? 4.8;
 }
@@ -50,6 +53,6 @@ export function targetToWorld(line: number, length: number, sign: number) {
 
 export function worldToTarget(worldX: number, worldZ: number, sign: number) {
   const line = worldX * sign * 24;
-  const length = 17.8 - (worldZ + 7.8) * (17.8 / 17.25);
+  const length = 17.8 - (worldZ - RELEASE_Z) / metresPerUnit;
   return clampPitchTarget(line, length);
 }

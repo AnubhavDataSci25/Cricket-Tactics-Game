@@ -110,20 +110,21 @@ for (const type of ["dive", "relay"]) {
     await page.clock.install();
     await page.clock.pauseAt(new Date(Date.now() + 1200));
     const relay = type === "relay";
-    if (!relay) await page.keyboard.press("ArrowRight");
+    if (relay) await page.keyboard.press("l");
     await page.evaluate(
       (v) => {
         Math.random = () => v;
       },
-      relay ? 0.58 : 0.46,
+      0.46,
     );
 
     await page.keyboard.press("Space");
-    // An early stroke reaches Ward on the dive. A centred hit forces a relay.
-    await page.clock.runFor(relay ? 1540 : 1520);
+    // A late drive reaches Marsh on the dive. A loft into the deep forces a relay.
+    await page.clock.fastForward(1590);
     await page.keyboard.press("Space");
-    await page.clock.runFor(450);
-    await page.clock.fastForward(relay ? 5750 : 940);
+    await page.clock.fastForward(450);
+    await page.clock.runFor(50);
+    await page.clock.fastForward(relay ? 5450 : 1200);
     await page.clock.runFor(55);
     await page.screenshot({
       path: "test-results/" + type + ".png",
@@ -137,6 +138,18 @@ for (const type of ["dive", "relay"]) {
     const energy = page.locator(".energy").last();
     const after = await energy.textContent();
     expect(after).not.toBe("100%");
+    await page.keyboard.press("h");
+    await page.clock.runFor(65);
+    await expect(page.locator(".replayTag")).toContainText("FIELDING");
+    await page.clock.fastForward(1600);
+    await page.clock.runFor(32);
+    await expect(page.locator(".replayName")).toContainText(
+      relay ? "Relay throw" : "Dive & return",
+    );
+    await page.clock.fastForward(12000);
+    await page.clock.runFor(65);
+    await expect(page.locator(".replayTag")).toBeHidden();
+    await expect(page.locator(".numbers")).toContainText("0.1");
     await page.reload();
     await expect(energy).toHaveText(after!);
     await expect(page.locator(".intel")).toContainText(
@@ -164,6 +177,9 @@ test("pitch selection, swing and trajectory report", async ({ page }) => {
   await page.getByTitle("Pitch report").click();
   await expect(page.locator(".pitchReport")).toContainText("Green pitch");
   await expect(page.locator(".pitchReport")).toContainText("Outswing");
+  await expect(page.locator(".flightReadout")).toContainText("Conventional swing");
+  await expect(page.locator(".flightReadout")).toContainText(/\d+ → \d+ rpm/);
+  await expect(page.locator(".flightReadout")).toContainText("Ball wear 0%");
   await page.screenshot({ path: "test-results/report.png", fullPage: true });
 });
 test("manual shot, touch footwork and wear persist in the report", async ({

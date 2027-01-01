@@ -1,5 +1,5 @@
 import { grove } from "./grove";
-import { pylons } from "./lighting";
+import { pylons, section, sections } from "./lightmaps";
 import * as T from "three";
 import {
   random,
@@ -174,12 +174,10 @@ export function stadium(scene: T.Scene) {
   ];
   const dusk = { value: 0 };
   grove(scene, time, dusk);
-  const n = 80,
+  const n = sections,
     arc = (2 * pi) / n;
   for (let i = 0; i < n; i++) {
-    const a = i * arc;
-    const gap = (i + 5) % 20 < 3;
-    const height = gap ? 5 : 13 + Math.cos(a * 4) * 1.5;
+    const { a, gap, height } = section(i);
     const part = (
       r: number,
       h: number,

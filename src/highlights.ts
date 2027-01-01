@@ -9,7 +9,7 @@ type Motion = typeof motion;
 export type Cut = "celebrate" | "contact" | "finish";
 export type Highlight = {
   shot: Motion;
-  outcome: "SIX" | "FOUR" | "WICKET";
+  outcome: "SIX" | "FOUR" | "WICKET" | "FIELDING";
   dismissal?: string;
   name: string;
 };
@@ -18,6 +18,7 @@ export function captureHighlight(
   m: Motion,
   ball: Ball,
   wicket: boolean,
+  includeFielding = false,
 ): Highlight | undefined {
   if (!m.delivery || !m.contact) return;
   const boundary = m.live?.ch.boundary;
@@ -27,7 +28,9 @@ export function captureHighlight(
       ? "SIX"
       : boundary && ball.runs === 4
         ? "FOUR"
-        : null;
+        : includeFielding && m.live && !boundary
+          ? "FIELDING"
+          : null;
   if (!outcome) return;
   // The simulation replaces its delivery and path objects on each ball.
   // Only the running clock mutates in place, so give the replay its own copy.
@@ -42,10 +45,11 @@ export function captureHighlight(
     showTarget: false,
     onPickTarget: null,
   };
-  const name = wicket
-    ? (live?.ch.player.name ??
-      m.defenders[ball.out === "Caught" || ball.out === "Stumped" ? 9 : 10])
-    : m.strikerName;
+  const name =
+    wicket || outcome === "FIELDING"
+      ? (live?.ch.player.name ??
+        m.defenders[ball.out === "Caught" || ball.out === "Stumped" ? 9 : 10])
+      : m.strikerName;
   return { shot, outcome, dismissal: wicket ? ball.out : undefined, name };
 }
 
@@ -54,8 +58,25 @@ const contactMs = 2550,
   finishMs = 1850;
 export function sampleHighlight(h: Highlight, ms: number) {
   const { shot } = h;
+  if (h.outcome === "FIELDING" && shot.live) {
+    const { ch } = shot.live;
+    const begin = Math.max(0, ch.pickup - 0.82);
+    const fraction = clamp(
+      ms / (((ch.relay?.release ?? ch.release) + 0.38 - begin) * 1950),
+    );
+    if (fraction >= 1) return;
+    const time = begin + ms / 1950;
+    const motion = {
+      ...shot,
+      t: 1,
+      follow: time + (shot.contact?.impactAt ?? 0.115),
+      live: { ...shot.live, time, settle: 0 },
+    };
+    return { motion, cut: "finish" as const, fraction, highlight: h };
+  }
   const d = shot.delivery!;
   const duration = flightMsFor(d.seconds) + 115;
+  const impactAt = shot.contact?.impactAt ?? 0.115;
   const finish = shot.live && ms >= contactMs;
   if (ms >= contactMs + (shot.live ? finishMs : 0)) return;
   const cut: Cut = ms < 0 ? "celebrate" : finish ? "finish" : "contact";
@@ -76,8 +97,8 @@ export function sampleHighlight(h: Highlight, ms: number) {
     ...shot,
     t: 1 + seconds,
     live: null as Motion["live"],
-    progress: 1 + (dt * 1000) / duration,
-    follow: 0.115 + dt,
+    progress: 1 + ((dt + impactAt - 0.115) * 1000) / duration,
+    follow: impactAt + dt,
     // The physics already encodes timing error in the point of contact.
     swingAt: shot.contact?.miss ? shot.swingAt : 0,
   };
@@ -94,12 +115,13 @@ export function sampleHighlight(h: Highlight, ms: number) {
     const span = Math.min(end, ch.boundary ? 0.96 : 0.62);
     motion.live = {
       ...shot.live,
+      settle: 0,
       time: Math.max(
         0,
         end - span + fraction * (span + (ch.boundary ? 0 : 0.16)),
       ),
     };
-    motion.follow = motion.live.time + 0.115;
+    motion.follow = motion.live.time + impactAt;
   }
   return { motion, cut, fraction: clamp(fraction), highlight: h };
 }
@@ -129,6 +151,9 @@ export class Highlights {
     this.cut = undefined;
     this.change();
   }
+  defer(duration: number) {
+    if (this.start !== undefined) this.start += duration;
+  }
   frame(now: number) {
     if (this.start === undefined || !this.last) return;
     const frame = sampleHighlight(this.last, now - this.start);
@@ -152,7 +177,7 @@ export class Highlights {
       const since = m.progress * contact.ball.time - d.bounceAt;
       if (since >= 0 && since < 0.07)
         play("pitch", () => this.audio.bounce(d, true));
-      if (m.progress >= 1 && m.follow < 0.2)
+      if (m.follow >= (contact.impactAt ?? 0.115) && m.follow < 0.2)
         play("bat", () => this.audio.strike(contact, true));
       if (m.bowled && m.follow >= wicketTime(d, contact.ball.time))
         play("wood", () => this.audio.impact("stumps", 0.83, 1, true));

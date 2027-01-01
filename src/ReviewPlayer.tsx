@@ -17,12 +17,14 @@ export function ReviewPlayer({
   crease,
   tracking,
   verdict,
+  night = false,
 }: {
   delivery: Delivery;
   contact: Contact;
   crease: CreaseCheck | null;
   tracking: boolean;
   verdict?: boolean;
+  night?: boolean;
 }) {
   const initial: ReplayMode = crease
     ? "Crease"
@@ -46,7 +48,15 @@ export function ReviewPlayer({
       const { mode, ms, other } = current.current;
       scene.current?.draw(mode, ms, other);
     }
-    scene.current = reviewScene(el, delivery, contact, crease, verdict, redraw);
+    scene.current = reviewScene(
+      el,
+      delivery,
+      contact,
+      crease,
+      verdict,
+      redraw,
+      night,
+    );
     if (!scene.current) fail(true);
     const observer = new ResizeObserver(redraw);
     observer.observe(el);
@@ -55,7 +65,7 @@ export function ReviewPlayer({
       scene.current?.dispose();
       scene.current = undefined;
     };
-  }, [delivery, contact, crease, verdict]);
+  }, [delivery, contact, crease, verdict, night]);
   useEffect(() => {
     scene.current?.draw(mode, ms, other);
   }, [ms, other, mode]);

@@ -2,9 +2,9 @@ import { test, expect } from "@playwright/test";
 import { resumeMatch } from "./setup";
 
 for (const [name, roll, press] of [
-  ["SIX", 0.3, 1540],
-  ["FOUR", 0.25, 1506],
-  ["WICKET", 0.3, 1640],
+  ["SIX", 0.3, 1550],
+  ["FOUR", 0.3, 1530],
+  ["WICKET", 0.3, 1620],
 ] as const) {
   test(
     name + " celebration, slow motion and replay without scoring again",
@@ -21,6 +21,8 @@ for (const [name, roll, press] of [
         Math.random = () => r;
       }, roll);
       await page.keyboard.press("l");
+      if (name === "SIX" || name === "FOUR")
+        await page.getByRole("slider", { name: "Shot power" }).press("End");
       await page.keyboard.press("Space");
       await page.clock.fastForward(press);
       await page.keyboard.press("Space");
@@ -34,6 +36,12 @@ for (const [name, roll, press] of [
         page.evaluate(() => JSON.parse(localStorage.getItem("ct-v2")!).state.s);
       const result = await score();
       expect(result.balls).toBe(1);
+      const contact = await page.evaluate(
+        () => JSON.parse(localStorage.getItem("ct-v2")!).state.history[0].contact,
+      );
+      expect(contact.collision).toBeTruthy();
+      if (name === "SIX") expect(contact.label).toBe("Sweet spot");
+      if (name === "FOUR") expect(contact.label).toBe("Off centre");
       await page.clock.fastForward(780);
       await expect(tag).toContainText("Live");
       await scene.screenshot({ path: "test-results/" + name + "-salute.png" });

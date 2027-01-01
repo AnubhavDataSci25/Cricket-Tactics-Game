@@ -48,7 +48,25 @@ it("checks field limits and keeper", () => {
 it("moving a fielder stops the same boundary", () => {
   const p = preset(1, true).points;
   const drive = () =>
-    simulate(match, team[7], true, 1, 0, 0, 0, p, 1, 0, () => 0.58);
+    simulate(
+      match,
+      team[7],
+      true,
+      1,
+      0,
+      0,
+      0,
+      p,
+      1,
+      0,
+      () => 0.58,
+      undefined,
+      undefined,
+      "Straight drive",
+      0,
+      false,
+      { power: 100 },
+    );
   expect(drive().ball.runs).toBe(4);
   p[2] = [1, 25];
   expect(invalid(p, true)).toBe("");

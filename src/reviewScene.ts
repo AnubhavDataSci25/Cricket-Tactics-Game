@@ -1,8 +1,11 @@
+import { flightRotation, rotateSpin } from "./aerodynamics";
+import { blade as spec, bladeFrame, ballCentre } from "./blade";
 import { creasePlayer } from "./creasePlayers";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mat, mesh, vec, pi, basic, paint, random } from "./world";
-import { willow, leather } from "./textures";
+import { finish } from "./surfaceMaps";
+import { willow, cricketBall, sharpen } from "./textures";
 import { shots, type Contact } from "./contact";
 import { atDepth, type Delivery } from "./physics";
 import { createUmpires } from "./umpires";
@@ -31,6 +34,7 @@ export function reviewScene(
   check: CreaseCheck | null,
   verdict: boolean | undefined,
   redraw: () => void,
+  night = false,
 ) {
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
   if (!gl) return;
@@ -39,12 +43,15 @@ export function reviewScene(
     context: gl,
     antialias: true,
   });
+  renderer.outputColorSpace = T.SRGBColorSpace;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.autoClear = false;
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(32, 2, 0.012, 80);
-  scene.background = new T.Color("#b5daed");
+  scene.background = new T.Color(night ? "#1c2540" : "#b5daed");
   scene.fog = new T.FogExp2("#d3e5eb", 0.017);
   // Distant tiers repeat around the outside of the review pitch.
   const stands = paint(1024, 256, (ctx) => {
@@ -83,7 +90,7 @@ export function reviewScene(
     3.99,
     7,
   );
-  const light = new T.DirectionalLight("#ffead2", 2.4);
+  const light = new T.DirectionalLight(night ? "#dce9ff" : "#ffead2", 2.4);
   light.position.set(4, 7, -2);
   light.castShadow = true;
   light.shadow.mapSize.set(1024, 1024);
@@ -96,11 +103,20 @@ export function reviewScene(
     far: 18,
   });
   light.shadow.normalBias = 0.001;
-  scene.add(light, new T.HemisphereLight("#e1f4ff", "#d2a573", 1.45));
+  scene.add(
+    light,
+    new T.HemisphereLight(
+      night ? "#9fb2ff" : "#e1f4ff",
+      night ? "#768893" : "#d2a573",
+      1.45,
+    ),
+  );
   const cube = new T.BoxGeometry(),
     white = mat("#fffcf0"),
     blue = mat("#183b66"),
-    wood = willow();
+    wood = willow(),
+    post = finish("ash", "#ffebcb"),
+    padded = finish("glove", "#fffdf9");
   const block = (
     p: T.Object3D,
     m: T.Material,
@@ -147,13 +163,13 @@ export function reviewScene(
     block(scene, white, 0, 0.002, z, 3.15, 0.003, 0.04);
   for (const x of [-1.32, 1.32])
     block(scene, white, x, 0.002, -0.25, 0.04, 0.004, 3.05);
-  const leds = mat("#ecf1f9"),
+  const leds = finish("ash", "#fffff8"),
     bails: T.Group[] = [];
   for (const x of [-0.095, 0, 0.095]) {
     mesh(
       scene,
       new T.CylinderGeometry(0.019, 0.019, 0.711, 18),
-      wood,
+      post,
       x,
       0.3555,
       0,
@@ -188,38 +204,35 @@ export function reviewScene(
     mesh(
       bail,
       new T.CylinderGeometry(0.015, 0.015, 0.057, 16),
-      wood,
+      post,
     ).rotation.z = pi / 2;
   }
-  const skin = leather();
-  skin.color.set("#d51431");
-  const ball = mesh(scene, new T.SphereGeometry(0.036, 36, 24), skin);
-  for (const n of [-1, 1]) {
-    const stitch = mesh(
-      ball,
-      new T.TorusGeometry(0.03585, 0.00062, 5, 64),
-      white,
-      0,
-      n * 0.003,
-      0,
-    );
-    stitch.rotation.x = pi / 2;
+  const { ball, thread } = cricketBall(scene, 0.036);
+  if (night) {
+    ball.material.color.set("#fffdf4");
+    thread.color.set("#394059");
   }
   const blade = new T.Group();
   scene.add(blade);
   mesh(
     blade,
-    new RoundedBoxGeometry(0.108, 0.53, 0.046, 3, 0.01),
+    new RoundedBoxGeometry(spec.width, spec.length, spec.thickness, 3, 0.004),
     wood,
     0,
-    0.075,
+    spec.sweet - spec.centre,
   );
-  block(blade, blue, 0, 0.226, 0, 0.109, 0.135, 0.047);
-  block(blade, white, 0, 0.157, 0, 0.109, 0.012, 0.048);
-  block(blade, blue, 0, -0.184, 0, 0.103, 0.011, 0.043);
-  mesh(blade, new T.CylinderGeometry(0.016, 0.019, 0.35, 16), blue, 0, 0.51);
+  block(blade, blue, 0, 0.226, 0, 0.109, 0.135, spec.thickness + 0.001);
+  block(blade, white, 0, 0.157, 0, 0.109, 0.012, spec.thickness + 0.002);
+  block(blade, blue, 0, -0.184, 0, 0.103, 0.011, spec.thickness + 0.001);
+  mesh(
+    blade,
+    new T.CylinderGeometry(0.016, 0.019, 0.35, 16),
+    finish("grip", "#252d43"),
+    0,
+    0.51,
+  );
   // Padded grip, wrist strap and forearm follow the moving bat.
-  const sleeve = mat("#22689d"),
+  const sleeve = finish("knit", "#22689d"),
     flesh = mat("#9a5539");
   const runner = check && creasePlayer(scene, sleeve, flesh, true);
   const receiver =
@@ -227,7 +240,7 @@ export function reviewScene(
   mesh(
     blade,
     new RoundedBoxGeometry(0.119, 0.126, 0.114, 3, 0.038),
-    white,
+    padded,
     -0.012,
     0.54,
     0,
@@ -236,7 +249,7 @@ export function reviewScene(
     mesh(
       blade,
       new RoundedBoxGeometry(0.066, 0.027, 0.105, 2, 0.012),
-      white,
+      padded,
       -0.061,
       0.5 + 0.029 * i,
       0,
@@ -269,7 +282,7 @@ export function reviewScene(
   mesh(
     glove,
     new RoundedBoxGeometry(0.143, 0.14, 0.09, 3, 0.034),
-    white,
+    padded,
     0,
     -0.01,
     -0.057,
@@ -278,7 +291,7 @@ export function reviewScene(
     mesh(
       glove,
       new RoundedBoxGeometry(0.032, 0.125 - i * 0.009, 0.055, 3, 0.015),
-      white,
+      padded,
       i * 0.034 - 0.051,
       0.07,
       -0.036,
@@ -286,7 +299,7 @@ export function reviewScene(
   mesh(
     glove,
     new RoundedBoxGeometry(0.043, 0.102, 0.06, 3, 0.021),
-    white,
+    padded,
     0.074,
     0.017,
     -0.014,
@@ -350,7 +363,21 @@ export function reviewScene(
     0.006,
     0.011,
   );
+  const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+  // Reviews have a second WebGL context. Share the baked pixels but give
+  // the review its own texture handles so teardown cannot evict live maps.
+  const localMaps = new Map<T.DataTexture, T.DataTexture>();
+  const prepared = new Set<T.Material>();
   scene.traverse((obj) => {
+    if (obj instanceof T.Mesh && !prepared.has(obj.material)) {
+      prepared.add(obj.material);
+      for (const [key, value] of Object.entries(obj.material)) {
+        if (!(value instanceof T.DataTexture)) continue;
+        if (!localMaps.has(value)) localMaps.set(value, value.clone());
+        obj.material[key] = localMaps.get(value);
+      }
+      sharpen(obj.material, maxAnisotropy);
+    }
     if (
       obj instanceof T.Mesh &&
       obj.material instanceof T.MeshStandardMaterial &&
@@ -401,7 +428,25 @@ export function reviewScene(
     crease.visible = batGuide.visible = checking;
     camera.aspect = w / h;
     camera.fov = 32;
-    ball.rotation.set(ms * 0.012, 0.32, ms * 0.002);
+    if (d.flight && !checking) {
+      const hit = mode !== "Tracking" && c.collision && offset > 0;
+      const t =
+        mode === "Tracking"
+          ? trackingTime(d, c, ms)
+          : c.ball.time + (hit ? 0 : offset);
+      flightRotation(d.flight, Math.max(0, t), d.side, ball.quaternion);
+      if (hit && c.collision)
+        rotateSpin(
+          ball.quaternion,
+          c.collision.spin,
+          offset,
+          d.flight.air.damping,
+          d.side,
+        );
+      // The review camera reflects the longitudinal axis.
+      ball.quaternion.x *= -1;
+      ball.quaternion.y *= -1;
+    } else ball.rotation.set(ms * 0.012, 0.32, ms * 0.002);
     if (mode === "Tracking") {
       const t = trackingTime(d, c, ms),
         p = point(d, t);
@@ -426,11 +471,14 @@ export function reviewScene(
       const reach = batDistance(check, offset);
       const toe = 1.22 - reach;
       const angle = 1.02;
+      const toTip = spec.centre + spec.length / 2 - spec.sweet;
+      const half = spec.thickness / 2;
+      blade.scale.set(1, 1, 1);
       blade.rotation.set(angle, 0, 0);
       blade.position.set(
         -0.41,
-        0.19 * Math.cos(angle) + 0.023 * Math.sin(angle) + 0.002,
-        toe + 0.19 * Math.sin(angle) - 0.023 * Math.cos(angle),
+        toTip * Math.cos(angle) + half * Math.sin(angle) + 0.002,
+        toe + toTip * Math.sin(angle) - half * Math.cos(angle),
       );
       batGuide.position.z = toe;
       runner!.position.set(-0.235, 0, toe + 1.08);
@@ -479,29 +527,53 @@ export function reviewScene(
         camera.lookAt(0, 0.38, centre);
       }
     } else {
-      const tilt = shots[c.shot]?.[4] ?? 0;
-      const sign = d.side;
-      blade.rotation.set(0, 0, -tilt * sign);
-      const swing = offset * (c.shot.includes("defence") ? 2 : 9);
-      const gap = c.miss && c.rim <= 0.036 ? Math.sign(c.late) * 0.16 : 0;
-      blade.position.set(
-        c.faceX * sign,
-        c.faceH,
-        impact.z - 0.059 + swing - gap,
-      );
-      const t = c.ball.time + offset;
-      if (c.miss || offset <= 0) ball.position.copy(point(d, t));
-      else
-        ball.position
-          .copy(impact)
-          .addScaledVector(
-            vec(
-              Math.sin(c.angle) * sign,
-              Math.sin(c.elevation),
-              Math.cos(c.angle),
-            ),
-            offset * c.exitSpeed,
-          );
+      if (c.track) {
+        const t = c.ball.time + offset;
+        const { grip, q } = bladeFrame(c.track, t);
+        // Review cameras use the opposite longitudinal axis. Mirror
+        // positions and conjugate the rotation by the same reflection.
+        const sign = d.side;
+        const axes = vec(sign, 1, -1);
+        const origin = ballCentre(d, c.ball.time);
+        const sweet = grip.add(vec(0, -spec.sweet, 0).applyQuaternion(q));
+        blade.position.copy(impact).add(sweet.sub(origin).multiply(axes));
+        blade.scale.copy(axes);
+        blade.quaternion.set(-q.x, -sign * q.y, sign * q.z, q.w);
+        const delta =
+          offset > 0 && c.collision
+            ? vec()
+                .fromArray(c.collision.velocity)
+                .multiplyScalar(offset)
+                .add(vec(0, -4.905 * offset * offset, 0))
+            : ballCentre(d, t).sub(origin);
+        ball.position.copy(impact).add(delta.multiply(axes));
+      } else {
+        // Legacy reviews did not store a blade path.
+        blade.scale.set(1, 1, 1);
+        const tilt = shots[c.shot]?.[4] ?? 0;
+        const sign = d.side;
+        blade.rotation.set(0, 0, -tilt * sign);
+        const swing = offset * (c.shot.includes("defence") ? 2 : 9);
+        const gap = c.miss && c.rim <= 0.036 ? Math.sign(c.late) * 0.16 : 0;
+        blade.position.set(
+          c.faceX * sign,
+          c.faceH,
+          impact.z - 0.059 + swing - gap,
+        );
+        const t = c.ball.time + offset;
+        if (c.miss || offset <= 0) ball.position.copy(point(d, t));
+        else
+          ball.position
+            .copy(impact)
+            .addScaledVector(
+              vec(
+                Math.sin(c.angle) * sign,
+                Math.sin(c.elevation),
+                Math.cos(c.angle),
+              ),
+              offset * c.exitSpeed,
+            );
+      }
       const target = impact.clone().lerp(blade.position, 0.16);
       camera.position
         .copy(target)

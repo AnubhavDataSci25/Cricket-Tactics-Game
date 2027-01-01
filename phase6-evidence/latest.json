@@ -1,0 +1,2221 @@
+{
+  "stages": [
+    "Ball in playRun RStop next S",
+    "Chasing",
+    "Diving stop",
+    "Picking up",
+    "Throwing",
+    "Direct hit"
+  ],
+  "hardware": "ANGLE (Intel, Intel(R) UHD Graphics (0x00008A56) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.113",
+  "timings": [
+    1590.300000000745
+  ],
+  "errors": [],
+  "interval": {
+    "n": 171,
+    "median": 16.69999999999709,
+    "p95": 17,
+    "max": 17.19999999999709
+  },
+  "over20": 0,
+  "drawCalls": {
+    "n": 172,
+    "median": 124,
+    "p95": 242,
+    "max": 344
+  },
+  "triangles": {
+    "n": 172,
+    "median": 154758,
+    "p95": 185056,
+    "max": 231104
+  },
+  "widths": [
+    700
+  ],
+  "sample": [
+    {
+      "t": 24580.1,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24613.4,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24630.1,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24646.7,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24663.4,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24680.2,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24696.8,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24713.4,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24730.1,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24746.6,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24763.3,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24780,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24796.9,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24813.3,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24830,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24846.7,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24863.4,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24880,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24896.6,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24913.4,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24930,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24946.7,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24963.3,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24979.9,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 24996.6,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25013.6,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25030,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25046.8,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25063.3,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25080.2,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25096.6,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25113.5,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25129.8,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25146.8,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25163.1,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25180.2,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25196.5,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25213.2,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25229.8,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25246.5,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25263.1,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25279.9,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25296.6,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25313.1,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25329.8,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25346.7,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25363.1,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25379.8,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25396.5,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25413.3,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25429.7,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25446.6,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25463.1,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25479.7,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25496.5,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25513.1,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25529.6,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25546.4,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25563.1,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25580.1,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25596.3,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25613,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25629.6,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25646.4,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25662.9,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25679.6,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25696.2,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25713.3,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25729.5,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25746.2,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25762.9,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25779.8,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25796.2,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25812.9,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25829.5,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25846.3,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25862.9,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25879.5,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25896.1,
+      "calls": 289,
+      "triangles": 145808,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25912.9,
+      "calls": 163,
+      "triangles": 74252,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25929.5,
+      "calls": 318,
+      "triangles": 148524,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25962.6,
+      "calls": 164,
+      "triangles": 75292,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25979.3,
+      "calls": 290,
+      "triangles": 146848,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 25996.2,
+      "calls": 163,
+      "triangles": 75232,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26012.9,
+      "calls": 319,
+      "triangles": 149544,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26029.9,
+      "calls": 164,
+      "triangles": 75212,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26046,
+      "calls": 290,
+      "triangles": 146688,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26062.9,
+      "calls": 164,
+      "triangles": 75092,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26079.4,
+      "calls": 319,
+      "triangles": 149324,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26096.2,
+      "calls": 164,
+      "triangles": 75012,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26112.7,
+      "calls": 290,
+      "triangles": 146548,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26129.3,
+      "calls": 164,
+      "triangles": 74972,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26145.8,
+      "calls": 319,
+      "triangles": 149224,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26162.7,
+      "calls": 164,
+      "triangles": 74892,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26179.2,
+      "calls": 290,
+      "triangles": 146388,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26196.1,
+      "calls": 164,
+      "triangles": 74792,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26212.9,
+      "calls": 319,
+      "triangles": 149044,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26229.3,
+      "calls": 164,
+      "triangles": 74772,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26245.8,
+      "calls": 290,
+      "triangles": 146268,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26262.9,
+      "calls": 164,
+      "triangles": 74692,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26279.2,
+      "calls": 319,
+      "triangles": 148924,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26296,
+      "calls": 164,
+      "triangles": 74612,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26312.6,
+      "calls": 290,
+      "triangles": 146168,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26329.2,
+      "calls": 164,
+      "triangles": 74572,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26345.9,
+      "calls": 319,
+      "triangles": 148824,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26362.4,
+      "calls": 164,
+      "triangles": 74472,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26379.1,
+      "calls": 290,
+      "triangles": 145948,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26395.9,
+      "calls": 164,
+      "triangles": 74392,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26412.6,
+      "calls": 319,
+      "triangles": 148624,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26429.3,
+      "calls": 164,
+      "triangles": 74352,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26446.1,
+      "calls": 290,
+      "triangles": 145908,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26462.6,
+      "calls": 164,
+      "triangles": 74352,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26479.1,
+      "calls": 319,
+      "triangles": 148604,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 26495.9,
+      "calls": 164,
+      "triangles": 74292,
+      "width": 700,
+      "fielding": "Ball in playRun RStop next S",
+      "ball": 1
+    },
+    {
+      "t": 26512.4,
+      "calls": 208,
+      "triangles": 182424,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26529,
+      "calls": 208,
+      "triangles": 182424,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26545.6,
+      "calls": 344,
+      "triangles": 231104,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26562.3,
+      "calls": 208,
+      "triangles": 182424,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26579,
+      "calls": 344,
+      "triangles": 231104,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26595.7,
+      "calls": 206,
+      "triangles": 182420,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26612.3,
+      "calls": 342,
+      "triangles": 231100,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26629,
+      "calls": 205,
+      "triangles": 182418,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26645.7,
+      "calls": 339,
+      "triangles": 231074,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26662.2,
+      "calls": 179,
+      "triangles": 170710,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26679,
+      "calls": 296,
+      "triangles": 209362,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26695.6,
+      "calls": 179,
+      "triangles": 170710,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26712.4,
+      "calls": 296,
+      "triangles": 209362,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26729,
+      "calls": 179,
+      "triangles": 170710,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26745.6,
+      "calls": 242,
+      "triangles": 185056,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26762.3,
+      "calls": 149,
+      "triangles": 157728,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26778.9,
+      "calls": 242,
+      "triangles": 185056,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26795.5,
+      "calls": 149,
+      "triangles": 157728,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26812.3,
+      "calls": 242,
+      "triangles": 185056,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26828.9,
+      "calls": 149,
+      "triangles": 157728,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26845.6,
+      "calls": 213,
+      "triangles": 182340,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26862.3,
+      "calls": 119,
+      "triangles": 144746,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26878.9,
+      "calls": 188,
+      "triangles": 160750,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26895.5,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26912.2,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26928.9,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26945.5,
+      "calls": 160,
+      "triangles": 158114,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26962.2,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26978.8,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 26995.4,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27012.2,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27028.8,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27045.5,
+      "calls": 160,
+      "triangles": 158114,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27062.4,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27078.8,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27095.8,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27112.2,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27128.7,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27145.5,
+      "calls": 158,
+      "triangles": 158090,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27162.1,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27178.8,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27195.5,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27212.2,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27228.7,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27245.3,
+      "calls": 127,
+      "triangles": 154902,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27262,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27278.7,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27295.4,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27312,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27328.7,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27345.3,
+      "calls": 127,
+      "triangles": 154902,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27361.9,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27378.6,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27395.3,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27412,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27428.6,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27445.3,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27461.8,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27478.5,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27495.2,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27511.8,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27528.4,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27545.3,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Chasing",
+      "ball": 1
+    },
+    {
+      "t": 27561.9,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27578.6,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27595.4,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27611.8,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27628.5,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27645.1,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27661.7,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27678.5,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27695.2,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27711.8,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27728.4,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27745,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27761.7,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27778.5,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27795,
+      "calls": 121,
+      "triangles": 145866,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27811.7,
+      "calls": 190,
+      "triangles": 161870,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27828.4,
+      "calls": 121,
+      "triangles": 145846,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27845.1,
+      "calls": 125,
+      "triangles": 155778,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27861.6,
+      "calls": 121,
+      "triangles": 145706,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27878.3,
+      "calls": 190,
+      "triangles": 161630,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27894.9,
+      "calls": 121,
+      "triangles": 145586,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27911.7,
+      "calls": 190,
+      "triangles": 161550,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27928.4,
+      "calls": 121,
+      "triangles": 145526,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27945.1,
+      "calls": 125,
+      "triangles": 155338,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27961.6,
+      "calls": 121,
+      "triangles": 145366,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27978.3,
+      "calls": 190,
+      "triangles": 161350,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 27995,
+      "calls": 121,
+      "triangles": 145286,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 28011.6,
+      "calls": 190,
+      "triangles": 161250,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 28028.2,
+      "calls": 121,
+      "triangles": 145186,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 28044.9,
+      "calls": 125,
+      "triangles": 155118,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 28061.7,
+      "calls": 121,
+      "triangles": 145126,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 28078.3,
+      "calls": 190,
+      "triangles": 161050,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 28095,
+      "calls": 121,
+      "triangles": 144966,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 28111.6,
+      "calls": 190,
+      "triangles": 160970,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 28128.3,
+      "calls": 121,
+      "triangles": 144926,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 28145,
+      "calls": 125,
+      "triangles": 154858,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 28161.5,
+      "calls": 121,
+      "triangles": 144926,
+      "width": 700,
+      "fielding": "Diving stop",
+      "ball": 1
+    },
+    {
+      "t": 28178.1,
+      "calls": 190,
+      "triangles": 160910,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28195.2,
+      "calls": 121,
+      "triangles": 144846,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28211.6,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28228.1,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28244.8,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28261.4,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28278.6,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28294.7,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28311.4,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28328.1,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28344.7,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28361.4,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28378,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28394.7,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28411.4,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28428,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28445,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28461.5,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28478.4,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28495,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28511.6,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28528.1,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28544.6,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28561.5,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28578.1,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28594.6,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28611.4,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28627.9,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28644.9,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28661.3,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28678.2,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28694.7,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28711.6,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28727.8,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28744.7,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28761.2,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28778.2,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28794.5,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28811.5,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28827.8,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28844.7,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Picking up",
+      "ball": 1
+    },
+    {
+      "t": 28861.1,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 28878,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 28894.4,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 28911.2,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 28927.8,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 28944.8,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 28961.1,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 28977.9,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 28994.5,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 29011.4,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 29027.8,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 29044.7,
+      "calls": 124,
+      "triangles": 154758,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 29061,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 29077.8,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 29094.4,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 29111.3,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 29127.6,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Throwing",
+      "ball": 1
+    },
+    {
+      "t": 29144.6,
+      "calls": 127,
+      "triangles": 154902,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29161,
+      "calls": 121,
+      "triangles": 144966,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29177.6,
+      "calls": 190,
+      "triangles": 160970,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29194.2,
+      "calls": 121,
+      "triangles": 144966,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29210.9,
+      "calls": 190,
+      "triangles": 160970,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29227.5,
+      "calls": 121,
+      "triangles": 144966,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29244.2,
+      "calls": 128,
+      "triangles": 155042,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29261,
+      "calls": 121,
+      "triangles": 144966,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29277.8,
+      "calls": 190,
+      "triangles": 160970,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29294.3,
+      "calls": 121,
+      "triangles": 144966,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29310.9,
+      "calls": 189,
+      "triangles": 160830,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29327.8,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29344.3,
+      "calls": 127,
+      "triangles": 154902,
+      "width": 700,
+      "fielding": "Direct hit",
+      "ball": 1
+    },
+    {
+      "t": 29360.8,
+      "calls": 120,
+      "triangles": 144826,
+      "width": 700,
+      "ball": 1
+    },
+    {
+      "t": 29460.8,
+      "calls": 888,
+      "triangles": 1152740,
+      "width": 700,
+      "ball": 1
+    }
+  ]
+}

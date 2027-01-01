@@ -122,11 +122,16 @@ export function preset(index: number, pp: boolean): Formation {
 export function bearing([x, y]: Point) {
   return Math.atan2(x, y + 10);
 }
-export function polar(angle: number, r: number): Point {
-  return [Math.sin(angle) * r, Math.cos(angle) * r - 10];
+export function polar(
+  angle: number,
+  r: number,
+  origin: Point = [0, -10],
+): Point {
+  return [origin[0] + Math.sin(angle) * r, origin[1] + Math.cos(angle) * r];
 }
-export function boundary(angle: number) {
-  return 10 * Math.cos(angle) + Math.sqrt(radius**2 - 100 * Math.sin(angle) ** 2);
+export function boundary(angle: number, [x, y]: Point = [0, -10]) {
+  const dot = x * Math.sin(angle) + y * Math.cos(angle);
+  return Math.sqrt(radius * radius - x * x - y * y + dot * dot) - dot;
 }
 export function sector(a: number) {
   const side = a < 0 ? "leg" : "off";
@@ -138,7 +143,7 @@ export function sector(a: number) {
         ? "square on " + side
         : side + " side";
 }
-import { timeTo, travelAt, type Path } from "./physics";
+import { timeTo, travelAt, shotSample, shotPosition, type Path } from "./physics";
 import type { Player } from "./engine";
 export function lineup(team: Player[], bowler: number) {
   const keeper = team.findIndex((p) => p.role === "WK");
@@ -146,13 +151,41 @@ export function lineup(team: Player[], bowler: number) {
 }
 export const reaction = (p: Player) => 0.78 - 0.006 * p.reaction;
 export const sprint = (p: Player) => 2.1 + 0.055 * p.speed;
+// Integrate the initial push off the back foot before reaching top speed.
+export const accelerationTime = (p: Player) => 0.56 - 0.003 * p.agility;
+export function pursuit(p: Player, t: number) {
+  const moving = Math.max(0, t - reaction(p));
+  const ramp = accelerationTime(p);
+  return sprint(p) * (moving < ramp ? moving * moving / (2 * ramp) : moving - ramp / 2);
+}
+export function arrivalTime(p: Player, metres: number) {
+  const coast = Math.max(0, metres) / sprint(p);
+  const ramp = accelerationTime(p);
+  return reaction(p) + (coast < ramp / 2 ? Math.sqrt(2 * coast * ramp) : coast + ramp / 2);
+}
 export function flightTime(distance: number, speed: number, loft: boolean) {
   return distance / Math.max(6, speed * (loft ? 0.69 : 0.88));
 }
 export const CATCH_MIN_HEIGHT = 0.22;
 export const CATCH_MAX_HEIGHT = 2.45;
 export const BOUNDARY_CATCH_MARGIN = 0.6;
-// Project each defender onto the shot ray.
+// Test the actual curved path against the rope. After landing, the
+// ball rolls along the horizontal tangent of the final flight sample.
+export function shotBoundary(path: Path, angle: number) {
+  if (!path.arc) return boundary(angle, path.origin);
+  const land = shotPosition(path, path.airborne);
+  if (Math.hypot(...land) < radius) {
+    const roll = boundary(path.tangent, land);
+    return Math.sqrt(path.carry ** 2 + roll * (2 * path.dot + roll));
+  }
+  let lo = 0, hi = path.airborne;
+  for (let i = 0; i < 25; i++) {
+    const mid = (lo + hi) / 2;
+    if (Math.hypot(...shotPosition(path, mid)) < radius) lo = mid;
+    else hi = mid;
+  }
+  return travelAt(path, hi).distance;
+}
 // Aerial catches MUST happen strictly before ground bounce (t < path.airborne),
 // inside the boundary rope, and within the reachable catching height envelope.
 export function intercept(
@@ -164,13 +197,15 @@ export function intercept(
   loft: boolean,
   players?: Player[],
   path?: Path,
+  rope = path ? shotBoundary(path, angle) : boundary(angle),
 ) {
   const sinA = Math.sin(angle);
   const cosA = Math.cos(angle);
+  const origin = path?.origin ?? [0, -10];
   const maxCatchDist = Math.min(
     distance,
     carry,
-    boundary(angle) - BOUNDARY_CATCH_MARGIN,
+    rope - BOUNDARY_CATCH_MARGIN,
   );
 
   // 1. Airborne catch check for lofted shots (never post-bounce!)
@@ -185,31 +220,38 @@ export function intercept(
       ? Math.max(0.05, path.airborne - 0.04)
       : flightTime(carry, speed, true);
 
+    // Each fielder evaluates the same catch windows.
+    const steps = Math.min(320, Math.ceil(airborneEnd * 60)), tStart = 0.06;
+    const samples = path && airborneEnd > tStart
+      ? Array.from({ length: steps + 1 }, (_, k) => {
+          const t = tStart + ((airborneEnd - tStart) * k) / steps;
+          if (path.arc) return { ...shotSample(path, t), t };
+          const pos = travelAt(path, t);
+          return { ...pos, t, position: polar(angle, pos.distance, origin) };
+        })
+      : [];
     points.forEach(([x, y], i) => {
-      const along = x * sinA + (y + 10) * cosA;
-      const gap = Math.abs(x * cosA - (y + 10) * sinA);
-      if (along < 0) return;
+      const along = (x - origin[0]) * sinA + (y - origin[1]) * cosA;
+      const gap = Math.abs((x - origin[0]) * cosA - (y - origin[1]) * sinA);
+      if (!path?.arc && along < 0) return;
       const p = players?.[i];
       const react = p ? reaction(p) : 0.27;
       const spd = p ? sprint(p) : 4.8;
 
       if (path) {
         // Sample along the airborne arc strictly before ground impact
-        const steps = 28;
-        const tStart = 0.06;
-        if (airborneEnd <= tStart) return;
-        for (let k = 0; k <= steps; k++) {
-          const t = tStart + ((airborneEnd - tStart) * k) / steps;
+        for (const pos of samples) {
+          const { t, position: location } = pos;
           if (t >= bestTime) break;
-          const pos = travelAt(path, t);
           if (pos.distance > maxCatchDist) break;
           if (pos.height < CATCH_MIN_HEIGHT || pos.height > CATCH_MAX_HEIGHT) {
             continue;
           }
-          const reach = 1.35 + Math.max(0, t - react) * spd;
-          const distToBall = Math.hypot(along - pos.distance, gap);
-          const diveStretch =
-            pos.height <= 1.25 && t > react + 0.28 ? 0.65 : 0;
+          const running = p ? pursuit(p,t) : Math.max(0,t-react)*spd;
+          const reach = running + (pos.height > 1.85 ? 0.26 : 0.52);
+          const distToBall = Math.hypot(x - location[0], y - location[1]);
+          const diveStretch = pos.height <= 1.22 && t > react + 0.28
+            ? 0.5 + (p?.agility ?? 65) * 0.004 : 0;
           if (distToBall <= reach + diveStretch) {
             bestTime = t;
             bestIdx = i;
@@ -251,20 +293,28 @@ export function intercept(
   let best = Infinity,
     index = -1,
     dive = false;
+  const landing = path?.arc ? shotPosition(path, path.airborne) : origin;
+  const sx = path?.arc ? Math.sin(path.tangent) : sinA;
+  const sy = path?.arc ? Math.cos(path.tangent) : cosA;
   points.forEach(([x, y], i) => {
-    const along = x * sinA + (y + 10) * cosA;
-    const gap = Math.abs(x * cosA - (y + 10) * sinA);
+    const roll = (x - landing[0]) * sx + (y - landing[1]) * sy;
+    if (loft && roll < 0 && path?.arc) return;
+    const along = path?.arc && roll >= 0
+      ? Math.sqrt(path.carry ** 2 + roll * (2 * path.dot + roll))
+      : (x - origin[0]) * sinA + (y - origin[1]) * cosA;
+    const gap = roll >= 0 ? Math.abs((x - landing[0]) * sy - (y - landing[1]) * sx)
+      : Math.abs((x - origin[0]) * cosA - (y - origin[1]) * sinA);
     if (along < 0 || along > distance || along >= best) return;
     // On a lofted shot that wasn't caught in flight, only intercept after bounce
     if (loft && along < carry) return;
     const p = players?.[i];
     const at = path ? timeTo(path, along) : flightTime(along, speed, loft);
-    const reach =
+    const reach = p && path ? pursuit(p, at) + 0.54 :
       1.45 + Math.max(0, at - (p ? reaction(p) : 0.27)) * (p ? sprint(p) : 4.8);
     // A committed slide extends horizontal reach, but only after a run-up.
     const stretch =
-      p && !loft && at > reaction(p) + 0.32
-        ? Math.max(0, p.agility * 0.036 - 1.4)
+      p && (!loft || path) && at > reaction(p) + 0.32
+        ? path ? 0.49 + 0.005 * p.agility : Math.max(0, p.agility * 0.036 - 1.4)
         : 0;
     if (gap > reach + stretch) return;
     if (along >= best) return;

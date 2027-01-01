@@ -1,0 +1,2505 @@
+{
+  "hardware": "ANGLE (Intel, Intel(R) UHD Graphics (0x00008A56) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.113",
+  "timings": [
+    1555,
+    1557
+  ],
+  "errors": [],
+  "interval": {
+    "n": 220,
+    "median": 16.69999999999709,
+    "p95": 16.900000000001455,
+    "max": 50.10000000000218
+  },
+  "over20": 3,
+  "drawCalls": {
+    "n": 222,
+    "median": 286,
+    "p95": 319,
+    "max": 319
+  },
+  "triangles": {
+    "n": 222,
+    "median": 145760,
+    "p95": 176888,
+    "max": 179636
+  },
+  "widths": [
+    700
+  ],
+  "sample": [
+    {
+      "t": 29569.5,
+      "calls": 163,
+      "triangles": 88920,
+      "width": 700,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 29619.2,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29635.8,
+      "calls": 157,
+      "triangles": 87992,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29685.9,
+      "calls": 315,
+      "triangles": 178704,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29702.6,
+      "calls": 160,
+      "triangles": 88892,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29719.2,
+      "calls": 318,
+      "triangles": 179604,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29735.8,
+      "calls": 163,
+      "triangles": 89792,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29752.5,
+      "calls": 289,
+      "triangles": 176888,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29769.2,
+      "calls": 163,
+      "triangles": 89792,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29785.8,
+      "calls": 318,
+      "triangles": 179604,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29802.4,
+      "calls": 163,
+      "triangles": 89792,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29819.3,
+      "calls": 318,
+      "triangles": 179604,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29836.1,
+      "calls": 163,
+      "triangles": 89792,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29852.4,
+      "calls": 289,
+      "triangles": 176888,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29869.1,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29885.8,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29902.4,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29919,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29935.7,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29952.3,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29969.1,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 29985.7,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30002.4,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30018.9,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30035.6,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30052.4,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30068.9,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30085.6,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30102.2,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30118.9,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30135.5,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30152.2,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30168.9,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30185.5,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30202.2,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30218.8,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30235.5,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30252.1,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30268.8,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30285.5,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30302.2,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30318.8,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30335.5,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30352.2,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30368.7,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30385.5,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30402.1,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30418.7,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30435.4,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30452.2,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30468.7,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30485.5,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30502.1,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30518.7,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30535.4,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30552.2,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30568.7,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30585.4,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30602.3,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30618.7,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30635.4,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30652.1,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30669,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30685.4,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30702,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30718.7,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30735.4,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30752.1,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30768.6,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30785.3,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30801.9,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30818.6,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30835.3,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30851.9,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30868.7,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30885.3,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30901.8,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30918.5,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30935.3,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30951.9,
+      "calls": 289,
+      "triangles": 145760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30968.5,
+      "calls": 163,
+      "triangles": 74228,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 30985.2,
+      "calls": 318,
+      "triangles": 148476,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31018.4,
+      "calls": 164,
+      "triangles": 75268,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31035.2,
+      "calls": 319,
+      "triangles": 149516,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31051.8,
+      "calls": 164,
+      "triangles": 75248,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31068.4,
+      "calls": 290,
+      "triangles": 146760,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31085.2,
+      "calls": 164,
+      "triangles": 75148,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31101.9,
+      "calls": 319,
+      "triangles": 149336,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31118.7,
+      "calls": 164,
+      "triangles": 75028,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31135,
+      "calls": 319,
+      "triangles": 149236,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31151.7,
+      "calls": 164,
+      "triangles": 74968,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31168.3,
+      "calls": 290,
+      "triangles": 146480,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31185,
+      "calls": 164,
+      "triangles": 74948,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31201.6,
+      "calls": 319,
+      "triangles": 149176,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31218.6,
+      "calls": 164,
+      "triangles": 74848,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31235,
+      "calls": 319,
+      "triangles": 149016,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31251.9,
+      "calls": 164,
+      "triangles": 74768,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31268.4,
+      "calls": 290,
+      "triangles": 146280,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31285.3,
+      "calls": 164,
+      "triangles": 74728,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31301.5,
+      "calls": 319,
+      "triangles": 148916,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31318.4,
+      "calls": 164,
+      "triangles": 74648,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31335,
+      "calls": 319,
+      "triangles": 148856,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31351.7,
+      "calls": 164,
+      "triangles": 74588,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31368.3,
+      "calls": 290,
+      "triangles": 146120,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31385,
+      "calls": 164,
+      "triangles": 74528,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31401.6,
+      "calls": 319,
+      "triangles": 148696,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31418.2,
+      "calls": 164,
+      "triangles": 74368,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31434.9,
+      "calls": 319,
+      "triangles": 148616,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31451.6,
+      "calls": 164,
+      "triangles": 74368,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31468.1,
+      "calls": 290,
+      "triangles": 145860,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31484.9,
+      "calls": 164,
+      "triangles": 74328,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31501.5,
+      "calls": 319,
+      "triangles": 148576,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31518.3,
+      "calls": 164,
+      "triangles": 74328,
+      "width": 700,
+      "delivery": true,
+      "ball": 1
+    },
+    {
+      "t": 31534.9,
+      "calls": 319,
+      "triangles": 148516,
+      "width": 700,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31584.8,
+      "calls": 616,
+      "triangles": 328368,
+      "width": 700,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31634.9,
+      "calls": 344,
+      "triangles": 231056,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31651.5,
+      "calls": 205,
+      "triangles": 182394,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31668.1,
+      "calls": 340,
+      "triangles": 231038,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31684.8,
+      "calls": 179,
+      "triangles": 170686,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31701.4,
+      "calls": 242,
+      "triangles": 185008,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31718.2,
+      "calls": 149,
+      "triangles": 157704,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31734.7,
+      "calls": 242,
+      "triangles": 185008,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31751.4,
+      "calls": 149,
+      "triangles": 157704,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31768,
+      "calls": 242,
+      "triangles": 185008,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31784.7,
+      "calls": 119,
+      "triangles": 144722,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31801.4,
+      "calls": 188,
+      "triangles": 160702,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31817.9,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31834.7,
+      "calls": 128,
+      "triangles": 155206,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31851.3,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31868.1,
+      "calls": 189,
+      "triangles": 160782,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31884.6,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31901.2,
+      "calls": 189,
+      "triangles": 160782,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31918,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31934.7,
+      "calls": 125,
+      "triangles": 155062,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31951.4,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31971,
+      "calls": 189,
+      "triangles": 160782,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 31984.6,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32001.2,
+      "calls": 189,
+      "triangles": 160782,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32017.9,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32034.5,
+      "calls": 125,
+      "triangles": 155062,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32051.3,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32067.9,
+      "calls": 189,
+      "triangles": 160782,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32084.6,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32101.3,
+      "calls": 189,
+      "triangles": 160782,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32117.8,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32134.5,
+      "calls": 125,
+      "triangles": 155062,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32151.3,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32167.9,
+      "calls": 189,
+      "triangles": 160782,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32184.5,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32201.3,
+      "calls": 189,
+      "triangles": 160782,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32217.8,
+      "calls": 120,
+      "triangles": 144802,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 32234.5,
+      "calls": 125,
+      "triangles": 155062,
+      "width": 612,
+      "delivery": false,
+      "ball": 1
+    },
+    {
+      "t": 41795.9,
+      "calls": 306,
+      "triangles": 175890,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 41812.5,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 41845.9,
+      "calls": 314,
+      "triangles": 178436,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 41862.8,
+      "calls": 160,
+      "triangles": 88924,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 41879.2,
+      "calls": 286,
+      "triangles": 176020,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 41895.9,
+      "calls": 160,
+      "triangles": 88924,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 41912.6,
+      "calls": 316,
+      "triangles": 179036,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 41929.2,
+      "calls": 163,
+      "triangles": 89824,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 41945.8,
+      "calls": 318,
+      "triangles": 179636,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 41962.8,
+      "calls": 163,
+      "triangles": 89824,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 41979.5,
+      "calls": 289,
+      "triangles": 176920,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 41995.9,
+      "calls": 163,
+      "triangles": 89824,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42012.5,
+      "calls": 318,
+      "triangles": 179636,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42029.4,
+      "calls": 163,
+      "triangles": 89824,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42045.8,
+      "calls": 318,
+      "triangles": 179636,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42062.6,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42079.1,
+      "calls": 289,
+      "triangles": 145792,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42095.7,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42112.5,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42129.4,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42145.8,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42162.4,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42179.1,
+      "calls": 289,
+      "triangles": 145792,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42195.8,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42212.4,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42229.1,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42245.9,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42262.4,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42279,
+      "calls": 289,
+      "triangles": 145792,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42295.6,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42312.4,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42328.9,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42345.5,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42362.2,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42379,
+      "calls": 289,
+      "triangles": 145792,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42395.6,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42412.2,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42428.9,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42445.5,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42462.2,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42479,
+      "calls": 289,
+      "triangles": 145792,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42495.7,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42512.3,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42528.9,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42545.3,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42562.2,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42579,
+      "calls": 289,
+      "triangles": 145792,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42595.5,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42612.2,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42628.8,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42645.4,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42662.1,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42678.8,
+      "calls": 289,
+      "triangles": 145792,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42695.4,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42712.1,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42728.9,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42745.4,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42762,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42778.6,
+      "calls": 289,
+      "triangles": 145792,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42795.2,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42812,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42828.7,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42845.5,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42862.1,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42878.7,
+      "calls": 289,
+      "triangles": 145792,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42895.4,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42912,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42928.6,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42945.3,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42962,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42978.5,
+      "calls": 289,
+      "triangles": 145792,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 42995.3,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43011.9,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43028.5,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43045.2,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43061.9,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43078.4,
+      "calls": 289,
+      "triangles": 145792,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43095.4,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43111.9,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43128.8,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43145.1,
+      "calls": 318,
+      "triangles": 148508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43161.7,
+      "calls": 163,
+      "triangles": 74260,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43178.4,
+      "calls": 290,
+      "triangles": 146832,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43195.2,
+      "calls": 164,
+      "triangles": 75300,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43211.8,
+      "calls": 319,
+      "triangles": 149548,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43228.5,
+      "calls": 164,
+      "triangles": 75280,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43245.1,
+      "calls": 319,
+      "triangles": 149508,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43261.7,
+      "calls": 164,
+      "triangles": 75200,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43278.5,
+      "calls": 290,
+      "triangles": 146652,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43295.2,
+      "calls": 164,
+      "triangles": 75080,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43311.7,
+      "calls": 319,
+      "triangles": 149288,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43328.4,
+      "calls": 164,
+      "triangles": 75000,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43345.2,
+      "calls": 319,
+      "triangles": 149248,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43361.9,
+      "calls": 164,
+      "triangles": 74980,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43378.3,
+      "calls": 290,
+      "triangles": 146492,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43395,
+      "calls": 164,
+      "triangles": 74880,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43411.9,
+      "calls": 319,
+      "triangles": 149068,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43428.4,
+      "calls": 164,
+      "triangles": 74800,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43445.1,
+      "calls": 319,
+      "triangles": 149028,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43461.6,
+      "calls": 164,
+      "triangles": 74720,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43478.3,
+      "calls": 290,
+      "triangles": 146212,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43495,
+      "calls": 164,
+      "triangles": 74660,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43511.7,
+      "calls": 319,
+      "triangles": 148868,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43528.2,
+      "calls": 164,
+      "triangles": 74620,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43544.9,
+      "calls": 319,
+      "triangles": 148808,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43561.5,
+      "calls": 164,
+      "triangles": 74520,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43578.3,
+      "calls": 290,
+      "triangles": 145992,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43595,
+      "calls": 164,
+      "triangles": 74400,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43611.6,
+      "calls": 319,
+      "triangles": 148648,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43628.4,
+      "calls": 164,
+      "triangles": 74360,
+      "width": 700,
+      "delivery": true,
+      "ball": 2
+    },
+    {
+      "t": 43644.8,
+      "calls": 319,
+      "triangles": 148608,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43661.6,
+      "calls": 617,
+      "triangles": 328440,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43678.1,
+      "calls": 345,
+      "triangles": 231128,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43694.8,
+      "calls": 209,
+      "triangles": 182472,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43711.5,
+      "calls": 345,
+      "triangles": 231128,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43728.2,
+      "calls": 209,
+      "triangles": 182472,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43744.8,
+      "calls": 343,
+      "triangles": 231124,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43761.5,
+      "calls": 206,
+      "triangles": 182466,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43778.2,
+      "calls": 341,
+      "triangles": 231110,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43794.8,
+      "calls": 204,
+      "triangles": 182442,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43811.6,
+      "calls": 297,
+      "triangles": 209386,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43828.2,
+      "calls": 150,
+      "triangles": 157776,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43844.8,
+      "calls": 243,
+      "triangles": 185080,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43861.4,
+      "calls": 150,
+      "triangles": 157776,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43878.1,
+      "calls": 243,
+      "triangles": 185080,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43894.7,
+      "calls": 150,
+      "triangles": 157776,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43911.3,
+      "calls": 243,
+      "triangles": 185080,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43928.1,
+      "calls": 150,
+      "triangles": 157776,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43944.7,
+      "calls": 189,
+      "triangles": 160774,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43961.6,
+      "calls": 120,
+      "triangles": 144794,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43978.1,
+      "calls": 189,
+      "triangles": 160774,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 43994.8,
+      "calls": 120,
+      "triangles": 144794,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44011.4,
+      "calls": 189,
+      "triangles": 160774,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44028.1,
+      "calls": 120,
+      "triangles": 144794,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44044.7,
+      "calls": 189,
+      "triangles": 160774,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44061.4,
+      "calls": 121,
+      "triangles": 144874,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44078,
+      "calls": 190,
+      "triangles": 160854,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44094.6,
+      "calls": 121,
+      "triangles": 144874,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44111.4,
+      "calls": 190,
+      "triangles": 160854,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44128.3,
+      "calls": 121,
+      "triangles": 144874,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44144.7,
+      "calls": 190,
+      "triangles": 160854,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44161.2,
+      "calls": 121,
+      "triangles": 144874,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44178,
+      "calls": 190,
+      "triangles": 160854,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44194.6,
+      "calls": 121,
+      "triangles": 144874,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44211.4,
+      "calls": 190,
+      "triangles": 160854,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44227.9,
+      "calls": 121,
+      "triangles": 144874,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44244.5,
+      "calls": 190,
+      "triangles": 160854,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44261.3,
+      "calls": 121,
+      "triangles": 144874,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44277.9,
+      "calls": 190,
+      "triangles": 160854,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44294.5,
+      "calls": 121,
+      "triangles": 144874,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44311.2,
+      "calls": 190,
+      "triangles": 160854,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44327.9,
+      "calls": 121,
+      "triangles": 144874,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44344.7,
+      "calls": 190,
+      "triangles": 160854,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44361.1,
+      "calls": 121,
+      "triangles": 144874,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44378,
+      "calls": 190,
+      "triangles": 160854,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44394.6,
+      "calls": 121,
+      "triangles": 144874,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    },
+    {
+      "t": 44411.1,
+      "calls": 190,
+      "triangles": 160854,
+      "width": 700,
+      "delivery": false,
+      "ball": 2
+    }
+  ]
+}

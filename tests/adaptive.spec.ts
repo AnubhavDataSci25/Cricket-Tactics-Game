@@ -17,8 +17,10 @@ test("records only settled swings, keeps memory on reload and clears without los
     Math.random = () => 0.3;
   });
   await page.keyboard.press("l");
+  await page.getByRole("slider", { name: "Shot power" }).press("End");
   await page.keyboard.press("Space");
-  await page.clock.fastForward(1540);
+  // Find the sweet spot for the six and its two-point confidence bonus.
+  await page.clock.fastForward(1550);
   await page.keyboard.press("Space");
   await page.clock.fastForward(600);
   await page.clock.runFor(50);
@@ -34,6 +36,7 @@ test("records only settled swings, keeps memory on reload and clears without los
   expect(after.memory).toEqual({ batting: [], bowling: [] });
   expect(after.s.runs).toBe(6);
   expect(after.history).toHaveLength(1);
+  expect(after.history[0].contact.label).toBe("Sweet spot");
   await page.keyboard.press("Escape");
   await expect(ui).toContainText("Confidence63");
 });

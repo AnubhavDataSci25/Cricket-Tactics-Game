@@ -244,9 +244,8 @@ canvas {
   position: absolute;
   top: 16px;
   right: 16px;
-  background: #071125aa;
+  background: #071125e6;
   border: 1px solid #ffffff36;
-  backdrop-filter: blur(8px);
 }
 .scene strong {
   right: auto;
@@ -625,7 +624,17 @@ footer em {
   padding: 12px 24px 0;
   font-weight: bold;
 }
-.track {
+.timing.standby {
+  /* Round to transparent but keep the rail rasterized before first input. */
+  opacity: 0.001;
+  pointer-events: none;
+}
+.timing {
+  contain: layout paint;
+  transform: translateZ(0);
+  will-change: opacity;
+}
+.meter-rail {
   position: relative;
   background: linear-gradient(
     90deg,
@@ -639,11 +648,19 @@ footer em {
   border-radius: 9px;
   margin: 9px 0;
 }
-.track div {
+.meter-rail div {
   position: absolute;
-  width: 5px;
+  width: 100%;
+  will-change: transform;
+  pointer-events: none;
   top: -5px;
   height: 20px;
+}
+.meter-rail div::before{
+  content: "";
+  display: block;
+  height: 100%;
+  width: 5px;
   background: white;
   box-shadow: 0 0 5px black;
 }
@@ -903,9 +920,8 @@ input {
   top: 3%;
   left: 15%;
   width: 70%;
-  background: #0b1427df;
+  background: #0b1427f5;
   border: 1px solid #ffffff36;
-  backdrop-filter: blur(6px);
   border-radius: 12px;
   padding: 8px 16px;
 }
@@ -949,6 +965,9 @@ input {
 }
 .scene .mapbutton:hover {
   background: #11203a;
+}
+.scene button.seam-camera {
+  top: 64px;
 }
 .scene .mapbutton svg,
 .intel svg {
@@ -1278,6 +1297,20 @@ input {
 }
 .pitchReport .stats {
   margin-top: 10px;
+}
+.flightReadout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #d0deef;
+  margin: 6px 0 9px;
+}
+.flightReadout strong {
+  color: #74d7ff;
 }
 @media (max-height: 760px) {
   article:has(.pitchReport) {

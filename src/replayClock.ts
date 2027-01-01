@@ -31,7 +31,11 @@ export function trackingPoint(d: Delivery, time: number) {
 export function edgeSignal(c: Contact, t: number) {
   const bed = 0.021 * Math.sin(14.3 * t) + 0.017 * Math.cos(4.8 * t);
   if (c.miss || t < 0) return bed;
-  const energy = c.edge ? 0.69 : Math.min(0.98, 0.56 + c.exitSpeed * 0.011);
+  const energy = c.collision
+    ? Math.min(0.98, 0.49 + 0.052 * Math.hypot(...c.collision.impulse))
+    : c.edge
+      ? 0.69
+      : Math.min(0.98, 0.56 + c.exitSpeed * 0.011);
   return (
     bed +
     energy *

@@ -1,15 +1,7 @@
 import * as T from "three";
-import { mat, paint, pi } from "./world";
+import { paint, pi } from "./world";
 import { TEAMS, type TeamConfig } from "./teams";
-import { reliefMap } from "./textures";
-const knit = reliefMap(
-  256,
-  256,
-  (u, v) =>
-    0.14 * Math.cos(u * 64 * pi + Math.sin(v * 84 * pi)) +
-    0.055 * Math.sin(v * 96 * pi),
-);
-knit.repeat.set(6, 3);
+import { finish } from "./surfaceMaps";
 let activeTeams: [TeamConfig, TeamConfig] = [TEAMS[1], TEAMS[0]];
 let revision = 0;
 export function kitRevision() {
@@ -90,7 +82,8 @@ export function uniform(close: boolean) {
   const scale = close ? 1 : 0.5;
   const map = paint(1024 * scale, 512 * scale, () => {});
   map.wrapS = T.RepeatWrapping;
-  const material = mat("#ffffff", { map, normalMap: knit, roughness: 0.88 });
+  const material = finish("knit", "#ffffff");
+  material.map = map;
   function print(blue: boolean, label: string, idx: number, mirror: boolean) {
     const canvas = map.image as HTMLCanvasElement,
       c = canvas.getContext("2d")!;

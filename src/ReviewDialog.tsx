@@ -21,11 +21,13 @@ export function Evidence({
   delivery: d,
   decision,
   crease = null,
+  night = false,
 }: {
   contact: Contact;
   delivery: Delivery;
   decision: Review | null;
   crease?: CreaseCheck | null;
+  night?: boolean;
 }) {
   const a = decision?.appeal;
   const result = crease
@@ -36,6 +38,7 @@ export function Evidence({
   return (
     <div className="evidence">
       <ReviewPlayer
+        night={night}
         contact={c}
         delivery={d}
         crease={crease}
@@ -120,10 +123,12 @@ export function Evidence({
 
 export function ReviewDialog({
   pending: p,
+  night = false,
   reviews,
   challenge,
 }: {
   pending: Pending;
+  night?: boolean;
   reviews: ReturnType<typeof newReviews>;
   challenge: () => void;
 }) {
@@ -153,6 +158,7 @@ export function ReviewDialog({
       {p.crease ? (
         <>
           <Evidence
+            night={night}
             contact={p.contact}
             delivery={p.delivery}
             decision={null}
@@ -162,7 +168,12 @@ export function ReviewDialog({
         </>
       ) : p.reviewed ? (
         <>
-          <Evidence contact={p.contact} delivery={p.delivery} decision={p} />
+          <Evidence
+            night={night}
+            contact={p.contact}
+            delivery={p.delivery}
+            decision={p}
+          />
           <p>
             {who} review {lost ? "lost" : "retained"} ·{" "}
             {reviews[p.side] - Number(lost)} remaining

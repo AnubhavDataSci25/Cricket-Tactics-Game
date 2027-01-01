@@ -68,10 +68,13 @@ it("narrows batting timing around the same target and preserves defence", () => 
     );
     expect(hit(level, 0).speed).toBe(hit(0, 0).speed);
     expect(hit(level, 0.065, 2).speed).toBe(hit(0, 0.065, 2).speed);
-    const early = hit(level, -0.045);
+    const early = hit(level, -0.035);
     expect(early.read.contact).toMatchObject({ edge: false, miss: false });
-    expect(early.speed).toBeLessThan(hit(level - 1, -0.045).speed);
+    expect(early.speed).toBeLessThan(hit(level - 1, -0.035).speed);
   }
+  // At 45 ms early the same harder swing now clips the inside edge.
+  expect(hit(2, -0.045).read.contact.label).toBe("Inside edge");
+  expect(hit(1, -0.045).read.contact.edge).toBe(false);
 });
 
 it("counters consecutive lofts per batter, with Expert responding more often", () => {

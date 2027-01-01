@@ -1,0 +1,14 @@
+[
+  {
+    "roll": 0.02,
+    "before": {
+      "balls": 0,
+      "delivery": null,
+      "pending": "Decision review"
+    },
+    "after": {
+      "balls": 1,
+      "delivery": "Outswing"
+    }
+  }
+]

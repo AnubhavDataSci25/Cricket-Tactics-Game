@@ -37,10 +37,11 @@ it("uses the ball relative to the stance and varies consecutive straight drives"
   expect(selectStroke(d, 1, offset, "Lofted drive", true)).toBe("Lofted drive");
 });
 it("uses blade geometry for a middle, glancing edge and a miss", () => {
-  const good = hit(-6),
-    edge = hit(-6, -0.175),
+  const good = hit(0),
+    edge = hit(-6, -0.14),
     miss = hit(-6, -0.22);
   expect(good.label).toBe("Sweet spot");
+  expect(hit(-6, -0.08).label).toBe("Toe");
   expect(edge.label).toBe("Inside edge");
   expect(edge.exitSpeed).toBeLessThan(good.exitSpeed);
   expect(miss.miss).toBe(true);

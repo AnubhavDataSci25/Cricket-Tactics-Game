@@ -35,6 +35,7 @@ export function squad(side: number) {
       bowl: ["BAT", "WK"].includes(role) ? 0 : skill(1),
       power: skill(3),
       left: i % 3 === 1,
+      bowlingArm: [9, 10, 16, 19].includes(i) ? -1 : 1,
       vSpin: i === 0 ? 61 : skill(4),
       vPace: i === 0 ? 92 : skill(5),
       death: skill(6),

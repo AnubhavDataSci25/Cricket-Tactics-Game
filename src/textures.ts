@@ -1,5 +1,6 @@
 import * as T from "three";
-import { paint, random, pi } from "./world";
+import { mesh, pi } from "./world";
+import { finish, surfaceMaps } from "./surfaceMaps";
 
 // Derive tangent normals with wrapped central differences. No runtime fetches.
 export function reliefMap(
@@ -32,62 +33,72 @@ export function reliefMap(
   return t;
 }
 export function willow() {
-  const rng = random(881);
-  const map = paint(256, 512, (c) => {
-    c.fillStyle = "#efc98f";
-    c.fillRect(0, 0, 256, 512);
-    for (let i = 0; i < 350; i++) {
-      const x = rng() * 256;
-      c.strokeStyle = i % 4 ? "#99602b26" : "#ffffd945";
-      c.lineWidth = 0.2 + rng() * 1.6;
-      c.beginPath();
-      c.moveTo(x, 0);
-      c.bezierCurveTo(x + 6, 150, x - 4, 350, x, 512);
-      c.stroke();
-    }
-  });
-  const normalMap = reliefMap(
-    128,
-    128,
-    (x, y) =>
-      0.07 * Math.sin(220 * x + 0.3 * Math.sin(6.28 * y)) + 0.035 * rng(),
-  );
-  return new T.MeshStandardMaterial({ map, normalMap, roughness: 0.62 });
+  return finish("willow", "#ffedd2");
 }
-export function leather() {
-  const rng = random(64);
-  const normalMap = reliefMap(512, 256, (u, v) => {
-    const d = Math.abs(v - 0.5),
-      seam = Math.max(0, 1 - d / 0.046);
-    const ridge = Math.cos(d * 2 * pi * 65) * 0.5 + 0.5;
-    return (
-      0.15 * rng() +
-      seam * (1.15 + ridge * (1 + Math.cos((u + 0.42 * d) * pi * 144)))
-    );
-  });
-  const map = paint(1024, 512, (c) => {
-    c.fillStyle = "#dadada";
-    c.fillRect(0, 0, 1024, 512);
-    for (let i = 0; i < 14000; i++) {
-      c.fillStyle = i % 2 ? "#ffffff33" : "#2015101c";
-      c.fillRect(rng() * 1024, rng() * 512, 2, 2);
-    }
-    for (let i = -3; i <= 3; i++) {
-      c.fillStyle = "#fff";
-      for (let x = 0; x < 1024; x += 12) c.fillRect(x, 254 + i * 6, 9, 3);
-    }
-  });
-  return new T.MeshPhysicalMaterial({
+
+// Six rows of cotton thread. Each stitch bows above the leather at its
+// midpoint and disappears into it at both ends. Batch the whole seam.
+export function raisedSeam() {
+  const points: number[] = [],
+    uv: number[] = [],
+    indices: number[] = [];
+  const count = 72,
+    sides = 5;
+  for (const sign of [-1, 1])
+    for (let row = 0; row < 3; row++)
+      for (let k = 0; k < count; k++) {
+        const start = points.length / 3;
+        for (let i = 0; i <= 4; i++) {
+          const t = i / 4;
+          const a = (2 * pi * (k + 0.16 * row + 0.82 * t)) / count;
+          const lat = sign * ((row + 0.5) * 0.031 + 0.006 + 0.008 * (t - 0.5));
+          const r = 0.988 + (0.024 - 0.003 * row) * Math.sin(pi * t);
+          for (let j = 0; j <= sides; j++) {
+            const v = (j * 2 * pi) / sides;
+            const y = Math.sin(lat) * r + 0.012 * Math.sin(v);
+            const rho = Math.cos(lat) * r + 0.012 * Math.cos(v);
+            points.push(rho * Math.cos(a), y, rho * Math.sin(a));
+            uv.push(t, j / sides);
+            if (i < 4 && j < sides) {
+              const b = start + i * (sides + 1) + j,
+                c = b + sides + 1;
+              indices.push(b, b + 1, c, b + 1, c + 1, c);
+            }
+          }
+        }
+      }
+  const g = new T.BufferGeometry();
+  g.setAttribute("position", new T.Float32BufferAttribute(points, 3));
+  g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+  g.setIndex(indices);
+  g.computeVertexNormals();
+  return g;
+}
+export function cricketBall(scene: T.Scene, radius = 1) {
+  const { map, normalMap, orm } = surfaceMaps("leather");
+  const skin = new T.MeshPhysicalMaterial({
     map,
     normalMap,
-    roughness: 0.25,
-    clearcoat: 1,
-    clearcoatRoughness: 0.22,
-    envMapIntensity: 1.3,
+    roughness: 1,
+    roughnessMap: orm,
+    aoMap: orm,
+    color: "#b60922",
+    clearcoat: 0.84,
+    clearcoatRoughness: 0.24,
+    envMapIntensity: 1.16,
   });
+  const ball = mesh(scene, new T.SphereGeometry(radius, 64, 40), skin);
+  const thread = finish("seam", "#fff1cc");
+  const stitches = mesh(ball, raisedSeam(), thread);
+  stitches.scale.setScalar(radius);
+  return { ball, thread, stitches };
 }
 export function sharpen(material: T.Material, anisotropy: number) {
-  for (const map of [...Object.values(material), material.userData.relief]) {
+  for (const map of [
+    ...Object.values(material),
+    material.userData.relief,
+    ...(material.userData.lightmaps ?? []),
+  ]) {
     if (map instanceof T.Texture && !map.isRenderTargetTexture)
       map.anisotropy = anisotropy;
   }

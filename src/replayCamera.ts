@@ -2,6 +2,7 @@ import type * as T from "three";
 import type { HighlightFrame } from "./highlights";
 import type { athlete } from "./player";
 import { vec } from "./world";
+import { planField } from "./fieldMotion";
 import { clamp } from "./live";
 
 type Player = ReturnType<typeof athlete>;
@@ -73,7 +74,7 @@ export function directHighlight(
   if (cut === "contact") {
     // Low tracking dolly. Lead the ball into the bat, then stay on the follow-through.
     const side = m.sign;
-    const dt = m.follow - 0.115;
+    const dt = m.follow - (m.contact?.impactAt ?? 0.115);
     const target = vec(-0.23 * side, 0.92, 9.58);
     const follow = clamp(-dt * 3.5);
     target.z += (ball.position.z - target.z) * follow * 0.75;
@@ -98,38 +99,33 @@ export function directHighlight(
         .addScaledVector(lateral, 5.6 - u * 1.9);
       camera.position.y += 1.2 - u * 0.61;
       camera.lookAt(aim);
-    } else if (ch.caught) {
-      const f = fielders[ch.lead];
-      // Turn into the incoming ball at the end of the chase.
-      f.group.rotation.y = Math.atan2(ch.point[0] * m.sign, -ch.point[1] - 10);
+    } else if (ch.caught || highlight.outcome === "FIELDING") {
+      const actor =
+        ch.relay && time > ch.relay.receive - 0.37 ? ch.relay.i : ch.lead;
+      const f = fielders[actor];
+      const plan = planField(ch, m.sign)[actor];
+      // Hold the camera on a single side of the play. The hands meet
+      // the simulated ball even when scrubbing through the catch.
       const focus = f.group.position.clone();
-      focus.y += 0.96;
-      const catchBlend = clamp(1 + (time - ch.pickup) / 0.22);
-      const palm = f.hand
-        .getWorldPosition(vec())
-        .addScaledVector(
-          vec(
-            -Math.sin(f.group.rotation.y),
-            0.4,
-            -Math.cos(f.group.rotation.y),
-          ),
-          0.075,
-        );
-      ball.position.lerp(palm, catchBlend);
-      const centre = focus.lerp(ball.position, 0.55);
-      const yaw = f.group.rotation.y + 0.92 - 0.38 * u;
+      const high = ch.catchHeight > 1.65;
+      focus.y = high ? 1.46 : plan.dive ? 0.78 : 1.02;
+      const yaw = plan.facing + 1.03 - 0.37 * u;
+      const range =
+        (high ? 6.05 : ch.dive ? 5.35 : 4.85) *
+        Math.max(1, 1.03 / camera.aspect);
       camera.position.set(
-        centre.x - 4.5 * Math.sin(yaw),
-        1.77,
-        centre.z - 4.5 * Math.cos(yaw),
+        focus.x - range * Math.sin(yaw),
+        1.48 + 0.38 * (1 - u),
+        focus.z - range * Math.cos(yaw),
       );
-      camera.lookAt(centre);
+      focus.x -= 0.5 * Math.sin(plan.facing);
+      focus.z -= 0.5 * Math.cos(plan.facing);
+      camera.lookAt(focus);
     } else {
       const end = ch.arm.end[1] < 0 ? 1 : -1;
       const age = Math.max(0, time - ch.deadline);
       wicket(age, end);
-      ball.position.z += end * 0.22 * clamp(1 + (time - ch.deadline) / 0.13);
-      ball.position.y += 0.21 * clamp(1 + (time - ch.deadline) / 0.13);
+      if (!ch.points) ball.position.z = end * 10.22;
       const centre = vec(0, 0.7, end * 10.22);
       centre.lerp(ball.position, 0.65 * clamp((ch.deadline - time) / 0.22));
       camera.position.set(

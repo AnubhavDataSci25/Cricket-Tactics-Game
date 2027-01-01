@@ -1,77 +1,102 @@
 import * as T from "three";
+import { pylons } from "./lightmaps";
 import { CSM } from "three/examples/jsm/csm/CSM.js";
-import { vec, mesh, pi, radial, paint } from "./world";
+import { vec, mesh, radial } from "./world";
+import { keyRay, depthSpan, shadowSizes } from "./shadows";
 
-// A single draw call anchors feet and the ball between shadow map updates.
-export function contacts(scene: T.Scene, players: T.Group[], ball: T.Mesh) {
-  const map = paint(96, 96, (c) => {
-    const g = c.createRadialGradient(48, 48, 0, 48, 48, 48);
-    g.addColorStop(0, "#160f08bd");
-    g.addColorStop(0.34, "#160f0868");
-    g.addColorStop(0.7, "#160f081a");
-    g.addColorStop(1, "#160f0800");
-    c.fillStyle = g;
-    c.fillRect(0, 0, 96, 96);
-  });
-  const instances = new T.InstancedMesh(
-    new T.PlaneGeometry(),
-    new T.MeshBasicMaterial({
-      map,
-      transparent: true,
-      depthWrite: false,
-      toneMapped: false,
-    }),
-    players.length + 1,
+// Soft PCF with one centre blocker estimate. Penumbra is computed in
+// shadow texels from receiver separation, light angle and cascade width.
+// Keep the replacement local to this ground's materials (DRS has its own sun).
+const softPCF = T.ShaderChunk.shadowmap_pars_fragment
+  .replace(
+    "shadowCoord.z += shadowBias;",
+    "if(shadowIntensity<=0.) return 1.; shadowCoord.z += shadowBias;",
+  )
+  .replace(
+    /#elif defined\( SHADOWMAP_TYPE_PCF_SOFT \)[\s\S]*?#elif defined\( SHADOWMAP_TYPE_VSM \)/,
+    `
+ #elif defined( SHADOWMAP_TYPE_PCF_SOFT )
+   vec2 size=shadowMapSize;
+   vec2 grid=shadowCoord.xy*size-.5;
+   vec2 nearest=floor(grid+.5);
+   vec2 shift=grid-nearest;
+   vec2 center=(nearest+.5)/size;
+   float blocker=unpackRGBAToDepth(texture2D(shadowMap,center));
+   float spread=clamp((shadowCoord.z-blocker)*shadowRadius,0.,1.);
+   float radius=1.17+spread*.41;
+   float sum=0.;
+   float visibility=0.;
+   for(int sy=-1;sy<=1;sy++)for(int sx=-1;sx<=1;sx++){
+     vec2 d=vec2(float(sx),float(sy));
+     vec2 r=abs(d-shift);
+     vec2 weights=1.-smoothstep(vec2(.07),vec2(radius),r);
+     float w=weights.x*weights.y;
+     visibility+=w*texture2DCompare(shadowMap,center+d/size,shadowCoord.z);
+     sum+=w;
+   }
+   shadow=visibility/max(.001,sum);
+ #elif defined( SHADOWMAP_TYPE_VSM )`,
   );
-  instances.instanceMatrix.setUsage(T.DynamicDrawUsage);
-  instances.frustumCulled = false;
-  scene.add(instances);
-  const obj = new T.Object3D();
-  obj.rotation.x = -pi / 2;
-  return () => {
-    instances.count = 0;
-    for (const group of players) {
-      if (!group.visible) continue;
-      const dive = Math.abs(Math.sin(group.rotation.x));
-      obj.position.set(group.position.x, 0.026, group.position.z);
-      obj.rotation.z = group.rotation.y;
-      obj.scale.set(1.58, 1.05 + 1.1 * dive, 1);
-      obj.updateMatrix();
-      instances.setMatrixAt(instances.count++, obj.matrix);
+
+export function tuneShadows(csm: CSM, night: boolean, projected: boolean) {
+  const ray = csm.lightDirection;
+  const x = vec(-ray.z, 0, ray.x).normalize(),
+    y = vec().crossVectors(x, ray);
+  for (let i = 0; i < csm.lights.length; i++) {
+    const sun = csm.lights[i],
+      s = sun.shadow;
+    s.intensity = projected ? 0 : night ? 0.71 : 0.88;
+    if (projected) {
+      // With no depth pass the CSM helper does not position the lights.
+      // Preserve the same sun angle and the night preset in this path.
+      sun.position.copy(ray).negate();
+      sun.target.position.setScalar(0);
+      continue;
     }
-    if (ball.visible) {
-      const r = ball.scale.x * (3.3 + Math.min(2, ball.position.y * 0.45));
-      obj.position.set(ball.position.x, 0.028, ball.position.z);
-      obj.scale.set(r, r, 1);
-      obj.updateMatrix();
-      instances.setMatrixAt(instances.count++, obj.matrix);
+    const texel = (2 * s.camera.right) / s.mapSize.x;
+    // Correct the helper's shared snap grid for lower-resolution cascades.
+    for (const axis of [x, y]) {
+      const d = axis.dot(sun.position);
+      const offset = Math.round(d / texel) * texel - d;
+      sun.position.addScaledVector(axis, offset);
+      sun.target.position.addScaledVector(axis, offset);
     }
-    instances.instanceMatrix.needsUpdate = true;
-  };
+    s.bias = -Math.min(0.022, 0.002 + texel * 0.19) / depthSpan;
+    s.normalBias = Math.min(0.037, 0.002 + texel * 0.4);
+    s.radius = ((night ? 0.017 : 0.009) * depthSpan) / texel;
+  }
 }
-export const pylons = [-0.42, 0.42, pi - 0.42, pi + 0.42];
+
 export function sunlight(
   scene: T.Scene,
   camera: T.PerspectiveCamera,
   materials: Set<T.Material>,
+  lowPower = false,
 ) {
   const csm = new CSM({
     camera,
     parent: scene,
-    cascades: 3,
-    maxFar: 158,
-    lightMargin: 95,
-    lightFar: 460,
-    shadowMapSize: 768,
-    mode: "practical",
-    lightDirection: vec(0.315, -0.218, 1).normalize(),
+    cascades: lowPower ? 1 : 3,
+    maxFar: 128,
+    lightMargin: 58,
+    lightFar: depthSpan,
+    shadowMapSize: shadowSizes[0],
+    mode: "custom",
+    customSplitsCallback: (count, _near, far, breaks) => {
+      if (count > 1) breaks.push(16 / far, 44 / far);
+      breaks.push(1);
+    },
+    lightDirection: keyRay(false),
     lightIntensity: 4.6,
     shadowBias: -0.00008,
   });
-  for (const sun of csm.lights) {
+  for (const [i, sun] of csm.lights.entries()) {
+    sun.castShadow = !lowPower;
+    sun.shadow.mapSize.setScalar(shadowSizes[i]);
     sun.color.set("#ffbb78");
     sun.shadow.normalBias = 0.014;
   }
+  if (lowPower) return csm;
   for (const m of materials) {
     if (!(
       m instanceof T.MeshStandardMaterial || m instanceof T.MeshLambertMaterial
@@ -83,6 +108,10 @@ export function sunlight(
     const cascades = m.onBeforeCompile;
     m.onBeforeCompile = function (shader, r) {
       cascades.call(this, shader, r);
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <shadowmap_pars_fragment>",
+        softPCF,
+      );
       custom.call(this, shader, r);
     };
     m.customProgramCacheKey = () => key;
@@ -120,6 +149,10 @@ function atmosphere(scene: T.Scene, night: { value: number }) {
  // The lower hemisphere contributes reflected green light from the oval.
  col=mix(mix(vec3(.089,.16,.041),vec3(.018,.05,.028),night),col,smoothstep(-.2,.0,d.y));
 #ifdef HDR_PROBE
+ // Account for the dark band of seating between the grass and sky.
+ float rim=.15+.021*cos(4.*atan(d.x,d.z));
+ float stands=smoothstep(-.05,.01,d.y)*(1.-smoothstep(rim-.01,rim+.01,d.y));
+ col=mix(col,mix(vec3(.24,.19,.16),vec3(.07,.086,.134),night),stands*.86);
  // Keep radiance above white until PMREM filters it for each roughness level.
  col+=vec3(39.,23.,8.)*smoothstep(.9988,.9999,sun)*(1.-night);
  vec3 lamp=normalize(vec3(.408,.264,.913));
@@ -170,11 +203,9 @@ export function lighting(scene: T.Scene, renderer: T.WebGLRenderer) {
       );
       fill.color.set(dark ? "#8da1fb" : "#d6eaff");
       fill.groundColor.set(dark ? "#869096" : "#bfd19f");
-      fill.intensity = dark ? 1.05 : 1.48;
+      fill.intensity = dark ? 0.94 : 1.29;
       lamps.forEach((l) => (l.intensity = dark ? 7200 : 0));
-      csm.lightDirection
-        .copy(dark ? vec(0.42, -0.54, -1) : vec(0.315, -0.218, 1))
-        .normalize();
+      csm.lightDirection.copy(keyRay(dark));
       csm.lights.forEach((l) => {
         l.intensity = dark ? 1.65 : 5.15;
         l.color.set(dark ? "#cbddff" : "#ffc388");

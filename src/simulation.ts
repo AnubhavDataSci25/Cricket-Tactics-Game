@@ -26,7 +26,8 @@ import { atDepth, deliver, strike, type Delivery } from "./physics";
 import { contact, selectStroke, type BatControl } from "./contact";
 import { edgeCheck, padReview, type Appeal } from "./review";
 import { stumping, outAtCrease, type CreaseCheck } from "./thirdUmpire";
-import { boundary, intercept, type Point } from "./field";
+import { shotBoundary, intercept, type Point } from "./field";
+import { deliveryZ } from "./crease";
 import { batPlan, type Match } from "./tactics";
 export function simulate(
   m: Match,
@@ -148,19 +149,24 @@ export function simulate(
       air = 0.08;
     }
   }
-  const path = strike(speed, air);
+  const path = strike(
+    speed,
+    air,
+    impact.ball.height,
+    [impact.ball.x, -deliveryZ(impact.ball.z)],
+    angle,
+    impact.collision?.spin,
+    d.flight?.air,
+  );
   const { carry, distance } = path;
-  const aerial =
-    (mode === 1 && !impact.miss) ||
-    (impact.edge && impact.label !== "Bottom edge");
-  let travel = boundary(angle),
+  // A low nick can still carry to the keeper before it bounces.
+  const aerial = !impact.miss && (air > 0.16 || impact.edge);
+  const rope = shotBoundary(path, angle);
+  let travel = rope,
     catchHeight = 0,
     catchTime: number | undefined;
   if (!speed) {
     travel = 0;
-  } else if (carry > boundary(angle)) {
-    ball.runs = 6;
-    inPlay = true;
   } else {
     inPlay = true;
     const hit = intercept(
@@ -168,20 +174,21 @@ export function simulate(
       angle,
       speed,
       carry,
-      Math.min(boundary(angle), distance),
+      Math.min(rope, distance),
       aerial,
       players,
       path,
+      rope,
     );
     stop = hit.index;
     dive = hit.dive;
     if (hit.caught && !s.free && !ball.extra) {
       ball.out = "Caught";
-      travel = Math.min(boundary(angle) - 0.6, hit.at);
+      travel = Math.min(rope - 0.6, hit.at);
       catchHeight = hit.catchHeight;
       catchTime = hit.catchTime;
-    } else if (stop < 0 && distance > boundary(angle)) {
-      ball.runs = 4;
+    } else if (stop < 0 && distance > rope) {
+      ball.runs = carry > rope ? 6 : 4;
     } else {
       travel = Math.min(distance, hit.at);
     }

@@ -1,8 +1,33 @@
+import {
+  airFor,
+  launch,
+  airborne,
+  rebound as pitchImpact,
+  plane,
+  trace,
+  interpolate,
+  radius,
+  rotateSpin,
+  type Air,
+  type Arc,
+  type Flight,
+} from "./aerodynamics";
 import type { Player } from "./engine";
+import {
+  actionFor,
+  releaseSocket,
+  spinNames,
+  type PaceAction,
+} from "./bowlingMotion";
+import { defaultLengthForVariation } from "./crease";
 
 export const surfaces = [
   {
     name: "Balanced",
+    hardness: 0.7,
+    moisture: 0.18,
+    grass: 0.38,
+    friction: 0.73,
     bounce: 0.57,
     pace: 0.81,
     seam: 1,
@@ -12,6 +37,10 @@ export const surfaces = [
   },
   {
     name: "Green",
+    hardness: 0.68,
+    moisture: 0.34,
+    grass: 0.86,
+    friction: 0.64,
     bounce: 0.6,
     pace: 0.84,
     seam: 1.9,
@@ -21,6 +50,10 @@ export const surfaces = [
   },
   {
     name: "Dry",
+    hardness: 0.54,
+    moisture: 0.07,
+    grass: 0.14,
+    friction: 0.91,
     bounce: 0.48,
     pace: 0.72,
     seam: 0.68,
@@ -30,6 +63,10 @@ export const surfaces = [
   },
   {
     name: "Hard",
+    hardness: 0.93,
+    moisture: 0.12,
+    grass: 0.21,
+    friction: 0.54,
     bounce: 0.68,
     pace: 0.9,
     seam: 0.74,
@@ -40,7 +77,7 @@ export const surfaces = [
 ];
 export const variations = (p: Player) =>
   p.spin
-    ? ["Off spin", "Slider", "Googly", "Leg break", "Top spin", "Arm ball"]
+    ? spinNames
     : [
         "Seam",
         "Yorker",
@@ -106,68 +143,89 @@ export function deliver(
   end = Math.floor(age / 6) % 2,
   customLength?: number,
   round = false,
+  style?: PaceAction,
+  density = 1.2,
 ) {
+  const action = actionFor(bowler, variation, style);
   const spin = bowler.spin,
     side = left ? -1 : 1;
   const pace = spin
-    ? [86, 95, 83, 84, 89, 94]
+    ? [86, 95, 83, 84, 89, 94, 97, 88]
     : [137, 140, 142, 112, 134, 134, 123, 125];
-  const lengths = spin
-    ? [4.4, 3.8, 4.2, 4.6, 5.3, 4]
-    : [5.5, 1, 8.6, 5.4, 4.7, 4.9, 5.6, 5.8];
-  const speed = (pace[variation] + (bowler.bowl - 80) * 0.29 + noise * 2) / 3.6;
-  const targetLength = customLength ?? lengths[variation];
+  const speed =
+    (pace[variation] +
+      (bowler.bowl - 80) * 0.29 +
+      noise * 2 -
+      (action.style === "Medium pace" ? 14 : 0)) /
+    3.6;
+  const targetLength =
+    customLength ?? defaultLengthForVariation(spin, variation);
   const length = clamp(targetLength + noise * (1 - accuracy) * 3.4, 0.55, 9.3);
   const span = 17.8,
     land = span - length;
-  const h = spin ? 2.03 : 2.19;
-  // Solve a vertical launch velocity for the intended length, with horizontal drag.
-  const drag = 0.16;
-  const bounceAt = -Math.log(1 - (drag * land) / speed) / drag;
-  const vz = ((g * bounceAt * bounceAt) / 2 - h) / bounceAt;
-
-  const turn = spin
-    ? [-1, -0.12, -1.12, 1, 0, 0.06][variation]
-    : [0, 0, 0, 0, 0, 0, -0.65, 0.65][variation];
-  const swing = spin
-    ? -0.045 * turn * side
-    : [0.055, -0.08, 0.03, 0, -0.31, 0.31, -0.04, 0.04][variation] *
-      (0.35 + 0.65 * Math.exp(-age / 15)) *
-      (bowler.swing / 80);
-  // Right-arm release in batter-relative coordinates. Aim through a picked
-  // bounce point, letting the change of angle carry on after pitching.
-  const releaseX = (round ? -1.11 : 0.49) * side;
+  // Flight samples measure clearance above turf. The rendering origin
+  // includes the ball's radius and pitch offset.
+  const h = releaseSocket(action).y - 0.043;
+  const releaseX = (round ? -1.11 : 0.49) * side * action.arm;
   const error = noise * (1 - accuracy) * 0.46;
-  const lateral =
+  const target = line / 24 + error;
+  const aimX =
     customLength !== undefined
-      ? ((line / 24 + error - swing) * span - releaseX * length) / land
-      : line / 24 + error + ((0.49 * side - releaseX) * length) / land;
-  const landingX =
-    releaseX * (1 - land / span) + (lateral * land) / span + swing;
-  const cell = patch(end, length, landingX * side),
+      ? target
+      : (0.49 * side * length + target * land) / span;
+  const { air, omega, reverse } = airFor(
+    action,
+    age,
+    bowler.swing / 80,
+    side,
+    speed,
+    density,
+  );
+  const {
+    arc: pre,
+    last,
+    swing,
+  } = launch(
+    air,
+    omega,
+    speed,
+    h,
+    releaseX,
+    land,
+    aimX,
+    customLength !== undefined,
+  );
+  const cell = patch(end, length, last.x * side),
     rough = wear[cell] ?? 0;
   const pitch = wornSurface(surface, rough);
-  const outgoing =
-    speed * Math.exp(-drag * bounceAt) * pitch.pace * (spin ? 0.96 : 1);
-  const after = -Math.log(1 - (drag * length) / outgoing) / drag;
-  const seconds = bounceAt + after;
-  const rebound =
-    (g * bounceAt - vz) *
-    pitch.bounce *
-    (spin && variation === 4 ? 1.24 : 1) *
-    (1 + rough * noise * 0.33);
-  const breakAngle =
-    turn *
-      side *
-      0.052 *
-      pitch.grip *
-      (bowler.turn / 80) *
-      (1 + 0.24 * Math.min(age / 48, 1)) +
-    (spin
-      ? 0
-      : (variation === 0 ? 0.026 : 0.009) * pitch.seam * (noise >= 0 ? 1 : -1));
+  const post = pitchImpact(
+    last,
+    omega,
+    pitch,
+    rough,
+    noise,
+    action,
+    bowler.turn / 80,
+    air,
+    pre.duration,
+    side,
+  );
+  const { cor, incidence, skid, breakAngle } = post;
+  const flight: Flight = { air, pre, post, age, reverse, cor, incidence, skid };
+  // Continue past the stumps for close calls, wides and keeper takes.
+  trace({ ...air, sideForce: 0 }, post, "depth", span + 4);
+  const seconds = plane(flight, span);
+  const bounceAt = pre.duration,
+    vz = pre.start.v,
+    outgoing = post.start.w,
+    rebound = post.start.v;
+  const lateral = releaseX + (pre.start.u * span) / speed;
+  // Keep the old scalar fields readable in reports and legacy saves.
+  const drag = air.cd;
   return {
+    flight,
     cell,
+    action,
     rough,
     variation,
     name: variations(bowler)[variation],
@@ -197,6 +255,11 @@ export type Delivery = ReturnType<typeof deliver>;
 export function sample(d: Delivery, time: number) {
   const t = clamp(time, 0, d.seconds + 0.15),
     post = Math.max(0, t - d.bounceAt);
+  if (d.flight) {
+    const p = airborne(d.flight, t);
+    return { x: p.x, z: p.z, height: Math.max(0, p.y) };
+  }
+  // Earlier match saves recorded the analytic exponential model.
   const pre = Math.min(t, d.bounceAt);
   const z =
     (d.speed * (1 - Math.exp(-d.drag * pre))) / d.drag +
@@ -216,6 +279,10 @@ export function sample(d: Delivery, time: number) {
   return { x, z, height: Math.max(0, height) };
 }
 export function atDepth(d: Delivery, depth: number) {
+  if (d.flight) {
+    const time = plane(d.flight, d.span - depth);
+    return { ...sample(d, time), time };
+  }
   const travel = Math.max(0.01, d.length - depth);
   const time =
     d.bounceAt - Math.log(1 - (d.drag * travel) / d.outgoing) / d.drag;
@@ -254,43 +321,145 @@ export function stroke(
   return "Straight drive";
 }
 // Speed loss at first contact and rolling deceleration on the outfield.
-export function strike(speed: number, angle: number) {
+export function strike(
+  speed: number,
+  angle: number,
+  height = 0,
+  origin: [number, number] = [0, -10],
+  heading = 0,
+  spin: readonly number[] = [0, 0, 0],
+  atmosphere?: Air,
+) {
   const horizontal = speed * Math.cos(angle),
     vertical = speed * Math.sin(angle);
-  const airborne = (2 * vertical) / g;
-  const carry = horizontal * airborne;
-  const rollSpeed = horizontal * (0.84 - 0.25 * Math.sin(angle));
-  const friction = 4.3;
+  // After a strike the seam tumbles. Keep the leather's drag and use
+  // the actual spin imparted by the blade for lift and sideways drift.
+  const air: Air = {
+    density: 1.2,
+    roughness: 0,
+    damping: 0.104,
+    cd: 0.413,
+    seam: 0,
+    ...atmosphere,
+    sideForce: 0,
+  };
+  const arc: Arc = {
+    start: {
+      x: 0,
+      y: height,
+      z: 0,
+      u: horizontal * Math.sin(heading),
+      v: vertical,
+      w: -horizontal * Math.cos(heading),
+    },
+    omega: [spin[0], spin[1], spin[2]],
+    duration: 0,
+  };
+  const { last, duration: airborne } = trace(air, arc, "ground");
+  const carry = Math.hypot(last.x, last.z);
+  const terminal = Math.hypot(last.u, last.w);
+  const rollSpeed = terminal * (0.84 - 0.25 * Math.sin(angle));
+  const tangent = terminal ? Math.atan2(last.u, -last.w) : heading;
+  const dot = last.x * Math.sin(tangent) - last.z * Math.cos(tangent);
+  const friction = 3.7;
+  const roll = rollSpeed ** 2 / (2 * friction);
   return {
+    height,
+    origin,
     horizontal,
     vertical,
     airborne,
     carry,
     rollSpeed,
     friction,
-    distance: carry + rollSpeed ** 2 / (2 * friction),
+    arc,
+    air,
+    tangent,
+    dot,
+    distance: Math.sqrt(carry ** 2 + roll * (2 * dot + roll)),
   };
 }
 export type Path = ReturnType<typeof strike>;
+// The grass slows the roll along the landing tangent. Each radius of
+// displacement is one radian of rotation, even when seeking a replay.
+const rollAxis: [number, number, number] = [0, 0, 0];
+export function shotRotation(
+  path: Path,
+  t: number,
+  side: number,
+  orientation: import("three").Quaternion,
+) {
+  rotateSpin(
+    orientation,
+    path.arc.omega,
+    Math.min(t, path.airborne),
+    path.air.damping,
+    side,
+  );
+  if (t > path.airborne) {
+    const dt = Math.min(t - path.airborne, path.rollSpeed / path.friction);
+    const distance = dt * (path.rollSpeed - 0.5 * path.friction * dt);
+    rollAxis[0] = -Math.cos(path.tangent);
+    rollAxis[2] = -Math.sin(path.tangent);
+    rotateSpin(orientation, rollAxis, distance / radius, 0, side);
+  }
+  return orientation;
+}
 export function timeTo(path: Path, metres: number) {
-  if (metres <= path.carry) return metres / Math.max(0.001, path.horizontal);
+  if (metres <= path.carry) {
+    if (!path.arc) return metres / Math.max(0.001, path.horizontal);
+    const track = trace(path.air, path.arc);
+    let t = (metres / Math.max(0.001, path.carry)) * path.airborne;
+    for (let i = 0; i < 6; i++) {
+      const p = interpolate(track, t);
+      const d = Math.hypot(p.x, p.z);
+      if (Math.abs(d - metres) < 1e-8) break;
+      const rate = (p.x * p.u + p.z * p.w) / Math.max(0.00001, d);
+      t = clamp(t + (metres - d) / Math.max(0.001, rate), 0, path.airborne);
+    }
+    return t;
+  }
+  const roll = path.arc
+    ? Math.sqrt(path.dot ** 2 + metres ** 2 - path.carry ** 2) - path.dot
+    : metres - path.carry;
   return (
     path.airborne +
     (path.rollSpeed -
-      Math.sqrt(
-        Math.max(
-          0,
-          path.rollSpeed ** 2 - 2 * path.friction * (metres - path.carry),
-        ),
-      )) /
+      Math.sqrt(Math.max(0, path.rollSpeed ** 2 - 2 * path.friction * roll))) /
       path.friction
   );
 }
+// Coordinates in the fielder's plane, measured from the ground centre.
+export function shotSample(path: Path, t: number) {
+  const track = trace(path.air, path.arc);
+  const p = interpolate(track, t);
+  const dt = clamp(t - path.airborne, 0, path.rollSpeed / path.friction);
+  const roll = dt * (path.rollSpeed - 0.5 * path.friction * dt);
+  const x = p.x + Math.sin(path.tangent) * roll,
+    y = -p.z + Math.cos(path.tangent) * roll;
+  const position: [number, number] = [path.origin[0] + x, path.origin[1] + y];
+  return {
+    position,
+    distance: Math.hypot(x, y),
+    height: t >= path.airborne ? 0 : Math.max(0, p.y),
+  };
+}
+export function shotPosition(path: Path, t: number) {
+  return shotSample(path, t).position;
+}
 export function travelAt(path: Path, t: number) {
+  if (path.arc) {
+    const { distance, height } = shotSample(path, t);
+    return { distance, height };
+  }
+  // Old saves stored a gravity-only parabola.
   if (t <= path.airborne)
     return {
       distance: path.horizontal * t,
-      height: t * (path.vertical - (g * t) / 2),
+      height: Math.max(
+        0,
+        (path.height ?? 0) + t * (path.vertical - (g * t) / 2),
+      ),
     };
   const roll = Math.min(t - path.airborne, path.rollSpeed / path.friction);
   return {

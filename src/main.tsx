@@ -1,3 +1,4 @@
+import {paceActions,actionFor,actionLabel,recoveryPoint,type PaceAction} from "./bowlingMotion";
 import { available, workload, rested, type Load } from "./fitness";
 import {
   aimedShot,
@@ -8,6 +9,7 @@ import {
 } from "./contact";
 import { BatControls } from "./BatControls";
 import { captureHighlight, Highlights, type Cut } from "./highlights";
+import { planField } from "./fieldMotion";
 import {
   deliver,
   sample,
@@ -235,6 +237,9 @@ function App() {
     [xi, setXi] = useState(ids),
     [batFirst, setFirst] = useState(first);
   const [pending, setPending] = useState<Pending | null>(null);
+  const [style,setStyle]=useState<PaceAction>();
+  const [freezeRelease,setFreezeRelease]=useState(false);
+  const [inspectSeam, setInspectSeam] = useState(false);
   const [round, setRound] = useState(false);
   const [phase, setPhase] = useState("ready"),
     [mode, setMode] = useState(0),
@@ -252,10 +257,10 @@ function App() {
   const [status, setStatus] = useState("");
   const statsRef = useRef<StatsHandle>(null);
   const earlyRun = useRef(false),
-    clock = useRef({ start: 0, target: 1 }),
+    clock = useRef({ start: 0, target: 1, pausedAt: null as number | null }),
     matchEndBannerShown = useRef(false);
   function callRun(go: boolean) {
-    if (!bat) return;
+    if (!bat || motion.paused || adPlaying) return;
     const live = motion.live;
     if (live) {
       if (live.ch.boundary || live.time >= live.ch.deadline) return;
@@ -274,6 +279,7 @@ function App() {
   const target = past ? past.runs + 1 : 0,
     done = finished(s, f, target),
     busy = phase !== "ready";
+  const meterActive = busy && !pending && phase !== "fielding";
   const winner =
     done && past ? matchWinner(past.runs, s.runs, s.w, bat) : undefined;
   const [victory, showVictory] = useState<Victory>();
@@ -337,6 +343,11 @@ function App() {
       ? field
       : preset(field ? names.indexOf(field.name) : 1, pp);
   const sign = hand(match.bat.left);
+  // On preset fields the keeper stands up to spin. Custom keeper positions
+  // remain exactly where the user placed them.
+  const fieldPoints = bowler.spin && names.includes(active.name)
+    ? active.points.map((p, i) => i === 9 ? [0, -11.48] as [number,number] : p)
+    : active.points;
   const [broadcast] = useState(() => new Broadcast());
   const [cut, setCut] = useState<Cut>();
   const [highlights] = useState(() => new Highlights(broadcast, setCut));
@@ -363,6 +374,7 @@ function App() {
     });
     mountEventBanners(sceneRef.current);
     return () => {
+      clock.current = { start: 0, target: 1, pausedAt: null };
       destroyEventBanners();
       game.destroy(true);
     };
@@ -400,9 +412,27 @@ function App() {
       broadcast.stopCheer();
     };
   }, [victory, broadcast]);
+  // The run-up needs only the intended delivery. Prepare it while the
+  // bowler aims. Timing and random errors are resolved once at release.
+  const intendedBall = React.useMemo(
+    () => started && !bat && !done && !busy
+      ? deliver(
+          bowler, variation, line, surface, s.balls, 1, match.bat.left, 0,
+          wear, end, targetLength ?? defaultLengthForVariation(bowler.spin, variation),
+          round, style,
+        )
+      : null,
+    [started, bat, done, busy, bowler.name, bowler.spin, bowler.bowl,
+      bowler.swing, bowler.turn, bowler.role, bowler.bowlingArm, variation,
+      line, surface, s.balls, match.bat.left, wear, end, targetLength, round, style],
+  );
   useEffect(() => {
     motion.bat = bat;
     motion.round = !bat && round;
+    motion.action=actionFor(bowler,bat?0:variation,bat?undefined:style);
+    motion.freezeRelease=closeUp && !bat && freezeRelease;
+    motion.inspectSeam = motion.freezeRelease && inspectSeam;
+    motion.preview = closeUp ? intendedBall : null;
     motion.strikerName = bats[s.striker].name;
     motion.partnerName = bats[s.other].name;
     motion.view = view;
@@ -417,7 +447,7 @@ function App() {
     motion.defenders = [...players, bowler].map((p) => p.name);
     motion.surface = surface;
     motion.patches = wear.slice(end * 9, end * 9 + 9);
-    motion.points = active.points;
+    motion.points = fieldPoints;
     motion.sign = sign;
     motion.targetLine = line;
     motion.targetLength =
@@ -428,9 +458,13 @@ function App() {
       setTargetLength(pickedLength);
     };
   }, [
+    intendedBall,
     bat,
     busy,
     round,
+    style,
+    freezeRelease,
+    inspectSeam,
     done,
     line,
     targetLength,
@@ -508,6 +542,7 @@ function App() {
     setVar(0);
     setMode(0);
     setRound(false);
+    setStyle(undefined);
 
     setLine(0);
     setTargetLength(null);
@@ -553,7 +588,7 @@ function App() {
       if (motion.hit < 0 && ms < goal + (bat ? 115 : 189)) {
         motion.hit = ms / goal;
         if (meter.current)
-          meter.current.style.left = meterPosition(motion.hit, shotLevel) + "%";
+          meter.current.style.transform = `translateX(${meterPosition(motion.hit, shotLevel)}%)`;
         if (bat) motion.swingAt = (ms - goal) / 1000;
         setPhase("played");
       }
@@ -585,15 +620,18 @@ function App() {
           ? undefined
           : (targetLength ?? defaultLengthForVariation(bowler.spin, variation)),
         !bat && round,
+        bat?undefined:style,
       );
-    let flight = createBall(
+    let flight = intendedBall ?? createBall(
       bat ? Math.min(1, 0.49 + 0.1 * level + Math.random() * 0.37) : 0.7,
     );
     let released = bat;
-    clock.current = {
+    const deliveryClock = {
       start,
+      pausedAt: null as number | null,
       target: bat ? runup + flightMsFor(flight.seconds) : bowlTarget,
     };
+    clock.current = deliveryClock;
     motion.delivery = flight;
     motion.shot = selectStroke(
       flight,
@@ -606,6 +644,8 @@ function App() {
     motion.effort = bat && mode < 2 ? power : stockPower;
     motion.battingMode = bat ? mode : 0;
     motion.pad = false;
+    motion.stumping = 0;
+    motion.appeal = false;
     motion.swingAt = -1;
     motion.follow = -2;
     motion.inPlay = false;
@@ -622,6 +662,7 @@ function App() {
       broken = false;
     let prepared: ReturnType<typeof simulate> | undefined,
       outcome: ReturnType<typeof simulate> | undefined,
+      chasePlan: ReturnType<typeof chase> | undefined,
       timing = 0,
       liveStart = 0,
       margin = 0,
@@ -637,7 +678,15 @@ function App() {
       shownDistance = distance;
       statsRef.current?.show({ speed: releaseKph(flight.speed), distance });
     }
-    function frame(now: number) {
+    function frame(timestamp: number) {
+      // Abandon old callbacks on exit. Keep chase, meter and delivery on the
+      // same timeline even when the user pauses several times in one ball.
+      if (deliveryClock !== clock.current) return;
+      if (motion.paused) {
+        requestAnimationFrame(frame);
+        return;
+      }
+      const now = timestamp - (deliveryClock.start - start);
       const elapsedMs = Math.max(0, now - start);
       if (!released && elapsedMs >= runup) {
         const precision = timingQuality(motion.hit);
@@ -667,7 +716,7 @@ function App() {
       if (!bat) motion.swingAt = 0;
 
       if (meter.current && motion.hit < 0)
-        meter.current.style.left = meterPosition(t, shotLevel) + "%";
+        meter.current.style.transform = `translateX(${meterPosition(t, shotLevel)}%)`;
       // Once the swing is committed the pose can meet the predicted contact
       // point. Keep the ball, effects and score untouched until impact.
       if (
@@ -684,7 +733,7 @@ function App() {
           mode,
           motion.x * sign,
           motion.y,
-          active.points,
+          fieldPoints,
           choice.variation,
           choice.line,
           Math.random,
@@ -700,11 +749,14 @@ function App() {
         motion.shot = motion.contact.shot;
         motion.battingMode = prepared.read.mode;
       }
-      if (motion.follow >= 0.115 && !outcome && prepared) {
+      const sinceImpact = motion.follow - (prepared?.read.contact.impactAt ?? 0.115);
+      if (sinceImpact >= 0 && !outcome && prepared) {
         outcome = prepared;
         broadcast.strike(outcome.read.contact);
         motion.inPlay = outcome.inPlay;
         motion.pad = outcome.pad;
+        motion.stumping = outcome.crease?.kind === "Stumping" ? outcome.crease.recovery : 0;
+        motion.appeal = !!outcome.ball.out || !!outcome.appeal;
         motion.path = outcome.path;
         motion.bowled = outcome.ball.out === "Bowled";
         Object.assign(motion, {
@@ -735,30 +787,36 @@ function App() {
         !motion.live &&
         !landed &&
         outcome.path.carry < outcome.read.travel &&
-        motion.follow - 0.115 >= outcome.path.airborne
+        sinceImpact >= outcome.path.airborne
       ) {
         landed = true;
         broadcast.impact("grass", 0.2, 1.04);
       }
-      if (!motion.live) trackDistance(Math.min(0.255, motion.follow - 0.115));
-      if (outcome?.inPlay && !motion.live && motion.follow >= 0.37) {
-        const ch = chase(
+      if (!motion.live) trackDistance(Math.min(0.255, sinceImpact));
+      // Plan the pursuit during the follow-through, before the camera and
+      // the running controls switch to the outfield.
+      if (outcome?.inPlay && !chasePlan && sinceImpact >= 0.09) {
+        chasePlan = chase(
           outcome,
-          [...active.points, [1, 12]],
+          [...fieldPoints, recoveryPoint(flight.action, flight.releaseX, sign)],
           [...players, bowler],
         );
+        planField(chasePlan, sign);
+      }
+      if (outcome?.inPlay && chasePlan && !motion.live && sinceImpact >= 0.255) {
+        const ch = chasePlan;
         const runs = new Runs(
           runningTime(match.bat, bats[s.other]),
           target ? target - s.runs : Infinity,
         );
-        liveStart = now - 200;
+        liveStart = now - sinceImpact * 800;
         margin =
           (Math.random() - 0.5) * [1.8, 1.1, 0.55][level] +
           (target && target - s.runs >= (6 * f - s.balls) * 2 ? -0.45 : 0.12);
         motion.live = {
           ch,
           runs,
-          time: 0,
+          time: Math.min(ch.deadline, sinceImpact),
           angle: outcome.read.angle,
           loft: outcome.loft,
         };
@@ -771,6 +829,7 @@ function App() {
         const { ch, runs } = live;
         const elapsed = Math.max(0, (now - liveStart) * 0.00125);
         const time = (live.time = Math.min(elapsed, ch.deadline));
+        live.settle = Math.min(0.28, Math.max(0, elapsed - ch.deadline));
         trackDistance(time);
         if (
           !landed &&
@@ -824,7 +883,9 @@ function App() {
         outcome.read.runs = outcome.ball.extra ? 0 : outcome.ball.runs;
         outcome.read.wicket = !!outcome.ball.out;
         if (!ch.boundary) outcome.read.stop = ch.lead;
-      } else if (motion.follow < 0.55 || !outcome) {
+      } else if (motion.follow < (motion.contact?.miss && !motion.pad && !motion.bowled
+        ? Math.max(.76, (-fieldPoints[9][1]-9)/Math.max(12,flight.outgoing)+.4)
+        : .55) || !outcome) {
         requestAnimationFrame(frame);
         return;
       }
@@ -926,7 +987,7 @@ function App() {
         }
       }
       const next = score({ ...s, bowler: id }, ball);
-      const highlight = captureHighlight(motion, ball, next.w > s.w);
+      const highlight = captureHighlight(motion, ball, next.w > s.w,true);
       broadcast.announce(
         callFor(ball, s, next, !!live?.ch.boundary),
         !!past && finished(next, f, target),
@@ -1032,7 +1093,8 @@ function App() {
       motion.t = -1;
       motion.dx = motion.dy = 0;
       motion.hit = -1;
-      if (highlight) highlights.play(highlight, true);
+      if (highlight?.outcome==="FIELDING") highlights.last=highlight;
+      else if (highlight) highlights.play(highlight, true);
       setPhase("ready");
     }
     requestAnimationFrame(frame);
@@ -1071,17 +1133,34 @@ function App() {
     }
   }
   function resumeMatch() {
+    const pausedAt = clock.current.pausedAt;
+    if (pausedAt === null || adPlaying) return;
+    const duration = performance.now() - pausedAt;
+    clock.current.start += duration;
+    clock.current.pausedAt = null;
+    highlights.defer(duration);
+    motion.paused = false;
     setPaused(false);
     setRewardMsg("");
     if (started && !done && !modal) gameplayStart();
   }
   function pauseMatch() {
-    if (!started || modal || pending) return;
+    if (!started || modal || pending || motion.paused || adPlaying) return;
+    clock.current.pausedAt = performance.now();
+    motion.paused = true;
     setPaused(true);
     setRewardMsg("");
     gameplayStop();
   }
   function setup() {
+    clock.current = { start: 0, target: 1, pausedAt: null };
+    motion.paused = false;
+    motion.t = motion.hit = -1;
+    motion.live = motion.contact = motion.delivery = null;
+    motion.dx = motion.dy = 0;
+    earlyRun.current = false;
+    setPhase("ready");
+    setStatus("");
     showVictory(undefined);
     gameplayStop();
     setPaused(false);
@@ -1150,10 +1229,11 @@ function App() {
       }
       if (e.key === "Escape") {
         e.preventDefault();
+        if (e.repeat) return;
         if (modal) open("");
         else if (victory) showVictory(undefined);
-        else if (cut) skipHighlight();
         else if (paused) resumeMatch();
+        else if (cut) skipHighlight();
         else if (started && !done) pauseMatch();
         else expand(false);
         return;
@@ -1222,7 +1302,7 @@ function App() {
   const warning = validateXI(userTeam, xi, format);
   const batControls = bat && !done && mode < 2 && (
     <BatControls
-      points={active.points}
+      points={fieldPoints}
       direction={direction}
       shot={selected}
       power={power}
@@ -1285,7 +1365,7 @@ function App() {
   }
   return (
     <div className={full ? "expanded" : ""}>
-      <header>
+      <header inert={paused}>
         <nav>
           <div className="brand">
             <svg width="50" height="39" viewBox="0 0 50 39">
@@ -1332,7 +1412,7 @@ function App() {
           </button>
         </nav>
       </header>
-      <main>
+      <main inert={paused}>
         <div className="status">
           <span className="live">● {done ? "END" : "LIVE"}</span>
           {f} OVER MATCH <em /> {past ? "2ND" : "1ST"} INNINGS{" "}
@@ -1383,6 +1463,13 @@ function App() {
                     </button>
                   ))}
                 </div>
+                {!bowler.spin && (
+                  <select aria-label="Bowling action" value={style??""}
+                    onChange={e=>{setStyle((e.target.value||undefined) as PaceAction|undefined);e.target.blur();}}>
+                    <option value="">Auto · {actionFor(bowler,variation).style}</option>
+                    {paceActions.map(a=><option value={a} key={a}>{a}</option>)}
+                  </select>
+                )}
                 <PitchLocator
                   readOnly={busy}
                   line={line}
@@ -1536,6 +1623,7 @@ function App() {
                       bats={bats}
                       bowler={bowler}
                       bowlerId={id}
+                      action={bat?undefined:style}
                       batting={bat ? userTeam : aiTeam}
                       bowling={bat ? aiTeam : userTeam}
                       done={done}
@@ -1546,9 +1634,13 @@ function App() {
                       className="view3d portrait"
                       title="Player close-up"
                       aria-pressed={closeUp}
-                      onClick={() => setCloseUp(!closeUp)}
+                      onClick={() => {
+                        setFreezeRelease(false);
+                        setInspectSeam(false);
+                        setCloseUp(!closeUp);
+                      }}
                     >
-                      {closeUp ? "Back to pitch" : "Player close-up"}
+                      {closeUp ? "Back to pitch" : bat ? "Player close-up" : "Action preview"}
                     </button>
                   )}
                   {!busy && !cut && (
@@ -1564,7 +1656,24 @@ function App() {
                       {["Batter", "Broadcast", "Side"][view]}
                     </button>
                   )}
-                  {!done && !busy && !cut && (
+                  {!busy && !cut && !bat && closeUp && (
+                    <button className="mapbutton" aria-pressed={freezeRelease}
+                      onClick={() => {
+                        setInspectSeam(false);
+                        setFreezeRelease(!freezeRelease);
+                      }}>
+                      <Target />
+                      {freezeRelease ? "Play action" : "Freeze release"}
+                    </button>
+                  )}
+                  {!busy && !cut && !bat && closeUp && freezeRelease && (
+                    <button className="mapbutton seam-camera" aria-pressed={inspectSeam}
+                      onClick={() => setInspectSeam(!inspectSeam)}>
+                      <Camera />
+                      {inspectSeam ? "Show bowler" : "Inspect seam"}
+                    </button>
+                  )}
+                  {!done && !busy && !cut && (bat || !closeUp) && (
                     <button
                       className="mapbutton"
                       onClick={() => open(bat ? "Opponent field" : "Set field")}
@@ -1600,7 +1709,9 @@ function App() {
                           {cut === "contact"
                             ? "Slow motion"
                             : cut === "finish"
-                              ? highlights.last.dismissal || "At the rope"
+                              ? highlights.last.outcome==="FIELDING" ?
+                                (highlights.last.shot.live?.ch.dive?"Dive & return":highlights.last.shot.live?.ch.relay?"Relay throw":"Pickup & throw")
+                                : highlights.last.dismissal || "At the rope"
                               : highlights.last.dismissal ||
                                 highlights.last.shot.shot}
                         </em>
@@ -1642,27 +1753,28 @@ function App() {
                 projected: !!history.at(-1)?.carry,
               }}
             />
-            {busy && !pending && phase !== "fielding" ? (
-              <div className="timing">
-                <div>
-                  {phase === "played" || phase === "contact"
-                    ? motion.follow >= 0
-                      ? motion.shot
-                      : "Locked in"
-                    : bat
-                      ? "Time your shot"
-                      : "Time your release"}
-                </div>
-                <div className="track">
-                  <div ref={meter} />
-                </div>
-                <div className="flex justify-between">
-                  <small>Early</small>
-                  <small>Perfect</small>
-                  <small>Late</small>
-                </div>
+            <div
+              className={meterActive ? "timing" : "timing standby"}
+              aria-hidden={!meterActive}
+            >
+              <div>
+                {phase === "played" || phase === "contact"
+                  ? motion.follow >= 0
+                    ? motion.shot
+                    : "Locked in"
+                  : bat
+                    ? "Time your shot"
+                    : "Time your release"}
               </div>
-            ) : null}
+              <div className={meterActive ? "meter-rail track" : "meter-rail"}>
+                <div ref={meter} />
+              </div>
+              <div className="flex justify-between">
+                <small>Early</small>
+                <small>Perfect</small>
+                <small>Late</small>
+              </div>
+            </div>
             {bat && !pending && !done && phase !== "fielding" && (
               <div className="setupBat">
                 <label>
@@ -1922,6 +2034,7 @@ function App() {
                     onChange={(e) => {
                       save({ s: { ...s, bowler: +e.target.value } });
                       setVar(0);
+                      setStyle(undefined);
                       e.target.blur();
                     }}
                   >
@@ -1941,7 +2054,7 @@ function App() {
                 </b>
                 <small>{overs(stats.balls)}</small>
               </div>
-              <small>{bowler.spin ? "Right-arm spin" : "Right-arm fast"}</small>
+              <small>{actionLabel(bowler,bat?undefined:style)}</small>
             </section>
             <section>
               <h4>{s.reset ? "Last" : "This"} over</h4>
@@ -2004,6 +2117,7 @@ function App() {
       </main>
       {pending && (
         <ReviewDialog
+          night={night}
           pending={pending}
           reviews={reviews}
           challenge={challenge}
@@ -2052,6 +2166,7 @@ function App() {
               lastBall &&
               history.at(-1)?.contact ? (
               <Evidence
+                night={night}
                 contact={history.at(-1)!.contact!}
                 delivery={lastBall}
                 decision={lastReview}
@@ -2102,7 +2217,9 @@ function App() {
               <div className="help">
                 <h3>Batting</h3>Choose Ground (G) for control, Loft (L) for
                 distance or Defend (D) to protect your wicket. Use the arrows to
-                adjust your stance before the ball.
+                adjust your stance before the ball. Ground shots include
+                Back-foot punch and Paddle sweep. Skip the second press to leave
+                the ball or duck under a bouncer. Your wicket is still at risk.
                 <h3>Aim and power</h3>Drag the joystick before the delivery. Up
                 is straight, right is off side, left is leg side and down is
                 behind the keeper. Orange dots show fielders. Tap the centre for
@@ -2340,7 +2457,7 @@ function App() {
             >
               Resume Match <kbd>Space</kbd>
             </button>
-            {bat && !s.free && !done && (
+            {bat && !busy && !s.free && !done && (
               <button
                 type="button"
                 className="ad-btn"

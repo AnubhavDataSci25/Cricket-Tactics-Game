@@ -1,3 +1,4 @@
+import { spinLength } from "./aerodynamics";
 import { sample, wornSurface, wearLevel, type Delivery } from "./physics";
 export function PitchReport({
   surface,
@@ -18,6 +19,29 @@ export function PitchReport({
     : [];
   const x = (z: number) => 18 + z * 20;
   const impact = points.at(-1);
+  const flight = d?.flight;
+  const movement = (v: number) => {
+    const cm = Math.round(Math.abs(v) * 100);
+    return cm + " cm" + (cm === 0 ? "" : v > 0 ? " off" : " leg");
+  };
+  const rpm = (w: [number, number, number]) =>
+    Math.round((spinLength(w) * 30) / Math.PI);
+  const shape =
+    d &&
+    flight &&
+    (d.spin
+      ? flight.skid
+        ? "Skid"
+        : d.variation === 4
+          ? "Topspin dip"
+          : "Spin drift"
+      : d.variation >= 6
+        ? "Cutter"
+        : flight.reverse
+          ? "Reverse swing"
+          : [4, 5].includes(d.variation)
+            ? "Conventional swing"
+            : "Seam");
   return (
     <div className="pitchReport">
       <h3>{pitch.name} pitch</h3>
@@ -122,6 +146,15 @@ export function PitchReport({
       ) : (
         <>
           <h3>Last delivery · {d.name}</h3>
+          {flight && (
+            <div className="flightReadout">
+              <strong>{shape}</strong>
+              <span>
+                {rpm(flight.pre.omega)} → {rpm(flight.post.omega)} rpm
+              </span>
+              <span>Ball wear {Math.round(100 * flight.air.roughness)}%</span>
+            </div>
+          )}
           <svg
             viewBox="0 0 426 212"
             aria-label="Side and overhead views of the last ball"
@@ -156,6 +189,17 @@ export function PitchReport({
               stroke="#a8c5ed70"
               strokeDasharray="3 3"
             />
+            {flight && (
+              <line
+                x1={x(0)}
+                y1={165.5 - d.releaseX * d.side * 32}
+                x2={x(d.land)}
+                y2={165.5 - (flight.post.start.x - d.swing) * d.side * 32}
+                stroke="#74d7ff"
+                strokeWidth="1.8"
+                strokeDasharray="5 4"
+              />
+            )}
             {[false, true].map((top) => {
               const y = (p: typeof impact) =>
                 top ? 165.5 - p.x * d.side * 32 : 89 - p.height * 26;
@@ -191,11 +235,8 @@ export function PitchReport({
               ["After bounce", Math.round(d.outgoing * 3.6) + " km/h"],
               ["Length", d.length.toFixed(1) + " m"],
               ["Height at bat", Math.round(impact.height * 100) + " cm"],
-              ["Air movement", Math.round(Math.abs(d.swing) * 100) + " cm"],
-              [
-                "Off the pitch",
-                Math.round(Math.abs(d.breakAngle * d.length) * 100) + " cm",
-              ],
+              ["Air movement", movement(d.swing)],
+              ["Off the pitch", movement(d.breakAngle * d.length)],
             ].map(([key, v]) => (
               <small key={key}>
                 {key}
@@ -204,8 +245,9 @@ export function PitchReport({
             ))}
           </div>
           <p>
-            Gold marks the bounce. Red marks the ball at the batter. The
-            overhead view exaggerates sideways movement.
+            {flight && "Blue dashes show the initial line. "}Gold marks the
+            bounce and red marks the batter. Sideways movement is exaggerated.
+            {flight && " Spin is shown at release and after bounce."}
           </p>
         </>
       )}

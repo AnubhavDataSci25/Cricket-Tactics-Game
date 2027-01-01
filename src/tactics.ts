@@ -165,7 +165,7 @@ export function delivery(m: Match, bowler: Player, rand = Math.random) {
           : 0;
   let variation = stock,
     line = m.bat.vSpin < 75 && bowler.spin ? 6 : 0;
-  const count = bowler.spin ? 6 : 8;
+  const count = 8;
   const habit = m.mind?.batting;
   if (
     habit &&

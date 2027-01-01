@@ -1,6 +1,13 @@
-import { travelAt, timeTo } from "./physics";
+import { travelAt, timeTo, shotPosition, shotSample } from "./physics";
 import type { Player, Inn, Ball } from "./engine";
-import { flightTime, polar, reaction, sprint, type Point } from "./field";
+import {
+  arrivalTime,
+  flightTime,
+  polar,
+  reaction,
+  sprint,
+  type Point,
+} from "./field";
 import type { simulate } from "./simulation";
 export type Shot = { read: import("./tactics").Read } & Omit<
   ReturnType<typeof simulate>,
@@ -68,7 +75,7 @@ export function route(
       const receiver = players[i];
       const point = mix(from, direct.end, 0.52);
       const first = throwPlan(thrower, from, 0.5, point);
-      const ready = reaction(receiver) + dist(p, point) / sprint(receiver);
+      const ready = arrivalTime(receiver, dist(p, point));
       if (ready > release + first.duration - 0.12) return;
       const second = throwPlan(receiver, point, 0.5, direct.end);
       const expected =
@@ -107,7 +114,6 @@ export function chase(
   rand = Math.random,
 ) {
   const { angle, travel, stop } = shot.read;
-  const point = polar(angle, travel!);
   const isCaughtAttempt = shot.ball.out === "Caught";
   const catchHeight = isCaughtAttempt ? (shot.catchHeight ?? 1.15) : 0;
   const flight =
@@ -116,12 +122,16 @@ export function chase(
       : shot.path
         ? timeTo(shot.path, travel!)
         : flightTime(travel!, shot.speed, shot.loft);
+  const point = shot.path?.arc
+    ? shotPosition(shot.path, flight)
+    : polar(angle, travel!, shot.path?.origin);
   const order = points
     .map((p, i) => ({
       i,
-      time:
-        reaction(players[i]) +
-        Math.max(0, dist(p, point) - 1.45) / sprint(players[i]),
+      time: shot.path
+        ? arrivalTime(players[i], dist(p, point) - 0.54)
+        : reaction(players[i]) +
+          Math.max(0, dist(p, point) - 1.45) / sprint(players[i]),
     }))
     .sort((a, b) => a.time - b.time);
   const lead = stop >= 0 ? stop : order[0].i;
@@ -148,7 +158,8 @@ export function chase(
       : route(point, lead, release, points, players, rand);
   const backup =
     order.find((v) => v.i !== lead && v.i !== relay?.i && v.i < 9)?.i ??
-    order.find((v) => v.i !== lead)!.i;
+    order.find((v) => v.i !== lead)?.i ??
+    -1;
   const arrival = (relay?.release ?? release) + arm.duration;
   const deadline = boundary ? flight : caught ? pickup : arrival + arm.recovery;
   return {
@@ -230,6 +241,16 @@ export function autoCall(r: Runs, c: Chase, t: number, margin: number) {
 }
 export function stage(c: Chase, t: number) {
   if (c.boundary) return "To the rope";
+  if (c.caught && t >= c.pickup - 0.28)
+    return c.dive
+      ? "Diving catch"
+      : c.catchHeight > 1.65
+        ? "Overhead catch"
+        : c.catchHeight < 0.72
+          ? "Low catch"
+          : "Caught";
+  if (!c.drop && Math.hypot(...c.point) > 72 && Math.abs(t - c.pickup) < 0.36)
+    return "Boundary save";
   if (c.dive && t >= c.pickup - 0.35 && t < c.pickup + 0.42)
     return "Diving stop";
   if (t < c.pickup) return "Chasing";
@@ -245,6 +266,7 @@ export function stage(c: Chase, t: number) {
       : "At the stumps";
 }
 export type Live = {
+  settle?: number;
   ch: Chase;
   runs: Runs;
   time: number;
@@ -259,14 +281,16 @@ export function ballAt(c: Chase, t: number, loft: boolean) {
     return { position: mix(a, b, f), height: h * 4 * f * (1 - f) };
   }
   if (c.path && (t < c.flight || c.boundary)) {
+    if (c.path.arc) return shotSample(c.path, Math.min(t, c.flight));
     const pos = travelAt(c.path, Math.min(t, c.flight));
     return {
       position: mix(
-        [0, -10],
+        c.path.origin ?? [0, -10],
         c.point,
-        pos.distance / Math.max(0.001, dist([0, -10], c.point)),
+        pos.distance /
+          Math.max(0.001, dist(c.path.origin ?? [0, -10], c.point)),
       ),
-      height: pos.height * 2.2,
+      height: pos.height,
     };
   }
   if (t < c.flight || c.boundary)

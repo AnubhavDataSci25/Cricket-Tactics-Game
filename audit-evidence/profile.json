@@ -1,0 +1,5186 @@
+{
+  "browser": "159.0.8154.113",
+  "viewport": [
+    1280,
+    720
+  ],
+  "renderer": {
+    "adapter": "ANGLE (Intel, Intel(R) UHD Graphics (0x00008A56) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "aa": true,
+    "sceneCss": [
+      700,
+      360
+    ],
+    "cores": 8
+  },
+  "before": {
+    "Timestamp": 16284.559867,
+    "Nodes": 766,
+    "LayoutDuration": 0.43821,
+    "RecalcStyleDuration": 0.02868,
+    "ScriptDuration": 22.210709,
+    "TaskDuration": 23.631709,
+    "JSHeapUsedSize": 20734872
+  },
+  "after": {
+    "Timestamp": 16306.646529,
+    "Nodes": 1132,
+    "LayoutDuration": 0.657379,
+    "RecalcStyleDuration": 0.077827,
+    "ScriptDuration": 35.879896,
+    "TaskDuration": 38.551423,
+    "JSHeapUsedSize": 32442956
+  },
+  "events": [
+    {
+      "timing": {
+        "t": 28884.599999999627,
+        "press": 1556.5999999996275,
+        "label": "Play shotSpace"
+      },
+      "score": 6,
+      "review": false
+    },
+    {
+      "timing": {
+        "t": 38641,
+        "press": 1576,
+        "label": "Play shotSpace"
+      },
+      "score": 6,
+      "review": false
+    }
+  ],
+  "errors": [],
+  "statOrder": [
+    "count",
+    "min",
+    "median",
+    "p95",
+    "max"
+  ],
+  "summary": {
+    "ready": {
+      "frameIntervalMs": [
+        128,
+        15.4,
+        18.1,
+        116.7,
+        1898.9
+      ],
+      "drawCalls": [
+        130,
+        329,
+        330,
+        1321,
+        1703
+      ],
+      "triangles": [
+        130,
+        112490,
+        228128,
+        473118,
+        1421168
+      ],
+      "sizes": [
+        "700x360",
+        "434x225",
+        "434x334"
+      ]
+    },
+    "delivery": {
+      "frameIntervalMs": [
+        183,
+        16.1,
+        16.7,
+        33.4,
+        150
+      ],
+      "drawCalls": [
+        185,
+        26,
+        1317,
+        1334,
+        1335
+      ],
+      "triangles": [
+        185,
+        112458,
+        472382,
+        577084,
+        577736
+      ],
+      "sizes": [
+        "700x360",
+        "595x306",
+        "489x251",
+        "434x223",
+        "546x283",
+        "441x229",
+        "434x225"
+      ]
+    },
+    "field": {
+      "frameIntervalMs": [
+        153,
+        14.8,
+        16.7,
+        33.3,
+        66.6
+      ],
+      "drawCalls": [
+        154,
+        202,
+        262,
+        681,
+        1244
+      ],
+      "triangles": [
+        154,
+        112498,
+        185452,
+        305066,
+        486286
+      ],
+      "sizes": [
+        "434x223",
+        "434x277",
+        "462x295"
+      ]
+    },
+    "highlight": {
+      "frameIntervalMs": [
+        155,
+        16,
+        16.7,
+        33.2,
+        2082.4
+      ],
+      "drawCalls": [
+        156,
+        26,
+        171,
+        891,
+        1337
+      ],
+      "triangles": [
+        156,
+        118520,
+        183594,
+        522034,
+        1412718
+      ],
+      "sizes": [
+        "434x277",
+        "434x225",
+        "462x240",
+        "490x254",
+        "518x269",
+        "546x283"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "timeMs": 26300.7,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 26417.4,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 26534,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 26650.5,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 26767.3,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 26884,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 27000.5,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 27116.9,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 27233.6,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 27350.3,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 27466.8,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 27583.5,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 27700.1,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 27816.7,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 27933.3,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 28049.9,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 28166.5,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 28283,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 28399.6,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 28516.1,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 28882.6,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 228128,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 28999.2,
+      "mode": "delivery",
+      "drawCalls": 1334,
+      "triangles": 577084,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29149.2,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 534638,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29182.5,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 534638,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29199,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29215.7,
+      "mode": "delivery",
+      "drawCalls": 1334,
+      "triangles": 577084,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29232.5,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29249.1,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29265.8,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29282.5,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29299.1,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29332.4,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29349.1,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29365.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29382.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29415.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29432.3,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29449.1,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29465.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29498.9,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29515.5,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29532.3,
+      "mode": "delivery",
+      "drawCalls": 1334,
+      "triangles": 577084,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29565.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29598.9,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 700,
+      "height": 360
+    },
+    {
+      "timeMs": 29632.3,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29649,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29665.5,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29682.2,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29698.9,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29715.5,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29732.2,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29748.8,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29765.4,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29782.3,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29798.9,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29815.5,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29832.1,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29848.7,
+      "mode": "delivery",
+      "drawCalls": 1334,
+      "triangles": 577084,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29865.4,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29882.4,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29915.4,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29932.1,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29948.7,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29965.4,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 29982,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 30015.3,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 595,
+      "height": 306
+    },
+    {
+      "timeMs": 30032,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30048.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30065.4,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30081.9,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30098.7,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30132,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30148.6,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30165.2,
+      "mode": "delivery",
+      "drawCalls": 1334,
+      "triangles": 577084,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30181.9,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30198.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30215.3,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30231.8,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30265.2,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112458,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30281.9,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472382,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30315.2,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 113498,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30348.5,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 473422,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30365.2,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 113478,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30381.9,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 473302,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30398.4,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 113318,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30415.2,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 473182,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30431.8,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 113218,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30465.1,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 473122,
+      "width": 489,
+      "height": 251
+    },
+    {
+      "timeMs": 30498.4,
+      "mode": "delivery",
+      "drawCalls": 347,
+      "triangles": 217880,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30531.7,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 473082,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30548.3,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112998,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30565,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472902,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30582,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112958,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30615.1,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472822,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30631.6,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112878,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30664.9,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472742,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30681.6,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112818,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30698.2,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472602,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30714.9,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112598,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30748.2,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472522,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30765,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112598,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30781.6,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472482,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30798.2,
+      "mode": "delivery",
+      "drawCalls": 347,
+      "triangles": 217260,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30815,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472482,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30848.2,
+      "mode": "field",
+      "drawCalls": 330,
+      "triangles": 112498,
+      "width": 434,
+      "height": 223
+    },
+    {
+      "timeMs": 30898.1,
+      "mode": "field",
+      "drawCalls": 1244,
+      "triangles": 486286,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 30931.5,
+      "mode": "field",
+      "drawCalls": 1244,
+      "triangles": 486286,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 30948.1,
+      "mode": "field",
+      "drawCalls": 1241,
+      "triangles": 486280,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 30964.8,
+      "mode": "field",
+      "drawCalls": 1239,
+      "triangles": 486256,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 30981.5,
+      "mode": "field",
+      "drawCalls": 681,
+      "triangles": 305066,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 30998.1,
+      "mode": "field",
+      "drawCalls": 681,
+      "triangles": 305066,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31014.7,
+      "mode": "field",
+      "drawCalls": 681,
+      "triangles": 305066,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31031.4,
+      "mode": "field",
+      "drawCalls": 681,
+      "triangles": 305066,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31048,
+      "mode": "field",
+      "drawCalls": 681,
+      "triangles": 305066,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31064.7,
+      "mode": "field",
+      "drawCalls": 655,
+      "triangles": 302478,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31081.4,
+      "mode": "field",
+      "drawCalls": 297,
+      "triangles": 188698,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31098.1,
+      "mode": "field",
+      "drawCalls": 297,
+      "triangles": 188698,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31114.9,
+      "mode": "field",
+      "drawCalls": 265,
+      "triangles": 185838,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31131.5,
+      "mode": "field",
+      "drawCalls": 265,
+      "triangles": 185838,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31148.3,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31164.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31181.4,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31198.1,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31214.7,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31231.4,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31248,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31264.8,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31281.4,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31297.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31314.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31331.3,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31347.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31364.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31381.3,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31397.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31414.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31431.2,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31447.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31464.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31481.3,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31497.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31514.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31531.3,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31547.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31564.5,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31581.2,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31597.8,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31614.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31631.1,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31647.8,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31664.4,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31681.1,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31697.7,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31714.4,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 31747.7,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31764.7,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31781,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31797.7,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31814.4,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31830.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31847.7,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185694,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31864.4,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185774,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31881,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185774,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31897.7,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185774,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31916.2,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185774,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31931,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185774,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31947.7,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31964.3,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31981,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 31997.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 32014.3,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 32047.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 32064.5,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 32080.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 32098.1,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 32130.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 462,
+      "height": 295
+    },
+    {
+      "timeMs": 32197.5,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32214.7,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32231.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32247.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32280.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32297.4,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32314.1,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32330.8,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32347.4,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32364.1,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32380.9,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32397.4,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32430.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32447.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32464,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32497.3,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32514,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32530.6,
+      "mode": "field",
+      "drawCalls": 262,
+      "triangles": 185422,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32547.3,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185434,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32564,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185434,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32580.8,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185434,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32597.2,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185434,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32614,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185434,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32630.8,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185434,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32647.4,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185434,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32663.9,
+      "mode": "field",
+      "drawCalls": 266,
+      "triangles": 185450,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32680.6,
+      "mode": "field",
+      "drawCalls": 266,
+      "triangles": 185450,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32697.2,
+      "mode": "field",
+      "drawCalls": 266,
+      "triangles": 185450,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32713.9,
+      "mode": "field",
+      "drawCalls": 266,
+      "triangles": 185450,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32730.5,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32747.3,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32763.8,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32780.5,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32797.2,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32814.1,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32847.3,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32863.9,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32880.8,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32897.1,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32913.9,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32930.4,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32947.3,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32963.7,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32980.5,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 32997,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33013.7,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33030.4,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33047.1,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33063.7,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33097.1,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33113.7,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33130.2,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33163.6,
+      "mode": "field",
+      "drawCalls": 267,
+      "triangles": 185452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33180.3,
+      "mode": "field",
+      "drawCalls": 263,
+      "triangles": 185204,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33196.9,
+      "mode": "field",
+      "drawCalls": 249,
+      "triangles": 184452,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33213.6,
+      "mode": "field",
+      "drawCalls": 235,
+      "triangles": 182592,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33230.2,
+      "mode": "field",
+      "drawCalls": 235,
+      "triangles": 182592,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33246.9,
+      "mode": "field",
+      "drawCalls": 235,
+      "triangles": 182592,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33264,
+      "mode": "field",
+      "drawCalls": 235,
+      "triangles": 182592,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33280.2,
+      "mode": "field",
+      "drawCalls": 233,
+      "triangles": 182568,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33296.9,
+      "mode": "field",
+      "drawCalls": 229,
+      "triangles": 182264,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33313.5,
+      "mode": "field",
+      "drawCalls": 214,
+      "triangles": 181252,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33330.2,
+      "mode": "field",
+      "drawCalls": 204,
+      "triangles": 179780,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33347.1,
+      "mode": "field",
+      "drawCalls": 203,
+      "triangles": 179732,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33363.5,
+      "mode": "field",
+      "drawCalls": 203,
+      "triangles": 179732,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33380.4,
+      "mode": "field",
+      "drawCalls": 203,
+      "triangles": 179732,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33396.8,
+      "mode": "field",
+      "drawCalls": 203,
+      "triangles": 179732,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33413.5,
+      "mode": "field",
+      "drawCalls": 203,
+      "triangles": 179732,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33430.2,
+      "mode": "field",
+      "drawCalls": 203,
+      "triangles": 179732,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33446.8,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33463.8,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33480.2,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33513.4,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33530.1,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33546.8,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33563.5,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33596.8,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33613.4,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33630.4,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33646.7,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33680.9,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33696.7,
+      "mode": "field",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 33813.3,
+      "mode": "highlight",
+      "drawCalls": 202,
+      "triangles": 179380,
+      "width": 434,
+      "height": 277
+    },
+    {
+      "timeMs": 35895.7,
+      "mode": "highlight",
+      "drawCalls": 1337,
+      "triangles": 1412718,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 35912.3,
+      "mode": "highlight",
+      "drawCalls": 170,
+      "triangles": 184238,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 35962.1,
+      "mode": "highlight",
+      "drawCalls": 705,
+      "triangles": 413086,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 35978.7,
+      "mode": "highlight",
+      "drawCalls": 170,
+      "triangles": 184238,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36045.5,
+      "mode": "highlight",
+      "drawCalls": 705,
+      "triangles": 413086,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36062.1,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 185278,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36078.8,
+      "mode": "highlight",
+      "drawCalls": 706,
+      "triangles": 398562,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36095.7,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 185278,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36112,
+      "mode": "highlight",
+      "drawCalls": 706,
+      "triangles": 398562,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36128.7,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 185278,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36145.3,
+      "mode": "highlight",
+      "drawCalls": 706,
+      "triangles": 398562,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36162,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183894,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36178.6,
+      "mode": "highlight",
+      "drawCalls": 903,
+      "triangles": 525406,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36195.3,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183874,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36211.9,
+      "mode": "highlight",
+      "drawCalls": 902,
+      "triangles": 525054,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36228.6,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183874,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36262,
+      "mode": "highlight",
+      "drawCalls": 902,
+      "triangles": 525034,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36278.7,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183834,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36295.8,
+      "mode": "highlight",
+      "drawCalls": 902,
+      "triangles": 524974,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36311.9,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183754,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36328.5,
+      "mode": "highlight",
+      "drawCalls": 902,
+      "triangles": 524914,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36345.3,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183714,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36378.6,
+      "mode": "highlight",
+      "drawCalls": 902,
+      "triangles": 524894,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36395.2,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183694,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36412,
+      "mode": "highlight",
+      "drawCalls": 891,
+      "triangles": 522034,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36428.6,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183654,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36445.2,
+      "mode": "highlight",
+      "drawCalls": 891,
+      "triangles": 522014,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36461.8,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183614,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36478.4,
+      "mode": "highlight",
+      "drawCalls": 858,
+      "triangles": 510482,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36495.2,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183614,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36528.4,
+      "mode": "highlight",
+      "drawCalls": 829,
+      "triangles": 485010,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36545.1,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183594,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36561.8,
+      "mode": "highlight",
+      "drawCalls": 829,
+      "triangles": 485010,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36578.4,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183594,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36595.4,
+      "mode": "highlight",
+      "drawCalls": 814,
+      "triangles": 480266,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36611.7,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183574,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36645,
+      "mode": "highlight",
+      "drawCalls": 813,
+      "triangles": 479986,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36661.7,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183574,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36678.4,
+      "mode": "highlight",
+      "drawCalls": 813,
+      "triangles": 479986,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36695,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183554,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36711.6,
+      "mode": "highlight",
+      "drawCalls": 813,
+      "triangles": 479966,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36728.3,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183534,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36745.1,
+      "mode": "highlight",
+      "drawCalls": 806,
+      "triangles": 478162,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36761.8,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183474,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36778.3,
+      "mode": "highlight",
+      "drawCalls": 806,
+      "triangles": 478122,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36795.6,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183454,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36811.6,
+      "mode": "highlight",
+      "drawCalls": 789,
+      "triangles": 471790,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36828.3,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183434,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36845,
+      "mode": "highlight",
+      "drawCalls": 780,
+      "triangles": 469454,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36861.6,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36878.2,
+      "mode": "highlight",
+      "drawCalls": 758,
+      "triangles": 445590,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36894.9,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183394,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36911.5,
+      "mode": "highlight",
+      "drawCalls": 753,
+      "triangles": 444086,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36928.5,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183394,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36944.8,
+      "mode": "highlight",
+      "drawCalls": 744,
+      "triangles": 441186,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36961.7,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183394,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36978.1,
+      "mode": "highlight",
+      "drawCalls": 734,
+      "triangles": 437154,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 36994.8,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183374,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37011.7,
+      "mode": "highlight",
+      "drawCalls": 729,
+      "triangles": 433914,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37028.2,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183374,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37044.9,
+      "mode": "highlight",
+      "drawCalls": 725,
+      "triangles": 432518,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37061.5,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183374,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37078.2,
+      "mode": "highlight",
+      "drawCalls": 721,
+      "triangles": 415946,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37094.8,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183374,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37111.4,
+      "mode": "highlight",
+      "drawCalls": 717,
+      "triangles": 414522,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37128.1,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183374,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37144.7,
+      "mode": "highlight",
+      "drawCalls": 716,
+      "triangles": 414250,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37161.4,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183354,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37178.1,
+      "mode": "highlight",
+      "drawCalls": 708,
+      "triangles": 412186,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37194.8,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183334,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37211.5,
+      "mode": "highlight",
+      "drawCalls": 709,
+      "triangles": 412430,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37228.1,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183314,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37244.6,
+      "mode": "highlight",
+      "drawCalls": 695,
+      "triangles": 408414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 37278,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183314,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37294.7,
+      "mode": "highlight",
+      "drawCalls": 675,
+      "triangles": 400402,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37311.4,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183274,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37328,
+      "mode": "highlight",
+      "drawCalls": 675,
+      "triangles": 400402,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37344.7,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183274,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37361.3,
+      "mode": "highlight",
+      "drawCalls": 676,
+      "triangles": 400702,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37378,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183254,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37394.6,
+      "mode": "highlight",
+      "drawCalls": 669,
+      "triangles": 398678,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37411.3,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183234,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37428.1,
+      "mode": "highlight",
+      "drawCalls": 670,
+      "triangles": 398958,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37444.6,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183214,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37461.3,
+      "mode": "highlight",
+      "drawCalls": 670,
+      "triangles": 398938,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37478,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183214,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37494.6,
+      "mode": "highlight",
+      "drawCalls": 659,
+      "triangles": 380430,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37511.3,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183214,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37527.9,
+      "mode": "highlight",
+      "drawCalls": 660,
+      "triangles": 380670,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37544.7,
+      "mode": "highlight",
+      "drawCalls": 171,
+      "triangles": 183214,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37561.5,
+      "mode": "highlight",
+      "drawCalls": 662,
+      "triangles": 396738,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37577.9,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 182182,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37594.6,
+      "mode": "highlight",
+      "drawCalls": 640,
+      "triangles": 372782,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37611.3,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 182162,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37627.9,
+      "mode": "highlight",
+      "drawCalls": 642,
+      "triangles": 373322,
+      "width": 462,
+      "height": 240
+    },
+    {
+      "timeMs": 37644.5,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 182142,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37661.1,
+      "mode": "highlight",
+      "drawCalls": 642,
+      "triangles": 373282,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37677.9,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 182082,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37694.4,
+      "mode": "highlight",
+      "drawCalls": 643,
+      "triangles": 373462,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37711.3,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 182022,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37727.8,
+      "mode": "highlight",
+      "drawCalls": 631,
+      "triangles": 370194,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37744.4,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 182002,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37761.1,
+      "mode": "highlight",
+      "drawCalls": 631,
+      "triangles": 370194,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37777.8,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 182002,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37794.4,
+      "mode": "highlight",
+      "drawCalls": 630,
+      "triangles": 370082,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37811.1,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 182002,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37827.7,
+      "mode": "highlight",
+      "drawCalls": 630,
+      "triangles": 370082,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37844.5,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 181962,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37861,
+      "mode": "highlight",
+      "drawCalls": 629,
+      "triangles": 369930,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37877.7,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 181962,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37894.5,
+      "mode": "highlight",
+      "drawCalls": 627,
+      "triangles": 369258,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37911.1,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 181962,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37927.6,
+      "mode": "highlight",
+      "drawCalls": 626,
+      "triangles": 369726,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37944.3,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 181962,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37961.1,
+      "mode": "highlight",
+      "drawCalls": 622,
+      "triangles": 369566,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37977.8,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 181962,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 37994.3,
+      "mode": "highlight",
+      "drawCalls": 618,
+      "triangles": 369274,
+      "width": 490,
+      "height": 254
+    },
+    {
+      "timeMs": 38010.9,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 181922,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38027.7,
+      "mode": "highlight",
+      "drawCalls": 613,
+      "triangles": 368158,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38044.6,
+      "mode": "highlight",
+      "drawCalls": 168,
+      "triangles": 181882,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38061,
+      "mode": "highlight",
+      "drawCalls": 611,
+      "triangles": 368070,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38077.9,
+      "mode": "highlight",
+      "drawCalls": 167,
+      "triangles": 181862,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38094.3,
+      "mode": "highlight",
+      "drawCalls": 611,
+      "triangles": 368070,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38111,
+      "mode": "highlight",
+      "drawCalls": 167,
+      "triangles": 181862,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38127.5,
+      "mode": "highlight",
+      "drawCalls": 608,
+      "triangles": 367882,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38144.3,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38160.8,
+      "mode": "highlight",
+      "drawCalls": 72,
+      "triangles": 151128,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38177.6,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38194.3,
+      "mode": "highlight",
+      "drawCalls": 70,
+      "triangles": 150968,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38211.2,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38227.7,
+      "mode": "highlight",
+      "drawCalls": 66,
+      "triangles": 150652,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38244.5,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38261,
+      "mode": "highlight",
+      "drawCalls": 57,
+      "triangles": 149788,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38277.7,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38294.1,
+      "mode": "highlight",
+      "drawCalls": 50,
+      "triangles": 148844,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38310.8,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38327.5,
+      "mode": "highlight",
+      "drawCalls": 45,
+      "triangles": 148468,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38344.2,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38361.4,
+      "mode": "highlight",
+      "drawCalls": 43,
+      "triangles": 148404,
+      "width": 518,
+      "height": 269
+    },
+    {
+      "timeMs": 38377.5,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38394.2,
+      "mode": "highlight",
+      "drawCalls": 42,
+      "triangles": 148364,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38411.2,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38427.5,
+      "mode": "highlight",
+      "drawCalls": 42,
+      "triangles": 148364,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38444.3,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38460.7,
+      "mode": "highlight",
+      "drawCalls": 42,
+      "triangles": 148364,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38477.4,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38494,
+      "mode": "highlight",
+      "drawCalls": 42,
+      "triangles": 148364,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38511,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38527.4,
+      "mode": "highlight",
+      "drawCalls": 42,
+      "triangles": 148364,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38544.3,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38560.7,
+      "mode": "highlight",
+      "drawCalls": 42,
+      "triangles": 148364,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38577.4,
+      "mode": "highlight",
+      "drawCalls": 27,
+      "triangles": 118520,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38594.1,
+      "mode": "highlight",
+      "drawCalls": 42,
+      "triangles": 148364,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38610.7,
+      "mode": "highlight",
+      "drawCalls": 26,
+      "triangles": 118520,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38627.2,
+      "mode": "highlight",
+      "drawCalls": 41,
+      "triangles": 148364,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38643.9,
+      "mode": "delivery",
+      "drawCalls": 26,
+      "triangles": 118520,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38677.4,
+      "mode": "delivery",
+      "drawCalls": 1334,
+      "triangles": 577116,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38710.6,
+      "mode": "delivery",
+      "drawCalls": 317,
+      "triangles": 124454,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38727.3,
+      "mode": "delivery",
+      "drawCalls": 1311,
+      "triangles": 532870,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38743.9,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 128054,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38760.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 534670,
+      "width": 546,
+      "height": 283
+    },
+    {
+      "timeMs": 38793.9,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 128054,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38810.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 534670,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38827.3,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 128054,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38843.9,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 534670,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38860.4,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 128054,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38877.1,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 534670,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38893.8,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 128054,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38910.5,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38927.1,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38943.8,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38960.5,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38977,
+      "mode": "delivery",
+      "drawCalls": 1334,
+      "triangles": 577116,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 38993.8,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39010.4,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39027,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39043.7,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39060.4,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39077,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39093.8,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39110.3,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39127.1,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39143.7,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39160.5,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39177,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39193.7,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39210.2,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39227.1,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39243.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39260.5,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39277.1,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39293.6,
+      "mode": "delivery",
+      "drawCalls": 346,
+      "triangles": 217192,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39310.3,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39343.5,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39360.3,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39376.8,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39393.5,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39410.2,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39426.9,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39443.5,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39476.8,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39493.5,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39510.5,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39527.2,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39560.2,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 441,
+      "height": 229
+    },
+    {
+      "timeMs": 39594.1,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39626.8,
+      "mode": "delivery",
+      "drawCalls": 1334,
+      "triangles": 577116,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39644.4,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39676.7,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39693.9,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39726.7,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39743.4,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39777.2,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39809.9,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39843.3,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39860.2,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39876.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39910,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39927.2,
+      "mode": "delivery",
+      "drawCalls": 1334,
+      "triangles": 577116,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39943.3,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39976.5,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 39993.1,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40026.5,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 473454,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40043.1,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 113530,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40076.5,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 473454,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40093.2,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 113510,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40109.8,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 473334,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40126.5,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 113350,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40159.8,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 473214,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40176.5,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 113250,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40209.7,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 473154,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40226.5,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 113210,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40259.7,
+      "mode": "delivery",
+      "drawCalls": 1335,
+      "triangles": 577736,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40276.3,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 113030,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40293.1,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472934,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40309.7,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112950,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40326.4,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472834,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40359.6,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112870,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40376.3,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472774,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40393,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112790,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40409.6,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472674,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40426.3,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112650,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40443,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472554,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40459.8,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112630,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40476.2,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472514,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40493,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112590,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40509.5,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472514,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40526.3,
+      "mode": "delivery",
+      "drawCalls": 330,
+      "triangles": 112590,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40542.8,
+      "mode": "delivery",
+      "drawCalls": 1318,
+      "triangles": 472474,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40559.5,
+      "mode": "delivery",
+      "drawCalls": 347,
+      "triangles": 217212,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40576.2,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40593.1,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40609.6,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40626.4,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40642.9,
+      "mode": "delivery",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40659.5,
+      "mode": "delivery",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40676.3,
+      "mode": "ready",
+      "drawCalls": 1317,
+      "triangles": 472414,
+      "width": 434,
+      "height": 225
+    },
+    {
+      "timeMs": 40709.5,
+      "mode": "ready",
+      "drawCalls": 347,
+      "triangles": 217368,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 42608.4,
+      "mode": "ready",
+      "drawCalls": 1703,
+      "triangles": 1421168,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 42641.7,
+      "mode": "ready",
+      "drawCalls": 347,
+      "triangles": 217368,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 42908.3,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 42925.1,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 42958.4,
+      "mode": "ready",
+      "drawCalls": 1338,
+      "triangles": 577820,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 42974.9,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43008.2,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43025.1,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43058.2,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43074.8,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43108.1,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43128.4,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43158.2,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43174.8,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43208.1,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43224.8,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43258.1,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43274.8,
+      "mode": "ready",
+      "drawCalls": 347,
+      "triangles": 217368,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43292.4,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43308.1,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43342.6,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43358.7,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43374.8,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43391.6,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43424.6,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43441.3,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43474.7,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43491.4,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43508.1,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43524.8,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43541.7,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43557.9,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43591.4,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43607.9,
+      "mode": "ready",
+      "drawCalls": 347,
+      "triangles": 217368,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43624.6,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43641.3,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43674.6,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43691.3,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43724.4,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43741.3,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43757.9,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43774.5,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43807.8,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43824.4,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43841.3,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43857.8,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43874.6,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43891.1,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43907.7,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43924.4,
+      "mode": "ready",
+      "drawCalls": 347,
+      "triangles": 217368,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43941,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43957.7,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 43991,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44007.6,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44024.7,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44041.1,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44057.7,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44074.5,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44107.9,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44124.3,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44157.9,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44174.4,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44207.5,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44224.5,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44257.6,
+      "mode": "ready",
+      "drawCalls": 1338,
+      "triangles": 577820,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44274.3,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44307.6,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44324.2,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44357.4,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44374.1,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44392.2,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44407.6,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44441.2,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44457.4,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44490.7,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44507.5,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44540.7,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44574,
+      "mode": "ready",
+      "drawCalls": 347,
+      "triangles": 217368,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44607.3,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44624.1,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44657.4,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44676.3,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44724,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44740.6,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44773.9,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44791.1,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44824.1,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44840.6,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44873.8,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44890.5,
+      "mode": "ready",
+      "drawCalls": 347,
+      "triangles": 217368,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44908.3,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44940.5,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44973.8,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 44990.8,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45023.8,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45040.4,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45073.8,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45090.5,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45123.8,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45140.6,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45173.7,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45190.5,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45240.5,
+      "mode": "ready",
+      "drawCalls": 1338,
+      "triangles": 577820,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45257,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45273.7,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45290.3,
+      "mode": "ready",
+      "drawCalls": 330,
+      "triangles": 112666,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45340.3,
+      "mode": "ready",
+      "drawCalls": 1321,
+      "triangles": 473118,
+      "width": 434,
+      "height": 334
+    },
+    {
+      "timeMs": 45356.9,
+      "mode": "ready",
+      "drawCalls": 329,
+      "triangles": 112490,
+      "width": 434,
+      "height": 334
+    }
+  ]
+}

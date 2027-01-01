@@ -96,7 +96,10 @@ const impacts: Impact[] = [
 ];
 export function batImpact(contact: Contact): Impact | undefined {
   if (contact.miss) return;
-  if (contact.edge || contact.label === "Splice" || contact.label === "Toe")
+  if (
+    contact.edge ||
+    ["Splice", "Shoulder", "Back", "Toe"].includes(contact.label)
+  )
     return "edge";
   return contact.exitSpeed > 29 && contact.label === "Sweet spot"
     ? "crack"
@@ -201,7 +204,13 @@ export class Broadcast {
     if (kind)
       this.impact(
         kind,
-        Math.min(0.87, 0.24 + contact.exitSpeed * 0.016),
+        Math.min(
+          0.87,
+          0.24 +
+            (contact.collision
+              ? Math.hypot(...contact.collision.impulse) * 0.055
+              : contact.exitSpeed * 0.016),
+        ),
         0.86 + Math.min(0.27, contact.exitSpeed * 0.007),
         replay,
       );
@@ -243,15 +252,27 @@ export class Broadcast {
   }
 
   private startBed = () => {
-    if (this.enabled && !document.hidden && this.crowd && !this.bed)
+    if (
+      this.enabled &&
+      !document.hidden &&
+      this.context?.state === "running" &&
+      this.crowd &&
+      !this.bed
+    )
       this.bed = this.play(this.crowd, 0.095, 0, 5.25, true);
   };
 
-  // On a restored save the browser can require a fresh user gesture.
-  unlock = () => {
-    if (!this.enabled || document.hidden || !window.AudioContext) return;
+  // Build the graph and decode the four embedded tracks during match setup.
+  // First input should only need to resume a suspended browser context.
+  private prepare() {
+    if (!window.AudioContext) return;
     if (!this.context) {
-      const ctx = (this.context = new AudioContext());
+      try {
+        this.context = new AudioContext();
+      } catch {
+        return;
+      }
+      const ctx = this.context;
       const decode = async (url: string) => {
         const response = await fetch(url);
         return ctx.decodeAudioData(await response.arrayBuffer());
@@ -271,9 +292,16 @@ export class Broadcast {
           .catch(() => console.warn("Could not decode match audio", name));
       }
     }
-    if (this.context.state === "suspended")
-      void this.context.resume().catch(() => {});
-    this.startBed();
+  }
+  unlock = () => {
+    if (!this.enabled || document.hidden) return;
+    this.prepare();
+    if (this.context?.state === "suspended")
+      void this.context
+        .resume()
+        .then(this.startBed)
+        .catch(() => {});
+    else this.startBed();
   };
 
   private visibility = () => {
@@ -288,6 +316,7 @@ export class Broadcast {
       return;
     }
     window.addEventListener("pointerdown", this.unlock);
+    this.prepare();
     window.addEventListener("keydown", this.unlock);
     document.addEventListener("visibilitychange", this.visibility);
     if (navigator.userActivation?.hasBeenActive) this.unlock();

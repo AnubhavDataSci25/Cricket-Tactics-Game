@@ -109,7 +109,9 @@ test("UltraEdge moves the contact spike across the time cursor on a real edge", 
   });
   await page.keyboard.press("l");
   await page.keyboard.press("Space");
-  await page.clock.fastForward(1460);
+  // This seeded delivery arrives at 1545 ms. A loft 45 ms early
+  // clips the inside edge under the current swing and flight model.
+  await page.clock.fastForward(1500);
   await page.keyboard.press("Space");
   await page.clock.fastForward(600);
   await page.clock.runFor(50);

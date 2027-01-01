@@ -67,6 +67,7 @@ function buildSquad(namesCsv: string, seed: number): Player[] {
       bowl: ["BAT", "WK"].includes(role) ? 0 : skill(1),
       power: skill(3),
       left: i % 3 === 1,
+      bowlingArm: [9, 10, 16, 19].includes(i) ? -1 : 1,
       vSpin: i === 0 ? 61 : skill(4),
       vPace: i === 0 ? 92 : skill(5),
       death: skill(6),
@@ -201,26 +202,37 @@ export function getTeam(id: TeamId | string | undefined): TeamConfig {
 
 export function getTeamRatings(team: TeamConfig): TeamRatings {
   const xi = team.players.slice(0, 11);
-  const batters = xi.filter((p) => p.role === "BAT" || p.role === "WK" || p.role === "AR");
+  const batters = xi.filter(
+    (p) => p.role === "BAT" || p.role === "WK" || p.role === "AR",
+  );
   const bowlers = xi.filter((p) => p.bowl > 0);
   const pacers = bowlers.filter((p) => !p.spin);
   const spinners = bowlers.filter((p) => p.spin);
   const avg = (arr: number[]) =>
     arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
 
-  const bat = avg(batters.map((p) => Math.round(p.bat * 0.65 + p.power * 0.35)));
+  const bat = avg(
+    batters.map((p) => Math.round(p.bat * 0.65 + p.power * 0.35)),
+  );
   const bowl = avg(bowlers.map((p) => p.bowl));
   const pace = avg(pacers.map((p) => Math.round(p.bowl * 0.6 + p.swing * 0.4)));
-  const spin = avg(spinners.map((p) => Math.round(p.bowl * 0.6 + p.turn * 0.4)));
+  const spin = avg(
+    spinners.map((p) => Math.round(p.bowl * 0.6 + p.turn * 0.4)),
+  );
   const overall = Math.round((bat + bowl) / 2);
   return { bat, bowl, pace, spin, overall };
 }
 
-export function validateXI(team: TeamConfig, ids: number[], format: Format): string {
+export function validateXI(
+  team: TeamConfig,
+  ids: number[],
+  format: Format,
+): string {
   if (ids.length !== 11) return `Select exactly 11 players (${ids.length}/11)`;
   const selected = ids.map((i) => team.players[i]).filter(Boolean);
   if (selected.length !== 11) return "Invalid player selection";
-  if (!selected.some((p) => p.role === "WK")) return "Select at least 1 wicketkeeper (WK)";
+  if (!selected.some((p) => p.role === "WK"))
+    return "Select at least 1 wicketkeeper (WK)";
   const minBowlers = format === 2 ? 2 : 5;
   const bowlCount = selected.filter((p) => p.bowl > 0).length;
   if (bowlCount < minBowlers) {
@@ -244,7 +256,13 @@ export function autoPickXI(team: TeamConfig, format: Format): number[] {
 
   const rest = indexed
     .filter(({ i }) => !picked.has(i))
-    .sort((a, b) => b.p.bat + b.p.power * 0.4 + b.p.bowl * 0.35 - (a.p.bat + a.p.power * 0.4 + a.p.bowl * 0.35));
+    .sort(
+      (a, b) =>
+        b.p.bat +
+        b.p.power * 0.4 +
+        b.p.bowl * 0.35 -
+        (a.p.bat + a.p.power * 0.4 + a.p.bowl * 0.35),
+    );
   for (const r of rest) {
     if (picked.size >= 11) break;
     picked.add(r.i);
@@ -254,8 +272,14 @@ export function autoPickXI(team: TeamConfig, format: Format): number[] {
   return Array.from(picked).sort((ia, ib) => {
     const a = team.players[ia],
       b = team.players[ib];
-    const scoreA = a.bat * 1.1 + a.power * 0.25 - (a.role === "Pace" || a.role === "Spin" ? 30 : 0);
-    const scoreB = b.bat * 1.1 + b.power * 0.25 - (b.role === "Pace" || b.role === "Spin" ? 30 : 0);
+    const scoreA =
+      a.bat * 1.1 +
+      a.power * 0.25 -
+      (a.role === "Pace" || a.role === "Spin" ? 30 : 0);
+    const scoreB =
+      b.bat * 1.1 +
+      b.power * 0.25 -
+      (b.role === "Pace" || b.role === "Spin" ? 30 : 0);
     return scoreB - scoreA;
   });
 }

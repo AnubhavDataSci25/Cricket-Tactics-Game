@@ -30,6 +30,7 @@ test("winning six, final replay, trophy and replay keep the final score intact",
     Math.random = () => 0.3;
   });
   await page.keyboard.press("l");
+  await page.getByRole("slider", { name: "Shot power" }).press("End");
   await page.keyboard.press("Space");
   await page.clock.fastForward(1540);
   await page.keyboard.press("Space");

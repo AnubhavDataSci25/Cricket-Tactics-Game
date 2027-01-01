@@ -1,6 +1,8 @@
 import * as T from "three";
 import { mat, mesh, vec, random, pi, batch, box } from "./world";
-import { reliefMap, willow } from "./textures";
+import { finish, surfaceMaps } from "./surfaceMaps";
+import { bakeBounce } from "./lightmaps";
+import { bakeStands } from "./shadows";
 import { radius } from "./field";
 import dirt from "./assets/brown_mud_dry_diff_1k.jpg";
 import relief from "./assets/brown_mud_dry_disp_1k.jpg";
@@ -19,13 +21,42 @@ export function turf(scene: T.Scene, invalidate: () => void) {
   const rng = random(338);
   const green = load(grass, true);
   green.repeat.set(42, 42);
+  const grassLight = bakeBounce(false),
+    clayLight = bakeBounce(true);
+  const turfMaps = surfaceMaps("turf"),
+    soilMaps = surfaceMaps("clay");
+  const stands = [bakeStands(false), bakeStands(true)];
+  const mask = { value: stands[0] },
+    shade = { value: 0.74 };
+  function shadeGround(
+    s: T.WebGLProgramParametersWithUniforms,
+    strip: boolean,
+  ) {
+    s.uniforms.standMask = mask;
+    s.uniforms.standShade = shade;
+    s.fragmentShader =
+      "uniform sampler2D standMask;uniform float standShade;\n" +
+      s.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        `
+      vec2 fieldUV=${strip ? "(vLightMapUv-.5)*vec2(3.05,24.4)/156.+.5" : "vLightMapUv"};
+      float occlusion=standShade*texture2D(standMask,fieldUV).a;
+      outgoingLight-=occlusion*(reflectedLight.directDiffuse+.12*reflectedLight.indirectDiffuse);
+      #include <opaque_fragment>`,
+      );
+  }
   const grassMat = mat("#ffffff", {
     map: green,
-    roughness: 0.85,
-    normalMap: reliefMap(256, 256, () => rng() * 0.21),
+    roughness: 1,
+    normalMap: turfMaps.normalMap,
+    roughnessMap: turfMaps.orm,
+    aoMap: turfMaps.orm,
+    lightMap: grassLight[0],
+    lightMapIntensity: 0.54,
     normalScale: new T.Vector2(0.4, 0.4),
   });
   grassMat.onBeforeCompile = (s) => {
+    shadeGround(s, false);
     // Grass blades scatter grazing light. Suppress the broad plastic highlight.
     s.fragmentShader = s.fragmentShader.replace(
       "#include <opaque_fragment>",
@@ -41,11 +72,11 @@ export function turf(scene: T.Scene, invalidate: () => void) {
  float speckle=fract(52.982*fract(dot(floor(vMapUv*350.),vec2(.06711,.00584))));
  float mow=smoothstep(-.12,.12,sin(vMapUv.y*1.95));
  float checker=smoothstep(-.1,.1,sin(vMapUv.x*1.95));
- diffuseColor.rgb=vec3(.079,.285,.05)*(.84+grain*.92+.11*speckle)*(.79+mow*.22+checker*.105);
+ diffuseColor.rgb=vec3(.061,.216,.047)*(.84+grain*.92+.11*speckle)*(.79+mow*.22+checker*.105);
  `,
     );
   };
-  grassMat.normalMap!.repeat.copy(green.repeat);
+  grassMat.userData.lightmaps = [...grassLight, ...stands];
   const field = mesh(scene, new T.CircleGeometry(78, 128), grassMat);
   field.rotation.x = -pi / 2;
   field.receiveShadow = true;
@@ -58,9 +89,15 @@ export function turf(scene: T.Scene, invalidate: () => void) {
     map: albedo,
     normalMap: norm,
     normalScale: new T.Vector2(0.36, 0.36),
-    roughness: 0.97,
+    roughness: 1,
+    roughnessMap: soilMaps.orm,
+    aoMap: soilMaps.orm,
+    lightMap: clayLight[0],
+    lightMapIntensity: 0.54,
   });
+  pitch.userData.lightmaps = clayLight;
   pitch.onBeforeCompile = (s) => {
+    shadeGround(s, true);
     s.uniforms.heightMap = { value: height };
     s.fragmentShader =
       "uniform sampler2D heightMap;\n" +
@@ -81,6 +118,17 @@ export function turf(scene: T.Scene, invalidate: () => void) {
  vec3 soil=texture2D(map,uvP).rgb;
  diffuseColor.rgb*=mix(vec3(.67,.53,.34),soil*1.85,.47);
  `,
+        )
+        .replace(
+          "#include <roughnessmap_fragment>",
+          T.ShaderChunk.roughnessmap_fragment.replaceAll(
+            "vRoughnessMapUv",
+            "uvP",
+          ),
+        )
+        .replace(
+          "#include <aomap_fragment>",
+          T.ShaderChunk.aomap_fragment.replaceAll("vAoMapUv", "uvP"),
         )
         .replace(
           "#include <normal_fragment_maps>",
@@ -123,8 +171,8 @@ export function turf(scene: T.Scene, invalidate: () => void) {
   markings.obj.receiveShadow = true;
   const rope = mesh(
     scene,
-    new T.TorusGeometry(radius, 0.065, 6, 256),
-    white,
+    new T.TorusGeometry(radius, 0.065, 10, 384),
+    finish("rope", "#fff7de"),
     0,
     0.065,
   );
@@ -185,7 +233,11 @@ export function turf(scene: T.Scene, invalidate: () => void) {
     900,
   );
   let old = "";
-  return (surface: number, patches: number[]) => {
+  return (surface: number, patches: number[], night = false) => {
+    grassMat.lightMap = grassLight[+night];
+    pitch.lightMap = clayLight[+night];
+    mask.value = stands[+night];
+    shade.value = night ? 0.25 : 0.74;
     const key = surface + ":" + patches.join();
     if (key === old) return;
     old = key;
@@ -213,13 +265,14 @@ export function turf(scene: T.Scene, invalidate: () => void) {
   };
 }
 
-export function wickets(scene: T.Scene) {
-  const paint = willow(),
-    ivory = mat("#fff1c4");
+export function wickets(scene: T.Scene, flying: T.Mesh[] = []) {
+  const paint = finish("ash", "#ffebcb"),
+    ivory = finish("ash", "#fffff8");
   const stumps = new T.CylinderGeometry(0.019, 0.02, 0.718, 12);
   const bails = new T.CylinderGeometry(0.013, 0.013, 0.111, 10);
-  const flying: T.Mesh[] = [];
-  const leds = mat("#ffdac0", { emissive: 0xff2100, emissiveIntensity: 0 });
+  const leds = finish("ash", "#ffdac0");
+  leds.emissive.set("#ff2100");
+  leds.emissiveIntensity = 0;
   const glow = mesh(
     scene,
     new T.SphereGeometry(0.24, 10, 8),
@@ -251,6 +304,7 @@ export function wickets(scene: T.Scene) {
     }
     for (const x of [-0.048, 0.048]) {
       const bail = mesh(scene, bails, end === 1 ? leds : ivory, x, 0.742, z);
+      bail.castShadow = bail.receiveShadow = true;
       bail.rotation.z = pi / 2;
       flying.push(bail);
     }
@@ -286,6 +340,8 @@ export function particles(scene: T.Scene) {
     vec((rng() - 0.5) * 2, rng() * 2.5, rng() * 2.4 - 1),
   );
   dirt.obj.frustumCulled = false;
+  // Include the per-instance colour variant in the initial shader warmup.
+  dirt.obj.setColorAt(0, new T.Color("#d4b37a"));
   return (x: number, z: number, t: number, dive = false) => {
     dirt.obj.count = 0;
     if (t <= 0 || t > 0.56) return;

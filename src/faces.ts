@@ -7,7 +7,7 @@ import { mat } from "./world";
 
 // Infinite, 3D Head Scan, Lee Perry-Smith (CC BY 3.0). Cut the bust at the
 // neck and vary the jaw, nose and cheek proportions for the fictional squads.
-export function faces(refresh: () => void) {
+export function faces(refresh: (texture?: T.Texture) => void) {
   const geometry = new T.BufferGeometry();
   const loader = new T.TextureLoader();
   const map = loader.load(skin, refresh),
@@ -39,7 +39,7 @@ export function faces(refresh: () => void) {
       map,
       normalMap,
       normalScale: new T.Vector2(0.58, 0.58),
-      roughness: 0.67,
+      roughness: 0.77,
     });
     const structure = { value: new T.Vector4() },
       iris = { value: new T.Color() },

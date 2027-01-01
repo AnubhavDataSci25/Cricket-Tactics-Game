@@ -1,6 +1,9 @@
-import { Vector3 } from "three";
+import { Quaternion, Vector3 } from "three";
+import { bladeFrame } from "./blade";
 import { shots, stockPower, type Contact } from "./contact";
 import { deliveryZ } from "./crease";
+import { sample, type Delivery } from "./physics";
+import { sequence, bendPath } from "./battingSequence";
 
 type Triple = [number, number, number];
 type Stroke = {
@@ -26,6 +29,24 @@ const path = (
 // Ground strokes extend through the gap. Cross-bat strokes wrap around
 // the lead shoulder, and defences finish with the blade under the eyes.
 export const strokes: Record<string, Stroke> = {
+  "Back-foot punch": path(
+    [0.47, 0.31, 0.82],
+    [0.38, 0.09, -0.92],
+    [0.31, 1.08, -0.49],
+    0.065,
+    0.36,
+    -0.07,
+    -0.17,
+  ),
+  "Paddle sweep": path(
+    [0.38, -0.24, 0.91],
+    [-0.74, -0.14, 0.64],
+    [0.04, 0.78, -0.34],
+    0.32,
+    0.72,
+    -0.24,
+    0.205,
+  ),
   "Straight drive": path(
     [0.45, 0.57, 0.72],
     [0.04, 0.57, -0.88],
@@ -241,6 +262,7 @@ const arc = (a: Vector3, b: Vector3, t: number) => {
     .normalize();
 };
 type Swing = {
+  delivery?: Delivery | null;
   shot: string;
   progress: number;
   follow: number;
@@ -252,7 +274,7 @@ type Swing = {
   effort: number;
   battingMode: number;
 };
-export function battingPose(m: Swing, originZ: number) {
+export function battingPose(m: Swing, originZ: number, idleTime = 0) {
   const playing = m.t >= 0;
   const name = playing && strokes[m.shot] ? m.shot : "Straight drive";
   const pose = strokes[name];
@@ -261,29 +283,79 @@ export function battingPose(m: Swing, originZ: number) {
   const power = clamp((hit?.power ?? m.effort ?? stockPower) / 100);
   const loft = m.battingMode === 1;
   const block = m.battingMode === 2;
-  const load = playing ? smooth((m.progress - 0.06) / 0.58) : 0;
-  const impactTime = 0.115;
-  // Meet clean contacts at the same instant as the ball. A miss can
-  // pass the crease early or late. With no press the bat stays lifted.
+  const flight = playing ? m.progress : -1;
   const start = m.swingAt;
-  const strikeTime = hit?.miss ? impactTime + start : impactTime;
-  const dt = playing && start !== -1 ? m.follow - strikeTime : -2;
-  // Accelerate into contact and decelerate after it, without a pause at impact.
-  const through = clamp(1 + dt / Math.max(0.035, strikeTime - start)) ** 1.7;
-  const end = 1 - (1 - clamp(dt / (block ? 0.14 : 0.19 + 0.055 * power))) ** 2;
-  const wind = load * (1 - through);
-  const effort = block ? 0.43 : 0.55 + 0.6 * power;
-  const sink = pose.sink * load * (1 - 0.24 * end);
+  const hitTime =
+    hit?.impactAt ?? 0.115 + (hit?.miss && start !== -1 ? start : 0);
+  const dt = playing && start !== -1 ? m.follow - hitTime : -2;
+  const duration = Math.max(0.035, hitTime - start);
+  const seq = sequence(name, flight, dt, duration, power, hit);
+  const {
+    release: through,
+    end,
+    settle,
+    coast,
+    pressure,
+    foot,
+    twist,
+    wobble,
+  } = seq;
   const aim = hit?.target ?? angle;
-  const adjustment = aim - angle;
+  const adjustment = Math.atan2(Math.sin(aim - angle), Math.cos(aim - angle));
+  const effort = block ? 0.43 : 0.55 + 0.6 * power;
+  const trigger =
+    smooth((flight + 0.32) / 0.36) * (1 - smooth((flight - 0.04) / 0.33));
+  const load = smooth((flight - 0.035) / 0.64);
+  const idle = playing ? 0 : 1;
+  const breathe = idle * Math.sin(idleTime * 2.45);
+  const tap = idle * (0.5 + 0.5 * Math.cos(idleTime * 6.4)) ** 2;
+  const delivery = playing ? m.delivery : null;
+  const incoming = delivery
+    ? sample(delivery, clamp(flight) * delivery.seconds)
+    : null;
+  // Withhold the stroke to leave or duck. A late input can still commit the
+  // swing. Visual evasion has no authority over umpiring or shot outcomes.
+  // Once a press arrives, match the last uncommitted pose before blending
+  // into the downswing. This avoids a hand jump on a late press.
+  const prePress =
+    start === -1
+      ? flight
+      : Math.min(
+          flight,
+          1 - (0.115 - start) / ((delivery?.seconds ?? 0.65) * 1.12 + 0.115),
+        );
+  const avoid =
+    playing && (start === -1 || duration < 0.95)
+      ? smooth((prePress - 0.83) / 0.17) *
+        (1 - smooth((m.follow - 0.19) / 0.36)) *
+        (1 - seq.hands)
+      : 0;
+  const duck = avoid * smooth(((incoming?.height ?? 0) - 1.04) / 0.3);
+  const leave = avoid - duck;
+  const wind = load * (1 - through);
+  const knee = name.toLowerCase().includes("sweep") ? foot : 0;
+  const sink =
+    pose.sink * load * (1 - 0.19 * end - 0.35 * settle) +
+    0.31 * duck +
+    0.029 * trigger -
+    0.004 * breathe;
   const turn =
-    pose.turn * (0.62 * through + 0.38 * end) * effort -
-    0.19 * wind -
-    0.25 * adjustment * through;
-  const plant = pose.plant * load;
-  const grip = new Vector3(0.36, 0.82, -0.29);
-  const ready = unit([0.25, -0.96, 0.09]);
-  const lift = load * (0.61 + 0.39 * power);
+    (pose.turn *
+      (0.29 * seq.shoulders + 0.38 * seq.hands + 0.33 * end) *
+      effort -
+      0.18 * wind -
+      0.25 * adjustment * through +
+      0.091 * wobble) *
+      (1 - 0.8 * settle) -
+    0.22 * leave;
+  const plant = pose.plant * foot;
+  const grip = new Vector3(
+    0.36 + 0.006 * breathe,
+    0.814 + 0.009 * breathe - 0.048 * tap,
+    -0.29,
+  );
+  const ready = unit([0.25, -0.96, 0.09 - 0.06 * tap]);
+  const lift = load * (block ? 0.63 : 0.61 + 0.39 * power);
   const raised = unit(pose.load);
   grip.add(
     new Vector3(
@@ -292,9 +364,13 @@ export function battingPose(m: Swing, originZ: number) {
       0.2,
     ).multiplyScalar(lift),
   );
-  grip.y -= sink;
+  grip.y += 0.055 * trigger - sink;
   const direction = arc(ready, raised, lift);
-  if (through > 0) {
+  if (avoid > 0) {
+    grip.lerp(new Vector3(0.38, 1.26 - 0.53 * duck, -0.045), avoid);
+    arc(direction, unit([0.42, 0.85, 0.32]), avoid);
+  }
+  if (seq.hands > 0) {
     // Anchor the sweet spot to the simulated face rather than snapping to
     // the ball. Off-centre hits retain their offset and misses retain a gap.
     const centre = new Vector3(
@@ -324,8 +400,29 @@ export function battingPose(m: Swing, originZ: number) {
     }
     const extension = clamp(0.42 + power * 0.75);
     hands.lerp(meet, 1 - extension);
-    grip.lerp(meet, through).lerp(hands, end);
-    grip.z -= 0.12 * Math.sin(end * Math.PI) * effort;
+    // Hands lead the blade through a bowed downswing. Drives extend
+    // down the line, cuts accelerate across, blocks yield after impact.
+    const width = across ? 0.13 : 0.03;
+    bendPath(
+      grip,
+      meet,
+      seq.hands,
+      new Vector3(width, 0.065 * seq.elbow, -0.045),
+      new Vector3(0.04 * Math.sin(aim), block ? 0.05 : 0.11, 0.085),
+    );
+    bendPath(
+      grip,
+      hands,
+      end,
+      new Vector3(
+        0.085 * Math.sin(aim),
+        loft ? 0.095 : -0.025,
+        block ? 0.055 : -0.195 * effort,
+      ),
+      new Vector3(-0.035, loft ? -0.17 : -0.05, block ? 0.02 : -0.055),
+    );
+    grip.x += 0.066 * seq.edge + 0.048 * wobble;
+    grip.y += 0.065 * seq.deflect - 0.04 * Math.abs(wobble);
     // The tip passes out in front, never through the torso on a pull.
     const outward = unit([Math.sin(aim) * 0.65, loft ? 0.18 : -0.32, -0.94]);
     const finishPhase = end * extension;
@@ -334,10 +431,44 @@ export function battingPose(m: Swing, originZ: number) {
         ? arc(blade.clone(), outward, finishPhase / 0.42)
         : arc(outward, finish, (finishPhase - 0.42) / 0.58);
     const release = block ? arc(blade, finish, end) : follow;
+    release.y += seq.deflect * 0.44;
+    release.x += seq.edge * 0.34;
+    release.normalize();
     arc(direction, release, through);
   }
-  // Prevent the toe cutting into the turf at the bottom of the arc.
+  if (settle > 0) {
+    grip.lerp(new Vector3(0.33, 0.87, -0.32), settle);
+    arc(direction, unit([0.29, -0.92, -0.26]), settle);
+  }
   grip.y = Math.max(grip.y, 0.01 - 0.75 * direction.y);
+  const roll =
+    (-aim * 0.46 * through + end * pose.turn * 0.66) * (1 - settle) +
+    twist * 0.54 +
+    0.02 * breathe;
+  const orientation = new Quaternion()
+    .setFromUnitVectors(new Vector3(0, -1, 0), direction)
+    .multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), roll));
+  // Share the actual sweeping bat transform across the impact interval.
+  // Outside that interval ease into the authored backlift / follow-through.
+  const lock =
+    hit?.track && start !== -1 ? 1 - smooth((Math.abs(dt) - 0.014) / 0.044) : 0;
+  if (lock && hit?.track) {
+    const frame = bladeFrame(hit.track, hit.ball.time + dt * hit.rate);
+    frame.grip.x += 0.46 - (m.x * m.sign) / 29;
+    frame.grip.z -= originZ;
+    grip.lerp(frame.grip, lock);
+    orientation.slerp(frame.q, lock);
+    direction.set(0, -1, 0).applyQuaternion(orientation);
+  }
+  const track = incoming ? clamp(flight) * (0.5 + 0.5 * smooth(flight)) : 0;
+  const sightX = incoming
+    ? Math.atan2(
+        incoming.x + 0.4,
+        Math.max(1.35, originZ - deliveryZ(incoming.z)),
+      )
+    : 0;
+  const gaze =
+    -0.56 * aim * end * (1 - 0.64 * settle) - sightX * track * (1 - end);
   return {
     load,
     through,
@@ -345,11 +476,36 @@ export function battingPose(m: Swing, originZ: number) {
     sink,
     turn,
     plant,
-    lean: pose.lean * load,
     grip,
     direction,
-    roll: -aim * 0.46 * through + end * pose.turn * 0.66,
-    gaze: -aim * 0.56 * end,
-    knee: clamp((pose.sink - 0.18) * 6) * load,
+    gaze,
+    knee,
+    foot,
+    lean:
+      pose.lean * load * (1 - 0.55 * settle) -
+      duck * 0.47 -
+      0.026 * trigger -
+      0.05 * wobble,
+    roll,
+    orientation,
+    lock,
+    headPitch:
+      -0.036 -
+      0.17 * track * (1 - end) -
+      0.16 * duck +
+      0.07 * (loft ? end : 0) +
+      0.008 * breathe,
+    strideX: seq.strideX,
+    weightX:
+      seq.strideX * 0.45 - 0.028 * trigger + 0.025 * seq.edge + 0.051 * wobble,
+    weightZ: -plant * (0.22 + 0.41 * pressure) + 0.037 * trigger + 0.047 * duck,
+    hipLead: seq.hipLead,
+    elbow: seq.elbow,
+    twist,
+    wrist: twist + 0.16 * coast * (loft ? 1 : -1),
+    settle,
+    duck,
+    leave,
+    recoil: seq.deflect * 0.18 + wobble * 0.14,
   };
 }

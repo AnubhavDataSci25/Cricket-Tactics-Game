@@ -1,5 +1,17 @@
+import {
+  blade,
+  ballCentre,
+  incomingAt,
+  swingPath,
+  sweep,
+  region,
+  impactImpulse,
+} from "./blade";
+import { vec } from "./world";
+import { flightSpin } from "./aerodynamics";
+import { flightMsFor } from "./tempo";
 import type { Player } from "./engine";
-import { atDepth, stroke, type Delivery } from "./physics";
+import { atDepth, sample, stroke, type Delivery } from "./physics";
 
 // Face direction in radians, comfortable strike height, lateral reach and preferred foot.
 // Positive x always points to the off side. Negative foot values mean a forward stride.
@@ -26,6 +38,8 @@ export const shots: Record<string, [number, number, number, number, number]> = {
   Ramp: [2.37, 0.72, 0.2, 0, 0.65],
   "Forward defence": [0, 0.44, 0, -1, 0],
   "Back-foot block": [0, 0.93, 0, 1, 0.06],
+  "Back-foot punch": [0.54, 0.87, 0.18, 1, 0.35],
+  "Paddle sweep": [-2.07, 0.34, -0.05, -1, 1.13],
 };
 export const choices = [
   [
@@ -35,12 +49,14 @@ export const choices = [
     "On drive",
     "Flick",
     "Square cut",
+    "Back-foot punch",
     "Late cut",
     "Leg glance",
     "Square drive",
     "Glide",
     "Pull",
     "Sweep",
+    "Paddle sweep",
     "Reverse sweep",
   ],
   [
@@ -146,81 +162,98 @@ export function contact(
     bound(ball.height - height, 0.42 + skill * 0.16 - balance * 0.19) *
       (0.69 + skill * 0.24) -
     drift * 0.55;
-  const dx = ball.x - faceX,
-    dh = ball.height - faceH;
-  // Resolve the ball centre across the 108 mm face and along the blade from its sweet spot.
-  const across = dx * Math.cos(tilt) - dh * Math.sin(tilt);
-  const along = dx * Math.sin(tilt) + dh * Math.cos(tilt);
-  const rim = Math.hypot(
-    Math.max(0, Math.abs(across) - 0.054),
-    Math.max(0, -0.19 - along, along - 0.34),
-  );
-  const miss =
-    rim > 0.036 ||
-    Math.abs(drift) > (mode === 2 ? 0.225 : 0.165) - balance * 0.044;
-  const edge = !miss && Math.abs(across) > 0.054;
-  const label = miss
-    ? "Miss"
-    : edge
-      ? Math.abs(tilt) > 1
-        ? dh > 0
-          ? "Top edge"
-          : "Bottom edge"
-        : across > 0
-          ? "Outside edge"
-          : "Inside edge"
-      : along < -0.12
-        ? "Toe"
-        : along > 0.16
-          ? "Splice"
-          : Math.abs(across) < 0.026 && Math.abs(along) < 0.085
-            ? "Sweet spot"
-            : "Off centre";
-  const centre = Math.exp(
-    -0.49 * (across / 0.055) ** 2 - 0.43 * (along / 0.19) ** 2,
-  );
-  const incoming = d.outgoing * Math.exp(-d.drag * (ball.time - d.bounceAt));
-  const batSpeed =
-    (mode === 2 ? 1 : mode === 1 ? 19 : 14) *
+  const block = mode === 2;
+  const strength = p.power / 100;
+  const speed =
+    (block ? 1 : mode === 1 ? 23 : 15) *
     (power < stockPower
       ? 0.1 + (0.9 * power) / stockPower
       : 1 + 0.16 * extraEffort) *
-    (p.power / 100 + 0.2) *
+    (strength + 0.2) *
     (1 - 0.25 * balance) *
     Math.max(0.3, 1 - 2 * Math.abs(late) - 3.5 * error);
-  // Even a dead bat redirects some of the incoming pace.
-  const restitution =
-    (0.14 + 0.33 * centre) * (0.55 + 0.45 * Math.min(1, power / stockPower));
-  const exitSpeed = miss
-    ? 0
-    : edge
-      ? incoming * (label === "Bottom edge" ? 0.34 : 0.66)
-      : (incoming * restitution + batSpeed * (1 + restitution)) *
-        (mode === 2 ? 0.54 : 1);
-  const normal =
-    target ??
-    (aim === undefined ? direction + x * 0.044 : direction * 0.46 + aim * 0.54);
-  const outgoing = normal + late * 3.1 + across * 4;
-  const angle = edge
-    ? (dx < 0 ? -1 : 1) * (label === "Top edge" ? 1.9 : 2.68) + late
-    : Math.atan2(Math.sin(outgoing), Math.cos(outgoing));
-  const elevation = edge
-    ? label === "Top edge"
-      ? 0.82
-      : label === "Bottom edge"
-        ? 0.035
-        : 0.22
-    : mode === 2
-      ? 0.025
-      : mode === 1
-        ? shot === "Hook"
-          ? 0.6
-          : 0.76
-        : shot === "Pull"
-          ? 0.2
-          : shot.toLowerCase().includes("sweep")
-            ? 0.07
-            : 0.12;
+  const aimAngle =
+    (target ??
+      (aim === undefined
+        ? direction + x * 0.044
+        : direction * 0.46 + aim * 0.54)) +
+    late * 2.8;
+  const loft = block
+    ? 0.035
+    : mode === 1
+      ? shot === "Hook"
+        ? 0.6
+        : 0.76
+      : shot === "Pull"
+        ? 0.2
+        : shot.toLowerCase().includes("sweep")
+          ? 0.07
+          : 0.12;
+  const predicted = ballCentre(d, ball.time);
+  predicted.x = faceX;
+  predicted.y = faceH + 0.043;
+  const skew = drift * (block ? 0.07 : drift < 0 ? 0.51 : 0.17);
+  const track = swingPath(
+    d,
+    ball.time,
+    predicted,
+    tilt,
+    aimAngle,
+    loft,
+    speed,
+    bound(drift * 0.057, 0.05),
+    strength,
+    block,
+    skew,
+    x / 29,
+  );
+  const rate = ball.time / (flightMsFor(d.seconds) * 0.001 + 0.115);
+  const attempted = delay !== 1;
+  const start = Math.max(
+    0,
+    ball.time - 0.047,
+    ball.time + (delay - 0.115) * rate,
+  );
+  const end = Math.min(ball.time + 0.047, d.seconds + 0.12);
+  const { hit, closest } = attempted
+    ? sweep(track, (t) => ballCentre(d, t), start, end, d.speed + 12)
+    : { hit: undefined, closest: 1 };
+  const miss = !hit;
+  const label = hit ? region(hit, Math.abs(tilt) > 1) : "Miss";
+  const edge = label.endsWith("edge");
+  const across = hit?.local.x ?? ball.x - faceX;
+  const along = hit
+    ? hit.local.y + blade.sweet - blade.centre
+    : ball.height - faceH;
+  const rim = hit
+    ? blade.radius * Math.sqrt(Math.max(0, 1 - hit.face * hit.face))
+    : Math.max(0, closest) + blade.radius;
+  const time = hit?.time ?? ball.time;
+  const spin = d.flight
+    ? vec().fromArray(flightSpin(d.flight, time))
+    : vec(d.spin ? 41 : 26, d.breakAngle * 1250, d.swing * 48);
+  const response =
+    hit &&
+    impactImpulse(track, hit, incomingAt(d, time), spin, strength, block);
+  const v = response?.outgoing ?? vec();
+  const exitSpeed = v.length();
+  const angle = miss ? aimAngle : Math.atan2(v.x, -v.z);
+  const elevation = Math.atan2(v.y, Math.hypot(v.x, v.z));
+  const collision =
+    hit && response
+      ? {
+          point: hit.point.toArray(),
+          normal: hit.normal.toArray(),
+          local: hit.local.toArray(),
+          batVelocity: response.velocity.toArray(),
+          impulse: response.impulse.toArray(),
+          velocity: v.toArray(),
+          spin: response.rotation.toArray(),
+          restitution: response.restitution,
+          quality: response.quality,
+          effectiveMass: response.effectiveMass,
+        }
+      : null;
   return {
     shot,
     power,
@@ -238,9 +271,13 @@ export function contact(
     depth,
     faceX,
     faceH,
-    ball,
+    ball: hit ? { ...sample(d, time), time } : ball,
     late,
     balance,
+    track: attempted ? track : null,
+    collision,
+    rate,
+    impactAt: 0.115 + (time - ball.time) / rate,
   };
 }
 export type Contact = ReturnType<typeof contact>;
